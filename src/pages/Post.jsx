@@ -36,15 +36,9 @@ export default function Post() {
       : []
 
   // Listeden gelindiyse kaldığı sayfaya/filtreye geri döndür (Home kaydeder)
-  const listSearch = sessionStorage.getItem('listSearch:/') || ''
-  const backTo =
-    post?.tab === 'muzik'
-      ? '/muzik'
-      : post?.tab === 'rehber'
-        ? '/rehberler'
-        : post?.bolum
-          ? `/${post.bolum}`
-          : { pathname: '/', search: listSearch }
+  const backPath = post?.tab === 'muzik' ? '/muzik' : post?.tab === 'rehber' ? '/rehberler' : post?.bolum ? `/${post.bolum}` : '/'
+  const listSearch = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('listSearch:' + backPath)) || ''
+  const backTo = { pathname: backPath, search: listSearch }
   const backLabel =
     post?.tab === 'muzik'
       ? `← ${t('music')}`

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useHead } from '../seo.js'
 import { useLang } from '../i18n.jsx'
+import { useSimpleList, useListMemory, ListToolbar, Pagination } from '../ListKit.jsx'
 
 // Önerilen kaynaklar. İçerik public/recommendations.json'dan okunur:
 //   [{ "name": "İsim", "url": "https://...", "note": "kısa açıklama (opsiyonel)" }]
@@ -23,6 +24,8 @@ export default function Oneriler() {
   const [yerel, setYerel] = useState([])
 
   useHead({ title: t('recommendations'), image: '/profile.jpeg' })
+  const L = useSimpleList(items || [], (it) => `${it.name} ${it.note || ''} ${it.url || ''}`)
+  useListMemory(items !== null)
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}recommendations.json`)
@@ -46,9 +49,12 @@ export default function Oneriler() {
 
       {items?.length === 0 && <p className="muted rec-empty">{t('recEmpty')}</p>}
 
-      {items?.length > 0 && (
+      {items?.length > 0 && <ListToolbar query={L.query} onQuery={L.setQuery} placeholder={t('searchGeneric')} />}
+      {items?.length > 0 && L.filtered.length === 0 && <p className="muted no-results">{t('noResults')}</p>}
+
+      {L.visible.length > 0 && (
         <ul className="rec-list">
-          {items.map((it, i) => (
+          {L.visible.map((it, i) => (
             <li key={i} className="rec-item">
               {it.url ? (
                 <a
@@ -72,6 +78,7 @@ export default function Oneriler() {
           ))}
         </ul>
       )}
+      <Pagination page={L.current} pageCount={L.pageCount} onChange={L.goTo} />
 
       {yerel.length > 0 && (
         <section className="local-shelf">

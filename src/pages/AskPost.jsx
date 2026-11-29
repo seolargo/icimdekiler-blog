@@ -24,7 +24,7 @@ export default function AskPost({ section = 'ask' }) {
   if (!item) {
     return (
       <div className="ask">
-        <Link to={`/${section}`} className="back-link">← {t(SECTION_LABEL[section])}</Link>
+        <Link to={{ pathname: `/${section}`, search: (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(`listSearch:/${section}`)) || '' }} className="back-link">← {t(SECTION_LABEL[section])}</Link>
         <p className="muted">{t('notFound')}</p>
       </div>
     )

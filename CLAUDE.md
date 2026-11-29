@@ -34,6 +34,10 @@ Derleme her zaman `SITE_URL` ile:
 4. `related` ver ve **çift yönlü** bağla
 5. `priority` ver: kriz anında acele referans arayan biri için 1–10.
    10 = doğrudan uygulanabilir adım/denetim listesi. 1 = bağlam/tarih.
+6. `bolum: "insan"` olan belgeye `series` ver (İnsan sekmesinin kategori çipi):
+   Çekim & Yakın İlişkiler · Duygu & Öz-Yönetim · İletişim & Dil ·
+   İnsan Okuma & Sosyal Algı · Benlik, Değer & Özgüven ·
+   Derinlik Psikolojisi & Terapi · Sosyal Beceri & Etkileşim.
 
 **Yerel belge eklemek:** `yerel/pdfs/` içine kopyala → `yerel/posts.local.json`'a
 kayıt ekle → `npm run yerel-metin`. Korpusa girmez, aramada çıkmaz, yayına çıkmaz;

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useHead } from '../seo.js'
 import { useLang } from '../i18n.jsx'
+import { Pagination, paginate } from '../ListKit.jsx'
 
 // Kod duvarları — mühendislik paperlarından türetilen, kod yazarken uygulanan kurallar.
 // Veri public/kod-duvarlari.json'dan okunur ({ anlar, kurallar }).
@@ -65,6 +66,15 @@ export default function KodDuvarlari() {
       return hay.includes(needle)
     })
   }, [kurallar, q, an])
+
+  // Sayfalama: filtre ya da arama değişince başa dön
+  const [page, setPage] = useState(1)
+  useEffect(() => setPage(1), [q, an])
+  const { pageCount, current, visible } = paginate(filtered, page)
+  const goTo = (n) => {
+    setPage(n)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const pickSource = (src) => {
     setAn('all')
@@ -132,7 +142,7 @@ export default function KodDuvarlari() {
         <p className="muted dv-empty">{t('noResults')}</p>
       ) : (
         <ul className="dv-list">
-          {filtered.map((k) => (
+          {visible.map((k) => (
             <li key={k.id} className="dv-card" data-theme={k.an}>
               <div className="dv-head">
                 <span className="dv-id" data-theme={k.an}>
@@ -207,6 +217,7 @@ export default function KodDuvarlari() {
           ))}
         </ul>
       )}
+      {filtered.length > 0 && <Pagination page={current} pageCount={pageCount} onChange={goTo} />}
     </div>
   )
 }

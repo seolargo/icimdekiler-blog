@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useHead } from '../seo.js'
 import { useLang } from '../i18n.jsx'
+import { Pagination, paginate } from '../ListKit.jsx'
 
 // Duvarlar — korpustan türetilen taşınabilir kurallar kataloğu.
 // Veri public/duvarlar.json'dan okunur ({ themes, walls }).
@@ -66,6 +67,15 @@ export default function Duvarlar() {
     })
   }, [walls, q, theme])
 
+  // Sayfalama: filtre ya da arama değişince başa dön
+  const [page, setPage] = useState(1)
+  useEffect(() => setPage(1), [q, theme])
+  const { pageCount, current, visible } = paginate(filtered, page)
+  const goTo = (n) => {
+    setPage(n)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const pickSource = (src) => {
     setTheme('all')
     setQ(src)
@@ -126,7 +136,7 @@ export default function Duvarlar() {
         <p className="muted dv-empty">{t('noResults')}</p>
       ) : (
         <ul className="dv-list">
-          {filtered.map((w) => (
+          {visible.map((w) => (
             <li key={w.id} className="dv-card" data-theme={w.t}>
               <div className="dv-head">
                 <span className="dv-id" data-theme={w.t}>{w.id}</span>
@@ -189,6 +199,7 @@ export default function Duvarlar() {
           ))}
         </ul>
       )}
+      {filtered.length > 0 && <Pagination page={current} pageCount={pageCount} onChange={goTo} />}
     </div>
   )
 }

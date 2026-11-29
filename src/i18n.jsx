@@ -52,6 +52,8 @@ export const TRANSLATIONS = {
     prev: 'Önceki',
     next: 'Sonraki',
     searchPlaceholder: 'Yazılarda ara…',
+    searchGeneric: 'Ara…',
+    categories: 'Kategoriler',
     all: 'Tümü',
     noResults: 'Sonuç bulunamadı.',
     results: 'yazı',
@@ -194,6 +196,8 @@ export const TRANSLATIONS = {
     prev: 'Previous',
     next: 'Next',
     searchPlaceholder: 'Search posts…',
+    searchGeneric: 'Search…',
+    categories: 'Categories',
     all: 'All',
     noResults: 'No results.',
     results: 'posts',
@@ -301,6 +305,13 @@ export const SERIES_EN = {
   'Studiolo & Entelektüel Mekân': 'Studiolo & Intellectual Space',
   'Mühendislik Felsefesi & Kültürü': 'Engineering Philosophy & Culture',
   'Davranış Uzayı & Yazılım': 'Behavior Space & Software',
+  'Çekim & Yakın İlişkiler': 'Attraction & Close Relationships',
+  'Duygu & Öz-Yönetim': 'Emotion & Self-Regulation',
+  'İletişim & Dil': 'Communication & Language',
+  'İnsan Okuma & Sosyal Algı': 'Reading People & Social Perception',
+  'Benlik, Değer & Özgüven': 'Self, Worth & Confidence',
+  'Derinlik Psikolojisi & Terapi': 'Depth Psychology & Therapy',
+  'Sosyal Beceri & Etkileşim': 'Social Skill & Interaction',
 }
 
 export function seriesLabel(name, lang) {
