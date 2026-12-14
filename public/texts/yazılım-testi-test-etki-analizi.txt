@@ -1,0 +1,179 @@
+Yazılım Testi: Test Etki Analizi
+Ömer Faruk Yavuz
+December 2026
+Özet
+Test etki analizi (test impact analysis), bir kod değişikliğinden sonra bütün
+test takımını çalıştırmak yerine yalnızca o değişiklikten etkilenebilecek testleri
+seçme yöntemidir. Klasik biçimi, seçimi dosyalar ve fonksiyonlar arasındaki
+bağımlılıklara göre yapar. Bu yöntem hızlıdır, ancak kod yapısı ile ürünün
+davranışı her zaman örtüşmediği için bazı etkileri kaçırabilir ya da gereğinden
+fazla test seçebilir. Kavram tabanlı test seçimi, seçimi dosya bağlantıları yerine
+ürünün kavramlarına göre yapar: değişikliğin hangi ürün kavramına dokunduğu
+belirlenir ve o kavramla etiketlenmiş testler çalıştırılır. Kavramların listesi ve
+değişikliklerle testler arasındaki eşleşme bir alan haritası oluşturur. Bu haritanın
+kelimeleri kodda, testlerde ve ekip içi konuşmada aynı biçimde kullanıldığında
+projenin ortak dili (ubiquitous language) ortaya çıkar. Yöntemin güvenilirliği,
+haritanın güncel tutulmasına bağlıdır. Bu yüzden kavram tabanlı seçim, bütün
+takımın belirli aralıklarla çalıştırılmasıyla birlikte kullanılmalıdır.
+1
+
+-- 1 of 7 --
+
+Giriş
+Bir yazılım projesi büyüdükçe test sayısı da artar. Yüzlerce ya da binlerce test-
+ten oluşan bir takımın her küçük değişiklikten sonra baştan sona çalıştırılması
+dakikalar, bazen saatler sürer. Bu süre geliştiricinin geri bildirim almasını gecik-
+tirir. Geri bildirim geciktikçe hatalar daha geç fark edilir.
+Bu sorunun yerleşik çözümü regresyon testi seçimidir (regression test se-
+lection): değişen kod incelenir ve yalnızca bu değişiklikten etkilenebilecek testler
+çalıştırılır (Rothermel ve Harrold, 1996). Sektörde aynı fikir çoğunlukla test
+etki analizi adıyla anılır.
+Yaygın kabul, etkinin kod yapısından okunabileceğidir: bir dosya değiştiyse,
+o dosyayı doğrudan ya da dolaylı olarak kullanan testler etkilenmiştir. Bu kabul
+çoğu durumda işe yarar, ancak bir eksiği vardır. Kod yapısı, ürünün kullanıcıya
+görünen davranışını tam olarak yansıtmaz. Bir yapılandırma dosyası, bir verita-
+banı şeması ya da çalışma anında yüklenen bir eklenti, kod bağımlılık grafiğinde
+görünmeden ürünün bir parçasını etkileyebilir.
+Bu not, test etki analizinin klasik biçimini ve onun bir türü olan kavram
+tabanlı test seçimini ele alır. Test önceliklendirme (test prioritization) ve test
+takımını küçültme (test suite minimization) gibi yakın teknikler kapsam dışındadır.
+2
+
+-- 2 of 7 --
+
+Test Etki Analizi
+Temel Fikir
+Test etki analizinin sorduğu soru şudur: bu değişiklikten hangi testler etk-
+ilenebilir? Cevap bulunduktan sonra yalnızca o testler çalıştırılır. Geri kalan
+testlerin sonucunun değişmeyeceği varsayılır.
+Örneğin bir projede 2.000 test bulunsun ve geliştirici yalnızca tarih biçimlendiren
+bir yardımcı fonksiyonu değiştirsin. Bu fonksiyonu kullanan 40 test varsa,
+yalnızca bu 40 testin çalıştırılması yeterlidir. Kalan 1.960 test bu değişiklikle
+ilişkili olmayan kodu sınar.
+Klasik Yöntem: Bağımlılık Grafiği
+Klasik test etki analizi, kod parçaları arasındaki bağlantılardan bir bağımlılık
+grafiği (dependency graph) çıkarır. Grafikte her düğüm bir dosya, modül ya da
+fonksiyondur. Her kenar, bir parçanın diğerini çağırdığını ya da içe aktardığını
+gösterir.
+Bu grafik iki yoldan elde edilebilir:
+• Statik analiz: Kod çalıştırılmadan okunur ve içe aktarma ifadeleri, fonksiyon
+çağrıları izlenir.
+• Dinamik analiz: Testler bir kez çalıştırılır ve her testin hangi kod satırlarından
+geçtiği kaydedilir. Bu kayda kapsam haritası (coverage map) denir.
+Değişiklik geldiğinde değişen dosyalar grafikte bulunur ve bu dosyalara ulaşan
+bütün testler seçilir.
+Klasik Yöntemin Sınırları
+Bağımlılık grafiği yalnızca kodun kendisinde görünen bağlantıları yakalar. Su
+durumlarda yetersiz kalır:
+• Bir değişiklik kod dışındaki bir dosyada yapılmıştır; örneğin bir yapılandırma
+dosyasında, bir SQL şemasında ya da bir şablonda.
+• ˙Iki parça arasındaki bağlantı çalışma anında kurulur; örneğin bir mesaj
+kuyruğu ya da WebSocket üzerinden haberleşen iki servis.
+• Ortak kullanılan bir dosya çok sayıda yere bağlıdır. Bu dosyada yapılan
+her değişiklik neredeyse bütün testleri seçtirir ve yöntemin hız kazancı
+ortadan kalkar.
+˙Ilk iki durumda yöntem eksik test seçer ve hata gözden kaçabilir. Üçüncü
+durumda gereğinden fazla test seçer ve zaman kazancı kaybolur.
+3
+
+-- 3 of 7 --
+
+Kavram Tabanlı Test Seçimi
+Tanım
+Kavram tabanlı test seçimi, test etki analizinin bir türüdür. Seçimi dosya
+bağlantısına göre değil, ürünün kavramlarına göre yapar. Soru “bu değişiklik
+hangi dosyalara dokunuyor?” yerine “bu değişiklik ürünün hangi parçasına
+dokunuyor?” biçiminde sorulur.
+Burada ürün kavramı, ürünün kullanıcıya ve ekibe görünen anlamlı bir
+parçasıdır. Bir yayın yazılımında “ses”, “haber kapısı”, “oynatma listesi” ya da
+“kayıt” birer ürün kavramı olabilir. Bu kavramlar kod yapısını değil, ürünün ne
+yaptığını tarif eder.
+˙Işleyişi
+Yöntem üç adımdan oluşur:
+1. Her test, sınadığı ürün kavramlarıyla etiketlenir. Bir test birden fazla
+kavrama ait olabilir.
+2. Kod tabanının parçaları da ilgili oldukları kavramlarla eşleştirilir. Bu
+eşleşme dizin yapısından, dosya adlarından ya da elle tutulan bir listeden
+gelebilir.
+3. Bir değişiklik geldiğinde dokunduğu kavramlar belirlenir ve o kavramlarla
+etiketlenmiş testler çalıştırılır.
+Örneğin ses işleme koduna dokunan bir değişiklik “ses” kavramına eşlenir.
+Bu durumda “ses” etiketli testler çalışır. Haber kapısının zamanlamasını değiştiren
+bir değişiklik “haber kapısı” kavramına eşlenir ve o etiketli testler çalışır.
+Alan Haritası
+Kavramların listesi ve kod ile testlerin bu kavramlarla eşleşmesi birlikte bir alan
+haritası oluşturur. Alan haritası, ürünün parçalarını ve bu parçaların kodda
+ve testlerde nerede durduğunu gösteren bir tablodur.
+Kavram Kod parçası Test grubu
+Ses ses işleme modülü ses testleri
+Haber kapısı zamanlama servisi haber kapısı testleri
+Klasik yöntemde harita koddan otomatik çıkarılır. Kavram tabanlı yöntemde
+harita, ürünü bilen kişilerin kararlarıyla kurulur. Bu yüzden kod grafiğinde
+görünmeyen bağlantıları da içerebilir. Örneğin bir yapılandırma dosyası hiçbir
+kod tarafından doğrudan içe aktarılmasa da “ses” kavramına bağlanabilir.
+4
+
+-- 4 of 7 --
+
+Klasik Yöntemle Karşılaştırma
+Ölçüt Bağımlılık tabanlı Kavram tabanlı
+Seçim ölçütü Dosya ve fonksiyon bağlantıları Ürün kavramları
+Haritanın kaynağı Koddan otomatik çıkarılır Ekip tarafından kurulur
+Kod dışı değişiklikler C oğunlukla görünmez Kavrama bağlanabilir
+Bakım yükü Düşük Haritanın güncel tutulması
+gerekir
+5
+
+-- 5 of 7 --
+
+Ortak Dil
+Tanım
+Ortak dil (ubiquitous language), bir yazılım projesinde geliştiricilerin, ürün
+sahiplerinin ve alan uzmanlarının aynı şeyler için aynı kelimeleri kullandığı
+paylaşılan sözcük dağarcığıdır. Terim, Eric Evans’ın alan güdümlü tasarım
+(Domain-Driven Design) yaklaşımından gelir (Evans, 2003). Evans’a göre bu
+kelimeler yalnızca toplantılarda değil, sınıf adlarında, fonksiyon adlarında ve
+testlerde de aynı biçimde kullanılmalıdır.
+Kavram Tabanlı Seçimle ˙Ilişkisi
+Kavram tabanlı test seçiminde kullanılan kelime listesi, projenin ortak dilinin
+bir parçası hâline gelir. “Ses” kelimesi kodda bir modül adı, testlerde bir etiket
+ve toplantıda bir konu başlığı olarak aynı anlamı taşır.
+Bunun pratik bir sonucu vardır: bir ürün sahibi “haber kapısında bir sorun
+var” dediğinde, geliştirici hangi koda bakacağını ve hangi testleri çalıştıracağını
+kelimenin kendisinden bilir. C eviri adımı ortadan kalktığı için yanlış anlaşılma
+azalır.
+Kelimeler ekipler arasında farklı anlamlar taşıyorsa harita bozulur. Bir ekip
+“kayıt” derken ses kaydını, başka bir ekip veritabanı kaydını kastediyorsa, aynı
+etiket iki farklı test grubunu işaret eder. Bu yüzden listedeki her kelimenin tek
+bir anlamı olmalı ve bu anlam yazılı olarak tutulmalıdır.
+6
+
+-- 6 of 7 --
+
+Sonuç
+Test etki analizi, büyük test takımlarında geri bildirim süresini kısaltmanın
+yerleşik bir yoludur. Klasik biçimi koddan otomatik çıkarılan bir bağımlılık
+grafiğine dayanır. Bu grafik ucuzdur, ancak kod dışındaki değişiklikleri ve
+çalışma anında kurulan bağlantıları göremez.
+Kavram tabanlı seçim bu boşluğu ürün bilgisiyle kapatır. Seçimi dosyalara
+değil ürünün parçalarına göre yaptığı için, değişikliğin kullanıcıya görünen etk-
+isine daha yakın bir test kümesi seçer. Bunun bedeli, haritanın elle kurulması
+ve güncel tutulmasıdır. Yeni bir özellik eklendiğinde ya da bir kavramın sınırı
+değiştiğinde harita güncellenmezse, yöntem fark edilmeden eksik test seçmeye
+başlar.
+Bu nedenle kavram tabanlı seçim tek başına güvenlik ağı olarak kullanılmamalıdır.
+Yaygın uygulama, günlük çalışmada seçilmiş testlerin, belirli aralıklarla ise bütün
+takımın çalıştırılmasıdır. Bütün takımın yakaladığı ama seçimin kaçırdığı her
+hata, haritada eksik bir bağlantıyı gösterir.
+Açık kalan soru, iki yöntemin nasıl birleştirileceğidir. Bağımlılık grafiği
+otomatik bir taban sağlayabilir, kavram haritası ise grafiğin göremediği bağlantıları
+bunun üzerine ekleyebilir. Bu birleşimin ne kadar bakım yükü getirdiği projenin
+büyüklüğüne ve kavramların ne kadar sık değiştiğine bağlıdır.
+Kaynaklar
+• Evans, E. (2003). Domain-Driven Design: Tackling Complexity in the
+Heart of Software. Addison-Wesley.
+• Rothermel, G. ve Harrold, M. J. (1996). Analyzing Regression Test Se-
+lection Techniques. IEEE Transactions on Software Engineering, 22(8).
+7
+
+-- 7 of 7 --

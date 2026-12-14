@@ -1,0 +1,206 @@
+Yazılım Kalitesi: Olmamalıdan Olmalıya
+Ömer Faruk Yavuz
+December 2026
+Özet
+Bir ürünün doğruluğunu iki şekilde tarif etmek mümkündür: olmaması gereken-
+leri sıralayarak ya da olması gerekeni tanımlayarak. Olmamalı listesi bilinen
+hataların listesidir. Listede bulunmayan her durum geçer, bu yüzden daha önce
+görülmemiş bir hata şekli yakalanmaz ve liste her yeni hatayla uzar. Olmalı
+listesi ise doğru durumun tanımıdır. Tanıma uymayan her durum, daha önce
+hiç görülmemiş olsa bile yakalanır. Olmalı tanımları, mevcut olmamalı mad-
+deleri gruplanarak ve her grubun hangi doğruyu bozduğu sorularak çıkarılabilir.
+Tanım oluşturulduktan sonra olmamalı tablosu ortadan kalkmaz, görevi değişir:
+tanımın kendisi olmaktan çıkar ve her olmalıya bağlı gerçek hata örneklerinin
+arşivi hâline gelir. Yeni bir hata önce hangi olmalıyı bozduğuna göre sınıflandırılır.
+Ardından o olmalının ölçümünün bu hatayı neden kaçırdığı sorulur. Bu döngü
+korunursa olmamalı tablosu büyüdükçe olmalı tablosu güçlenir. Döngü atlanıp
+hatalar doğrudan yasak olarak eklenirse sistem yeniden tek tek yama yapan bir
+yapıya döner.
+1
+
+-- 1 of 8 --
+
+Giriş
+Bir sistemde hata bulunduğunda en kolay tepki, o hatayı yakalayan yeni bir
+kontrol eklemektir. Bu tepki tek tek bakıldığında doğrudur: hata görülmüştür
+ve bir daha geçmemesi gerekir. Ancak zamanla bu yöntem belirli bir yapı üretir.
+Kontroller, yaşanmış olayların kopyası hâline gelir ve her biri tek bir hata şeklini
+tanır.
+Bu yapının sonucu tanıdıktır: testler “temiz” der ama ürün yine bozuk çıkar.
+Bunun nedeni, kontrollerin “ürün doğru mu?” sorusuna değil, “geçen sefer
+bozulan şey yine bozuldu mu?” sorusuna cevap vermesidir.
+Bu notta iki kavram kullanılır. Olmamalı listesi, bir üründe bulunmaması
+gereken durumların listesidir. Olmalı listesi ise doğru bir ürünün sahip olması
+gereken özelliklerin olumlu cümlelerle yazılmış tanımıdır.
+Yaygın kabul, olmamalı listesi yeterince uzadığında ürünün güvenli hâle
+geleceğidir. Bu not bu kabulden ayrılır. Uzun bir yasak listesi yalnızca geçmişi
+kapsar. Geleceği kapsayan şey doğrunun tanımıdır.
+Not; olmalı tanımlarının olmamalı maddelerinden nasıl çıkarılacağını ve son-
+radan gelen hata bilgisinin iki tablo arasında nasıl işleneceğini ele alır. Belirli
+bir ürünün kural listesi kapsam dışındadır.
+2
+
+-- 2 of 8 --
+
+˙Iki Liste Arasındaki Fark
+Olmamalı Listesi
+Olmamalı listesi bilinen kötü durumları sayar. Her madde tek bir hata şeklini
+tarif eder. Örneğin bir şifre alanı için:
+• Sifre boş olmaz.
+• Sifre dört harf olmaz.
+• Sifre yalnız rakamdan oluşmaz.
+• Sifre kullanıcı adıyla aynı olmaz.
+Bu listenin temel zayıflığı kapsamıdır. Listede yer almayan her durum kabul
+edilir. “123456789” dört harften uzundur, ama yalnız rakamdır; listeye bu
+madde eklenmeden önce kabul ediliyordu. Her yeni zayıf şifre türü yeni bir
+madde ister. Bu nedenle liste kendi başına hiçbir zaman tamamlanmaz.
+Olmalı Listesi
+Olmalı listesi doğru durumu tarif eder. Yukarıdaki dört yasak tek bir tanımla
+karşılanabilir:
+Sifre en az 12 karakterdir, en az iki tür karakter içerir ve kullanıcı
+adını içermez.
+Bu tanım, listede hiç yazılmamış zayıf şifreleri de yakalar. Kontrol “bu şifre
+bilinen kötü şifrelerden biri mi?” diye değil, “bu şifre tanıma uyuyor mu?” diye
+sorar.
+Başka Alanlardaki Karşılıkları
+Aynı ayrım farklı alanlarda farklı adlarla bilinir:
+• Güvenlik: Kullanıcı girdisinin doğrulanmasında izin listesi (allowlist)
+yaklaşımı, yasak listesi (denylist) yaklaşımına tercih edilir. Bunun gerekçesi,
+saldırganın yasak listesinde olmayan bir girdi biçimi bulmasının her zaman
+mümkün olmasıdır (OWASP, t.y.).
+• Yazılım tasarımı: Bir değişmez (invariant), sistemin her durumda sağlaması
+gereken bir koşuldur. Sözleşmeli tasarım (Design by Contract) bu koşulları
+açık olarak yazmayı ve çalışma anında denetlemeyi önerir (Meyer, 1992).
+• Test: Test hakemi (test oracle), bir çıktının doğru olup olmadığına karar
+veren mekanizmadır. Hakemi bulunmayan bir test, yalnız “sistem çöktü
+mü?” sorusuna cevap verebilir. Bu sorun literatürde oracle problem adıyla
+bilinir (Barr vd., 2015).
+3
+
+-- 3 of 8 --
+
+• Güvenlik açısından kritik sistemler: Otonom araçlar için yazılmış
+ISO 21448 standardı, bilinen tehlikeli senaryolar ile bilinmeyen tehlikeli
+senaryoları ayrı yönetir. Bilinmeyen senaryolar, sistemin davranış tanımını
+bozan durumlar aranarak bulunur (ISO, 2022).
+4
+
+-- 4 of 8 --
+
+Olmamalılardan Olmalı C ıkarma
+Yöntem
+Olmalı tanımları boşluktan yazılmaz. En güvenilir kaynak, daha önce biriktir-
+ilmiş olmamalı maddeleridir; çünkü bunlar gerçekte yaşanmış hatalardır. Dönüşüm
+şu adımlarla yapılır:
+1. Toplama. Bütün yasaklar, kontroller ve hata kayıtları tek bir listede
+birleştirilir.
+2. Gruplama. Aynı şeyin farklı biçimleri yan yana getirilir. Örneğin bir
+ses kaydında “konuşma ekibin sorusuyla başlamaz”, “konuşma cevapsız
+soruyla bitmez” ve “konuşmanın ilk cümlesi eksik olmaz” aynı gruba girer.
+3. Soyutlama. Her grup için “bu hatalar hangi doğruyu bozuyor?” sorusu
+sorulur ve cevap tek bir olumlu cümleyle yazılır. Yukarıdaki grubun cevabı
+şudur: “Her konuşma, konuşanın kendi tam cümleleriyle başlar ve biter.”
+4. Geri eşleme. Her olmamalı en az bir olmalıya bağlanır. Hiçbir yere
+bağlanamayan madde, tabloda henüz yazılmamış bir olmalı olduğunu gösterir.
+5. Genişlik sınaması. Her olmalıya “henüz görülmemiş bir hata şeklini de
+yakalar mı?” diye sorulur. Yalnız bilinen vakaları yakalayan bir cümle,
+kılık değiştirmiş bir yasaktır ve genelleştirilmesi gerekir.
+6. Ölçülebilir hâle getirme. Her olmalı için bitmiş üründe neyin ölçüleceği
+belirlenir. Ölçülemeyen bir olmalı bir dilek olarak kalır.
+˙Iyi Bir Olmalı Cümlesinin Özellikleri
+• Hatayı değil, doğru durumu tarif eder.
+• Tek bir özellik söyler.
+• Kodun dilinde değil, ürünün dilinde yazılır.
+• Bitmiş üründe ölçülebilir.
+• Belirli bir olaya ya da örneğe bağlı değildir.
+Genişlik Sınamasının Önemi
+Soyutlama adımında en sık yapılan hata, yasakların yalnızca olumlu kipe çevrilmesidir.
+“Konuşma ekibin sorusuyla başlamaz” cümlesini “konuşma ekibin sorusuyla
+başlamayan bir cümleyle başlar” biçiminde yazmak, yeni bir şey tanımlamaz.
+Cümle olumlu görünür, ama kapsamı yasakla aynıdır.
+Gerçek bir olmalı, grubun bütün üyelerini ve henüz görülmemiş benzerlerini
+kapsar. “Konuşanın kendi tam cümleleri” ifadesi ekibin sorusunu, yarım cümleyi
+ve cevapsız soruyu birlikte dışarıda bırakır: ekibin sesi konuşanın cümlesi değildir,
+yarım cümle de tam cümle değildir.
+5
+
+-- 5 of 8 --
+
+Olmalı Tanımından Sonra Olmamalı Tablosu
+Görev Değişimi
+Olmalı tablosu yazıldıktan sonra olmamalı tablosu silinmez. Görevi değişir:
+Özellik Olmalı tablosu Olmamalı tablosu
+˙Işlevi Doğrunun tanımı Gerçek hata örneklerinin arşivi
+Boyutu Kısa kalır Sürekli büyür
+Değişme sıklığı Seyrek Her yeni hatada
+Testteki karşılığı Ölçüm kuralları Regresyon örnekleri
+Olmamalı tablosu bu biçimiyle değerli bir kaynaktır. Her olmalının gerçekte
+nasıl bozulduğunu gösterir. Her örnek bir regresyon testine (regression test)
+dönüştürülebilir. Regresyon testi, daha önce düzeltilmiş bir hatanın sonraki
+değişikliklerle geri gelip gelmediğini denetleyen testtir.
+Yeni Bilginin ˙Işlenmesi
+Yeni bir hata görüldüğünde şu sıra izlenir:
+1. Hata olay olarak kaydedilir: ne oldu, nerede oldu.
+2. Hatanın hangi olmalıyı bozduğu belirlenir.
+3. Hata, olmamalı tablosuna o olmalının altına örnek olarak eklenir.
+4. O olmalının ölçümünün bu hatayı neden kaçırdığı sorulur. Ölçüm yarımsa
+genişletilir. Hata hiçbir olmalıya bağlanamıyorsa yeni bir olmalı yazılır.
+5. Örnek teste dönüştürülür ve sonraki her değişiklikte çalıştırılır.
+Bu sırada hata türünü kapatan şey olmamalı satırı değildir. Kapatan şey,
+dördüncü adımdaki ölçüm genişletmesidir. Olmamalı satırı yalnız kanıttır.
+Olmalının Yeniden Yazılması Gereken Durumlar
+Olmamalı tablosu, olmalı tablosunun nerede zayıf kaldığını da gösterir:
+• Bir olmalının altında örnekler birikiyorsa, tanım ya da ölçümü zayıftır.
+• Bir örnek iki olmalıya birden bağlanıyorsa, iki tanımın sınırları bir-
+birine karışmış olabilir.
+• Hiçbir olmalıya bağlanmayan örnekler toplanıyorsa, henüz adı kon-
+mamış bir kategori vardır.
+Bu nedenle soyutlama tek seferlik bir iş değildir. Belirli aralıklarla olma-
+malı örneklerine bakılıp olmalı tanımları yeniden yazılır. Her yeniden yazım
+öncekinin üzerine kurulur.
+6
+
+-- 6 of 8 --
+
+Temel Kural
+Döngünün bozulmasının en olası nedeni alışkanlıktır. Hata çıktığında en kısa
+yol, olmalıya bakmadan olmamalı tablosuna yeni bir satır ve yeni bir kontrol
+eklemektir. Bu yol izlendiğinde tablo kısa sürede eski hâline, yani uzun bir yasak
+listesine döner.
+Bunu önleyen kural şudur:
+Hiçbir olmalıya bağlanmayan olmamalı satırı tabloya giremez.
+7
+
+-- 7 of 8 --
+
+Sonuç
+Olmamalı listesi geçmişi kapsar, olmalı listesi geleceği. Yalnız yasaklarla çalışan
+bir sistem her yeni hata şeklinden sonra bir madde daha ister ve hiçbir zaman
+tamamlanmaz. Doğrunun tanımıyla çalışan bir sistem ise yeni hata şekillerinin
+önemli bir kısmını, hiç görmeden yakalar.
+˙Iki tablo birbirinin yerine geçmez. Olmalı tablosu ne aranacağını söyler. Ol-
+mamalı tablosu, aranan şeyin gerçekte nasıl bozulduğunu gösterir. ˙Ilişkinin yönü
+önemlidir: olmamalılar olmalılara bağlanır, tersi olmaz. Bu yön korunduğunda
+her yeni hata, yalnızca bir kontrol eklenmesine değil bir tanımın güçlenmesine
+yol açar.
+Yöntemin sınırları vardır. Bazı olmalılar ölçülmesi zor özellikleri tarif eder.
+“Her içerik parçası bütüne katkı verir” gibi bir tanım, uzun süre yarım ölçülebilir.
+Böyle durumlarda olmamalı örnekleri, ölçüm kurulana kadar tek güvenilir kanıt
+olarak kalır. Ayrıca soyutlamanın kalitesi onu yapan kişiye bağlıdır. Fazla dar
+bir olmalı yasaktan farksızdır. Fazla geniş bir olmalı ise ölçülemez.
+Açık kalan soru, soyutlamanın ne sıklıkla yenilenmesi gerektiğidir. C ok sık
+yenilenen tanımlar referans olma işlevini yitirir. C ok seyrek yenilenen tanımlar
+ise birikmiş örneklerin gerisinde kalır. Uygun aralık, ürünün ne kadar hızlı
+değiştiğine ve yeni hata türlerinin ne sıklıkla ortaya çıktığına bağlıdır.
+Kaynaklar
+• Barr, E. T., Harman, M., McMinn, P., Shahbaz, M. ve Yoo, S. (2015).
+The Oracle Problem in Software Testing: A Survey. IEEE Transactions
+on Software Engineering, 41(5).
+• ISO (2022). ISO 21448: Road vehicles — Safety of the intended function-
+ality. International Organization for Standardization.
+• Meyer, B. (1992). Applying “Design by Contract”. Computer, 25(10).
+• OWASP (t.y.). Input Validation Cheat Sheet. OWASP Cheat Sheet Se-
+ries.
+8
+
+-- 8 of 8 --

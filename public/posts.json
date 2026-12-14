@@ -1,5 +1,349 @@
 [
   {
+    "slug": "yazılım-kalitesi-olmamalıdan-olmalıya",
+    "title": "Yazılım Kalitesi: Olmamalıdan Olmalıya",
+    "date": "2026-12-14",
+    "description": "Metin, bir ürünün doğruluğunu olmaması gerekenleri sıralayarak ya da olması gerekeni tanımlayarak tarif etmenin iki yolunu karşılaştırır. Her hata için yeni bir kontrol eklemenin kontrolleri yaşanmış olayların kopyasına çevirdiği ve testlerin temiz dediği hâlde ürünün bozuk çıkmasına yol açtığı belirtilir. Olmamalı listesinin bilinen hataları saydığı, listede olmayan her durumu geçirdiği ve hiçbir zaman tamamlanmadığı şifre örneğiyle gösterilir; olmalı listesinin doğru durumu tarif ederek görülmemiş hata şekillerini de yakaladığı savunulur. Aynı ayrımın güvenlikte izin listesi ile yasak listesi, tasarımda değişmez ve sözleşmeli tasarım, testte hakem problemi ve otonom araçlar için ISO 21448 standardında karşılık bulduğu belirtilir. Olmalı tanımlarının olmamalı maddelerinden çıkarılması altı adımda verilir: toplama, gruplama, soyutlama, geri eşleme, genişlik sınaması ve ölçülebilir hâle getirme. İyi bir olmalı cümlesinin özellikleri sayılır; yasağı yalnızca olumlu kipe çevirmenin kılık değiştirmiş bir yasak ürettiği vurgulanır. Olmalı tablosu yazıldıktan sonra olmamalı tablosunun silinmediği, gerçek hata örneklerinin arşivine ve regresyon testlerinin kaynağına dönüştüğü bir tabloyla açıklanır. Yeni hatanın işlenmesi beş adımda tarif edilir ve hata türünü kapatan şeyin olmamalı satırı değil ölçümün genişletilmesi olduğu belirtilir. Biriken örneklerin zayıf tanımı, çift bağlanan örneklerin karışan sınırları gösterdiği ifade edilir ve hiçbir olmalıya bağlanmayan olmamalı satırının tabloya giremeyeceği temel kural olarak konur. Sonuçta ölçülmesi güç olmalıların, soyutlamanın kişiye bağlılığının ve yenileme sıklığının açık kaldığı belirtilir.",
+    "pdf": "Yazılım_Kalitesi__Olmamalıdan_Olmalıya.pdf",
+    "thumb": "thumbs/yazılım-kalitesi-olmamalıdan-olmalıya.png",
+    "addedAt": "2026-12-14T14:24:33.335Z",
+    "pages": 8,
+    "belge": "BELGE-410",
+    "related": [
+      "yazılım-testi-oracle-problemi",
+      "duvarlarla-i-lerlemek-test-güdümlü-geliştirmeden-ölçüt-önceliği-i-lkesine",
+      "09-spec-driven-development",
+      "otomasyon-ve-hatalardan-öğrenme",
+      "hata-avcılığı-yazılımda-kalite-pratikleri",
+      "06-davranis-geometrisinin-dogrulanmasi",
+      "architectural-fitness-function-ratchet",
+      "yazılım-testi-katmanlı-regresyon-stratejisi",
+      "yazılım-kalitesi-amaç-zanaat-bilgisi-ve-yargı",
+      "kalite-yönetimi-gereksiz-testin-ayıklanması",
+      "yazılım-testi-test-etki-analizi"
+    ],
+    "title_en": "Software Quality: From Must-Nots to Musts",
+    "description_en": "The text compares two ways of describing a product's correctness: listing what must not happen or defining what must hold. Adding a new check for each defect is said to turn checks into copies of past incidents and to produce a product that fails while the tests report clean. Using a password example, the must-not list is shown to enumerate known defects, to let through every case it does not name and never to be complete; the must list is argued to describe the correct state and so to catch defect shapes never seen before. The same distinction is said to appear as allowlist versus denylist in security, as invariants and Design by Contract in software design, as the oracle problem in testing, and in the ISO 21448 standard for autonomous vehicles. Deriving must definitions from existing must-not items is given in six steps: collection, grouping, abstraction, back-mapping, breadth testing and making measurable. The properties of a good must sentence are listed, and merely restating a prohibition in positive form is stressed to yield a prohibition in disguise. A table explains that once the must table is written the must-not table is not deleted but becomes an archive of real defect examples and the source of regression tests. Handling a new defect is described in five steps, and what closes a defect class is said to be the widening of the measurement rather than the must-not row, which is only evidence. Accumulating examples under one must are said to indicate a weak definition, examples linked to two musts blurred boundaries, and unlinked examples an unnamed category; the core rule is set that no must-not row may enter the table without being linked to a must. The conclusion notes the limits of hard-to-measure musts and of abstraction that depends on the person doing it, and leaves open how often abstractions should be renewed.",
+    "priority": 8
+  },
+  {
+    "slug": "yazılım-testi-test-etki-analizi",
+    "title": "Yazılım Testi: Test Etki Analizi",
+    "date": "2026-12-14",
+    "description": "Metin, bir kod değişikliğinden sonra bütün test takımını çalıştırmak yerine yalnızca etkilenebilecek testleri seçme yöntemi olan test etki analizini ele alır. Büyük takımlarda geri bildirimin gecikmesi sorun olarak konur ve Rothermel ile Harrold'un regresyon testi seçimi bu sorunun yerleşik çözümü olarak tanıtılır. Etkinin kod yapısından okunabileceği yönündeki yaygın kabulün eksik olduğu, çünkü kod yapısının ürünün kullanıcıya görünen davranışını tam yansıtmadığı belirtilir. Klasik yöntem bağımlılık grafiği üzerinden açıklanır; grafiğin statik analizle ya da testlerin bir kez çalıştırılıp kapsam haritası çıkarılmasıyla elde edilebileceği gösterilir. Yöntemin sınırları üç durumda toplanır: kod dışı dosyalarda yapılan değişiklikler, çalışma anında kurulan bağlantılar ve çok yere bağlı ortak dosyalar. İlk ikisinde eksik, üçüncüsünde gereğinden fazla test seçildiği belirtilir. Kavram tabanlı test seçimi, seçimi dosyalara değil ürünün kullanıcıya ve ekibe görünen kavramlarına göre yapan bir tür olarak tanımlanır; testlerin ve kod parçalarının kavramlarla etiketlendiği, değişikliğin dokunduğu kavramın testlerinin çalıştırıldığı üç adımlı işleyiş açıklanır. Kavram listesi ile eşleşmelerin bir alan haritası oluşturduğu ve bu haritanın kod grafiğinde görünmeyen bağlantıları da içerebildiği gösterilir; iki yöntem bir tabloda karşılaştırılır. Evans'ın ortak dil kavramıyla ilişki kurulur ve her kelimenin tek ve yazılı bir anlamı olması gerektiği vurgulanır. Sonuçta yöntemin güvenilirliğinin haritanın güncel tutulmasına bağlı olduğu, bu nedenle bütün takımın belirli aralıklarla çalıştırılması gerektiği ve iki yöntemin birleşiminin açık soru olarak kaldığı belirtilir.",
+    "pdf": "Yazılım_Testi__Test_Etki_Analizi.pdf",
+    "thumb": "thumbs/yazılım-testi-test-etki-analizi.png",
+    "addedAt": "2026-12-14T14:18:22.942Z",
+    "pages": 7,
+    "belge": "BELGE-409",
+    "title_en": "Software Testing: Test Impact Analysis",
+    "description_en": "The text examines test impact analysis, a method that selects only the tests a code change may affect instead of running the entire suite. Delayed feedback in large suites is set out as the problem, and Rothermel and Harrold's regression test selection is introduced as its established solution. The common assumption that impact can be read from code structure is said to be incomplete, because code structure does not fully reflect the product's user-visible behaviour. The classical method is explained through a dependency graph; the graph is shown to be obtainable through static analysis or by running the tests once and recording a coverage map. The limits of the method are gathered into three cases: changes in non-code files, connections established at runtime, and shared files linked to many places. In the first two, too few tests are said to be selected; in the third, too many. Concept-based test selection is defined as a variant that selects by the product concepts visible to users and the team rather than by files; its three-step operation is explained, in which tests and code parts are tagged with concepts and the tests of the concepts a change touches are run. The concept list and its mappings are shown to form a domain map that can include connections invisible in the code graph; the two methods are compared in a table. A link is drawn to Evans's ubiquitous language, and it is stressed that each word should carry a single, written meaning, since a term used differently by two teams points one tag at two test groups. The conclusion states that the reliability of the method depends on keeping the map current, that the full suite must therefore still be run at intervals, with every failure it catches revealing a missing link in the map, and that combining the two methods remains an open question.",
+    "priority": 6,
+    "related": [
+      "yazılım-testi-katmanlı-regresyon-stratejisi",
+      "kalite-yönetimi-gereksiz-testin-ayıklanması",
+      "yazılım-bakımı-değişikliğin-yayılması",
+      "yazılım-testi-öncelik-sırası",
+      "yazılım-testi-dört-soru-ile-test-sınıflandırması",
+      "test-mühendisliği-yeterlilik-etkinlik-güvenilirlik",
+      "çekirdek-katmandan-sınırlı-bağlamlara-domain-odaklı-mimariye-evrimsel-geçiş",
+      "anlamın-sınırları-wittgenstein-dan-ontolojiye-ve-domain-driven-design-a",
+      "yazilim-test-turleri",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
+    ]
+  },
+  {
+    "slug": "duygu-düzenleme-haklılık-arayışı-ve-kaçınma",
+    "title": "Duygu Düzenleme: Haklılık Arayışı ve Kaçınma",
+    "date": "2026-12-08",
+    "description": "Metin, duygusal acıdan kaçınmanın yaygın bir biçimi olarak duygunun tartışmaya çevrilmesini ele alır. Yaşantısal kaçınma, entelektüelleştirme ve duygu düzenleme kavramları tanımlanır; duygu düzenlemenin yalnızca bir teknik meselesi olduğu kabulünün eksik olduğu, düzenlenmesi güç duygunun çoğu zaman eski bir öğrenmenin ürünü olduğu belirtilir. Duyguyu bildiren cümle ile hüküm veren cümle ayrılır; hükmün duygunun yerini aldığında dikkati bedensel duygudan zihinsel kanıtlamaya kaydırarak kısa vadede koruduğu gösterilir. Wegner'in bastırma bulgusundan hareketle hissedilmeyen duygunun geri döndüğü ve her dönüşte yeni gerekçe, daha katı kural ve daha geniş genelleme gerektirdiği, yorgunluğun acıdan çok onu kapıda tutma çabasından doğduğu savunulur; Lieberman'ın adlandırma bulgusu karşı kanıt olarak sunulur. Haklı olmak ile iyileşmenin ayrı süreçler olduğu vurgulanır. Çocuklukta birlikte düzenleme, duygu koçluğu ve geçersiz kılan çevre üzerinden duygudan kaçınmanın nasıl öğrenildiği açıklanır; düşünceye çekilmenin açıklama, kural koyma ve haklı çıkma biçimleri sayılır ve bu yolun kusur değil zamanında işlev görmüş bir uyum olduğu belirtilir. Ebeveynlerin çoğunlukla kötü niyetle değil kendilerine de eşlik edilmediği için eşlik etmediği, bunun çocuktaki eksikliği gidermediği ifade edilir. İlişki aramama tercihi hem özgürlük hem yük olarak ele alınır; kaçınmadan doğan tercihin genelleme ve kesinlik, tartılmış tercihin birinci tekil ve sakin dil taşıdığı belirtilir. Sonuçta katı bir hüküm belirdiğinde hangi duyguyu koruduğunun sorulması önerilir; her haklılık iddiasının kaçınma olmadığı ve travmatik içerikte uzman eşliği gerekebileceği sınırlılık olarak kaydedilir.",
+    "pdf": "Duygu_Düzenleme__Haklılık_Arayışı_ve_Kaçınma.pdf",
+    "thumb": "thumbs/duygu-düzenleme-haklılık-arayışı-ve-kaçınma.png",
+    "addedAt": "2026-12-08T15:28:47.551Z",
+    "pages": 8,
+    "belge": "BELGE-408",
+    "related": [
+      "duygu-düzenleme-entelektüelleştirme-ve-açıklamadan-durabilmek",
+      "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
+      "duygu-yo-netimi-olgu-ile-hu-kmu-n-ayrılması",
+      "duygu-psikolojisi-duygu-ve-hik-ye-ayrımı",
+      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
+      "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
+      "duygu-psikolojisi-ruminasyon-ve-duygu-düzenleme",
+      "benlik-psikolojisi-olay-ile-hu-ku-m-ayrımı",
+      "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
+      "duygusal-farkındalık-tanımayı-hızlandırmanın-dört-adımı",
+      "duygu-psikolojisi-birincil-ve-i-kincil-duygu",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
+    ],
+    "title_en": "Emotion Regulation: The Pursuit of Being Right and Avoidance",
+    "description_en": "The text examines turning an emotion into an argument as a common form of avoiding emotional pain. Experiential avoidance, intellectualisation and emotion regulation are defined; the assumption that emotion regulation is merely a matter of technique is said to be incomplete, since an emotion that is hard to regulate is often the product of an earlier learning. A sentence that reports a feeling is separated from one that delivers a verdict; when the verdict replaces the feeling, it is shown to protect in the short term by shifting attention from bodily feeling to mental argument. Drawing on Wegner's findings on suppression, the unfelt emotion is argued to return, each return requiring a new justification, a stricter rule and a wider generalisation, so that fatigue arises less from the pain itself than from the effort of keeping it at the door; Lieberman's affect-labelling finding is offered as the counterpoint. Being right and healing are stressed as separate processes. How avoidance of emotion is learned in childhood is explained through co-regulation, emotion coaching and the invalidating environment; explanation, rule-making and being right are listed as forms of retreat into thought, and this path is described not as a defect but as an adaptation that once served a function. Parents are said mostly to fail to accompany emotion not from ill will but because they were not accompanied themselves, which does not remove the deficit left in the child. The choice not to seek a relationship is treated as both freedom and burden; a choice born of avoidance is said to carry generalisation and certainty, a weighed choice a calm first-person voice. The conclusion recommends asking, when a rigid verdict appears, which feeling it protects; that not every claim of being right is avoidance, and that traumatic content may require professional support, are recorded as limits.",
+    "priority": 7,
+    "bolum": "insan",
+    "series": "Duygu & Öz-Yönetim"
+  },
+  {
+    "slug": "yakın-i-lişkiler-okumak-ve-okunmak",
+    "title": "Yakın İlişkiler: Okumak ve Okunmak",
+    "date": "2026-12-08",
+    "description": "Metin, gündelik ve yakın ilişkilerde karşılıklı okumayı iki soru üzerinden ele alır: kişinin istemeden kendisi hakkında ne kadar bilgi verdiği ve başkasını okumanın ne zaman meşru bir anlama çabası, ne zaman ilişkiyi bozan bir alışkanlık olduğu. Ekman ve Friesen'den alınan sızıntı kavramı tanımlanır; Watzlawick'in içerik ve ilişki düzeyi ile Goffman'ın verilen ve yayılan ifade ayrımından hareketle içeriğin seçildiği, biçimin ise büyük ölçüde seçilemediği belirtilir. Sızıntının yoğunlaştığı yerler sertlik dağılımı, tekrar, boşluk, kendini tanımlama biçimi ve yargıda kullanılan ölçü olarak sıralanır; sohbetteki kanallar ayrıca dökülür. İletişim kurmamanın mümkün olmadığı, ancak sızıntının anlamının gözlemlenemediği ve çıkarımın tek işaretten değil tekrar eden örüntüden güç kazandığı vurgulanır. İnceleme ile ilgi arasındaki ayırt edici ölçüt gizleme olarak konur: inceleyen gördüğünü saklar, ilgi gösteren uygun anda söyler ve sorar. Gözlemin etik değeri niyet, sınır ve kesinlik iddiası üzerinden değerlendirilir; sürekli incelemenin kişiyi konuşmanın kıyısına ittiği ve karşı tarafı kapattığı belirtilir. İnsan okumanın açılıp kapanan bir mod olduğu, kişinin içinde bulunduğu ilişkiyi dışarıdan baktığı ilişkiler kadar iyi okuyamadığı, gözlemi paylaşmak ile yorumu dayatmanın ayrı edimler olduğu ve çekimin analizden önce geldiği savunulur. Sonuçta yakınlığın okunan taraf olmayı da kabul etmeyi gerektirdiği ileri sürülür; gizleme ölçütünün her durumda yetmediği ve gözlem paylaşımının da örtülü yoruma dönüşebileceği sınırlılık olarak belirtilir.",
+    "pdf": "Yakın_İlişkiler__Okumak_ve_Okunmak.pdf",
+    "thumb": "thumbs/yakın-i-lişkiler-okumak-ve-okunmak.png",
+    "addedAt": "2026-12-08T13:10:17.794Z",
+    "pages": 8,
+    "belge": "BELGE-407",
+    "related": [
+      "i-nsan-okuma-gözlem-kayıt-ve-hipotez-sınama",
+      "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
+      "sosyal-algı-i-nsanı-okumanın-kanalları-ve-sınırları",
+      "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
+      "duygu-psikolojisi-mikro-i-fadeler-ve-sınırları",
+      "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
+      "i-letişim-kuramı-kelimenin-üstü-ve-altı",
+      "sosyal-algı-duygudan-soyutlayarak-i-nsan-okuma",
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "kişilerarası-algı-rol-persona-ve-gölge",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
+    ],
+    "title_en": "Close Relationships: Reading and Being Read",
+    "description_en": "The text approaches mutual reading in everyday and close relationships through two questions: how much a person reveals about themselves without intending to, and when reading another person is a legitimate effort to understand and when it is a habit that damages the relationship. The concept of leakage, taken from Ekman and Friesen, is defined; drawing on Watzlawick's content and relationship levels and Goffman's distinction between expressions given and given off, content is said to be chosen while form largely is not. The places where leakage concentrates are listed as the distribution of harshness, repetition, absence, the way one describes oneself, and the standard used in judging others; the channels in conversation are set out separately. It is stressed that one cannot not communicate, yet the meaning of leakage cannot be observed, and an inference gains strength from a recurring pattern rather than a single sign. Concealment is proposed as the criterion separating scrutiny from interest: the scrutiniser keeps what was seen, the interested person mentions it at a suitable moment and asks. The ethical value of observation is assessed through intention, boundary and the claim to certainty; constant scrutiny is said to push a person to the edge of the conversation and to make the other side close up. Reading people is argued to be a mode that can be switched on and off, a person is said to read their own relationship less well than relationships observed from outside, sharing an observation and imposing an interpretation are separated as distinct acts, and attraction is said to precede analysis. The conclusion holds that closeness requires accepting being read as well as reading; the insufficiency of the concealment criterion in some cases and the possibility that shared observation carries a covert interpretation are noted as limits.",
+    "priority": 7,
+    "bolum": "insan",
+    "series": "İnsan Okuma & Sosyal Algı"
+  },
+  {
+    "slug": "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden",
+    "title": "Beden Kuramı: Nesne, Özne ve İşaret Olarak Beden",
+    "date": "2026-12-08",
+    "description": "Metin, beden hakkındaki bilginin disiplinler arasında bölündüğünü ve bu bölünmenin bedenin aynı anda bir şey, bir ben ve bir işaret olduğunu gizlediğini ele alır. Homeostaz, iç algı, otonom sinir sisteminin alarm ve gevşeme durumları ile kendini izleme terimleri tanımlanır; metin zihinsel etkinliğin bedensel bedeli olmadığı kabulünden ayrılır. Bedenin hücreden sisteme katmanlı yapısı ve başlıca sistemleri verilir; bütün sistemlerin alma, taşıma, yönetme ile koruma ve atma işlerine indirgendiği ve bunları ölçme, karşılaştırma ve düzeltme biçimindeki geri besleme döngüsünün birleştirdiği belirtilir. Psikolojide duygunun önce bedensel bir değişim olarak ortaya çıkıp adını sonradan aldığı, dansta ise bedenin ağırlık, gerilim, ritim ve temasla anlam ilettiği açıklanır. Düşünce akışının dikkatin bedene yönelmesi, akış durumu, gevşeme, yorgunluk, açık işin kapanması ve güçlü duyumla geri çekildiği; bastırmanın ise Wegner'in ironik süreci nedeniyle düşünceyi canlı tuttuğu gösterilir. Zihinsel yükün cinsel işlevi otonom denge, dikkatin bölünmesi, kendini izleme, kısır döngü ve hormonal etki yoluyla bozduğu; uykuda ereksiyonun korunmasının çoğunlukla psikolojik kökene işaret ettiği ve yoğun zihinsel çalışmanın etkisinin işin türünden değil gevşeme süresinin yokluğundan doğduğu belirtilir. Bedenin sinyal ürettiği, anlamı ise okuyanın kurduğu; disiplinlerin aynı bedene farklı sorular sorduğu tablo hâlinde verilir. Sekiz varoluş biçimi nesne, özne ve işaret kategorilerine indirgenir. Sonuçta gevşemenin ödül değil önkoşul olduğu, zihinsel işin bedelinin bedenden ödendiği ve tek işaretten hüküm çıkarmanın yöntemsel hata olduğu savunulur; nesne olan bedenin nasıl özne olduğu sorusu açık bırakılır.",
+    "pdf": "Beden_Kuramı__Nesne__Özne_ve_İşaret_Olarak_Beden.pdf",
+    "thumb": "thumbs/beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden.png",
+    "addedAt": "2026-12-08T13:04:53.793Z",
+    "pages": 13,
+    "belge": "BELGE-406",
+    "title_en": "Theory of the Body: The Body as Object, Subject and Sign",
+    "description_en": "The text examines how knowledge of the body is divided among disciplines and how this division hides the fact that the body is at once a thing, a self and a sign. Homeostasis, interoception, the alarm and relaxation states of the autonomic nervous system, and spectatoring are defined; the text departs from the assumption that mental activity has no bodily cost. The layered structure of the body from cell to system and its main systems are given; all systems are reduced to intake, transport, regulation, and protection and disposal, joined by a feedback loop of measuring, comparing and correcting. In psychology emotion is explained as first appearing as a bodily change and being named afterwards; in dance the body conveys meaning through weight, tension, rhythm and contact. The flow of thought is shown to recede when attention turns to the body, in flow states, in relaxation, in fatigue, when an open task is closed and under strong sensation, while suppression keeps the thought alive through Wegner's ironic process. Mental load is said to impair sexual function through autonomic balance, divided attention, spectatoring, a vicious circle and hormonal effects; preserved sleep erections are said mostly to indicate a psychological origin, and the effect of intensive mental work is attributed not to the type of work but to the absence of relaxation time. The body is described as producing signals whose meaning is constructed by the reader, and the different questions disciplines put to the same body are tabulated. Eight modes of existence are reduced to the categories of object, subject and sign. The conclusion argues that relaxation is a precondition rather than a reward, that the cost of mental work is paid by the body, and that drawing a verdict from a single sign is a methodological error; how the body as object becomes a subject is left open.",
+    "priority": 6,
+    "bolum": "insan",
+    "series": "Duygu & Öz-Yönetim",
+    "related": [
+      "duruş-bedenden-karaktere-geçiş",
+      "beden-dili-bakmadan-yürüyüşün-anlamı",
+      "sosyal-algı-i-nsanı-okumanın-kanalları-ve-sınırları",
+      "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
+      "zihin-yönetimi-alarmı-tanımak",
+      "dikkat-eğitimi-olarak-meditasyon-temel-bir-çerçeve",
+      "davranıs-ın-no-rokimyasal-temelleri-motivasyon-o-du-l-ve-gu-nlu-k-deneyim",
+      "cinsel-i-stek-ac-lık-deg-il-i-s-tah",
+      "cinsel-senaryo-i-steg-in-bas-ladıg-ı-yer-ve-kilit-halka",
+      "duyular-ve-dikkat-koku-mu-zik-ve-anda-kalma",
+      "duygu-psikolojisi-duygu-ile-davranış-arasındaki-mesafe",
+      "yaşayan-zekanın-çekirdeği-olarak-proto-öz-farkındalık"
+    ]
+  },
+  {
+    "slug": "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma",
+    "title": "İletişim Kuramı: Sözün Bedeli ve Dolaylı Konuşma",
+    "date": "2026-12-08",
+    "description": "Metin, sözün bedeli yükseldiğinde insanların daha az, daha dolaylı ve inkâr edilebilir biçimde konuştuğunu ele alır. Sözün bedeli, bir ifadenin söyleyene dönebilecek olumsuz sonuçlarının toplamı olarak tanımlanır; mahkeme, diplomasi, baskıcı düzen, katı hiyerarşi ve küçük yerleşim bu ortamlara örnek verilir. Böyle ortamlarda insanların yalnızca sustuğu kabulü reddedilir; iletişimin durmadığı, Hall'un yüksek bağlam kavramıyla biçim değiştirdiği belirtilir. Dolaylı iletişimin araçları sıralanır: susma, ima ve inkâr edilebilirlik, sözün yerini alan işaretler, aracı kullanımı, yoklama, kalıp söz, iki katmanlı konuşma, yazıdan kaçınma ve şakanın koruması. Pinker, Nowak ve Lee'nin rüşvet örneği ile Brown ve Levinson'ın yüz kavramı bu araçların işlevini açıklamak için kullanılır. Herkesin bildiği ile ortak bilgi ayrılır; imanın bilgiyi karşıya geçirip ortak bilgi üretmediği, Kralın Yeni Giysileri örneğiyle gösterilir. Katılımın beklendiği yerde susmanın da bir söz sayıldığı Havel'in manav örneğiyle, tercih çarpıtmanın düzenleri sağlam gösterip ani çöküşe açık bıraktığı Kuran'ın çözümlemesiyle açıklanır. Bedelli sözün ucuz konuşmaya göre daha inandırıcı olduğu sinyal kuramıyla savunulur; açık konuşmanın bir ayrıcalık olduğu ve kimin açık, kimin dolaylı konuştuğundan güç dağılımının okunabileceği belirtilir. Güvenin basamaklı kurulması, soru sormanın bedeli, dedikodu ve dinleyenin payı ele alınır. Sonuçta dolaylılığın yanlış anlaşılma ve kötü haberin yukarı ulaşmaması gibi maliyetleri olduğu, dolaylılığın her zaman bedel hesabından doğmadığı ve dijital kaydın bu dengeyi nasıl değiştirdiğinin açık kaldığı ileri sürülür.",
+    "pdf": "İletişim_Kuramı__Sözün_Bedeli_ve_Dolaylı_Konuşma.pdf",
+    "thumb": "thumbs/i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma.png",
+    "addedAt": "2026-12-08T13:04:37.404Z",
+    "pages": 9,
+    "belge": "BELGE-405",
+    "title_en": "Communication Theory: The Cost of Speech and Indirect Talk",
+    "description_en": "The text examines how people speak less, more indirectly and more deniably when the cost of speech rises. The cost of speech is defined as the sum of the negative consequences a statement can bring back on the speaker; the courtroom, diplomacy, repressive regimes, rigid hierarchies and small communities are given as examples. The assumption that people in such settings simply fall silent is rejected; communication is said not to stop but to change form, in line with Hall's notion of high-context communication. The tools of indirect communication are set out: silence, implication and plausible deniability, signals that replace words, intermediaries, probing, formulaic speech, two-layered talk, avoidance of writing and the protection of humour. Pinker, Nowak and Lee's bribery example and Brown and Levinson's concept of face are used to explain how these tools work. Mutual awareness is separated from common knowledge; implication is shown through The Emperor's New Clothes to pass information across without creating common knowledge. Silence where participation is expected is explained as itself a statement through Havel's greengrocer, and preference falsification is shown through Kuran's analysis to make regimes appear solid while leaving them open to sudden collapse. Costly speech is argued through signalling theory to be more credible than cheap talk; plain speech is described as a privilege, and the distribution of power is said to be readable from who speaks plainly and who speaks indirectly. The staged building of trust, the cost of asking questions, gossip and the listener's share of the work are addressed. The conclusion holds that indirectness has costs such as misunderstanding and bad news failing to travel upward, that indirectness does not always arise from cost calculation, and that how permanent digital records change this balance remains open.",
+    "priority": 5,
+    "bolum": "insan",
+    "series": "İletişim & Dil",
+    "related": [
+      "i-lişki-psikolojisi-dolaylı-i-letişimin-maliyeti",
+      "edimbilim-sözün-i-çeriği-ve-söylenme-sebebi",
+      "i-letişim-kuramı-söz-bağlar-davranış-bağlamaz",
+      "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
+      "i-letişim-kuramı-kelimenin-üstü-ve-altı",
+      "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
+      "i-nsan-okuma-emin-blöf-yapan-ve-baskıya-açık",
+      "sosyal-psikoloji-sahne-i-mge-ve-adı-konmamış-kayıp",
+      "herkes-konus-abildig-inde-u-retken-yapay-zeka-c-ag-ında-kanıtın-stratejik-deg-eri",
+      "i-letişim-yazılı-ve-sözlü-kanalda-zor-mesaj",
+      "mu-hendislikte-go-ru-nu-rlu-k-gu-c-ve-stratejik-konumlanma",
+      "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
+    ]
+  },
+  {
+    "slug": "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler",
+    "title": "Bilişsel Bilim: Analojik Modeller ve Gündelik Nesneler",
+    "date": "2026-12-08",
+    "description": "Metin, gündelik nesnelerin soyut ya da doğrudan gözlenemeyen bir şeyin yapısını gösteren model işlevi gördüğünü ele alır. Analoji, kaynak alan, hedef alan ve analojik model terimleri tanımlanır; benzetmenin yalnızca anlatımı süsleyen bir araç olduğu kabulüne karşı Lakoff ve Johnson'ın metaforun düşüncenin yapı taşı olduğu görüşü izlenir. Ölçekli fiziksel modeller, matematiksel modeller ve benzetimler kapsam dışında bırakılır. Gündelik nesneler dört kümede toplanır: matruşka, buzdağı, soğan, ağaç ve yapboz katman ve yapı modelleri; kum saati, nehir, mum, tohum ve merdiven zaman ve süreç modelleri; zincir, domino, saat çarkları, örümcek ağı, köprü, terazi, satranç tahtası ile sahne ve perde ilişki ve sistem modelleri; küre maketi, harita, pusula ve ayna bilgi ve yön modelleri olarak sıralanır. Zaman akıyor türü ifadeler kavramsal metaforun dilde yerleşmiş biçimleri olarak gösterilir. Analoji, metafor, kavramsal metafor, model, zihinsel model ve sembol ayrılır; sembolde bağın uzlaşıya, analojik modelde yapıya dayandığı belirtilir. Gentner'in yapı eşlemesi kuramıyla aktarılan şeyin nesnelerin özellikleri değil aralarındaki ilişkiler olduğu açıklanır; kaynaktan taşınan çıkarımın kanıt değil hedefte sınanacak bir varsayım olduğu vurgulanır. Atom ile güneş sistemi ve elektrik ile su örnekleri incelenir. Hesse'nin olumlu, olumsuz ve nötr analoji ayrımıyla her modelin bir geçerlilik sınırı olduğu gösterilir. Sonuçta modelin açıklama gücü ile yanıltma riskinin aynı kaynaktan geldiği, sınırın ancak hedef alan incelenerek bulunacağı ve fark edilmeyen dil metaforlarının sınırının sorgulanmadığı ileri sürülür.",
+    "pdf": "Bilişsel_Bilim__Analojik_Modeller_ve_Gündelik_Nesneler.pdf",
+    "thumb": "thumbs/bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler.png",
+    "addedAt": "2026-12-08T13:04:19.064Z",
+    "pages": 8,
+    "belge": "BELGE-404",
+    "title_en": "Cognitive Science: Analogical Models and Everyday Objects",
+    "description_en": "The text examines how everyday objects function as models that show the structure of something abstract or not directly observable. Analogy, source domain, target domain and analogical model are defined; against the assumption that comparison merely decorates exposition, it follows Lakoff and Johnson's view that metaphor is a building block of thought itself. Scale physical models, mathematical models and simulations are excluded. Everyday objects are grouped in four clusters: the nesting doll, iceberg, onion, tree and jigsaw as layer and structure models; the hourglass, river, candle, seed and ladder as time and process models; the chain, dominoes, clockwork gears, spider web, bridge, scales, chessboard, and stage and curtain as relation and system models; the globe, map, compass and mirror as knowledge and direction models. Expressions such as time flows are shown as entrenched linguistic forms of conceptual metaphor. Analogy, metaphor, conceptual metaphor, model, mental model and symbol are distinguished; in a symbol the link rests on convention, in an analogical model on structure. Using Gentner's structure-mapping theory, what is transferred is explained to be the relations between objects rather than their attributes, and an inference carried over from the source is stressed to be not evidence but a hypothesis to be tested in the target. The atom as solar system and electricity as water are examined. With Hesse's distinction of positive, negative and neutral analogy, every model is shown to have a limit of validity. The conclusion argues that a model's explanatory power and its risk of misleading come from the same source, that the limit can be found only by studying the target domain itself, and that the limits of unnoticed linguistic metaphors go unquestioned; whether thought without analogy is possible remains open.",
+    "priority": 3,
+    "related": [
+      "yapısal-i-zomorfizm-kaynaklar-gelenekler-sentez",
+      "yaratıcılık-alanlar-arası-fikir-taşıma",
+      "zihinsel-model-yabancı-sistemi-anlama-yordamı",
+      "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları",
+      "düşünme-araçları-şekil-kataloğu",
+      "haritalama-koddan-kavrama-bir-zihinsel-hamlenin-anatomisi",
+      "kavramsal-çarpıştırma-yöntemi-ve-negatif-bilginin-kısıt-geometrisi",
+      "disiplinler-arası-transferin-ölçütleri",
+      "i-zdüşüm-ve-yapı-görünmezliğin-disiplinlerarası-i-zi",
+      "anlamın-sınırları-wittgenstein-dan-ontolojiye-ve-domain-driven-design-a",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
+    ]
+  },
+  {
+    "slug": "algı-görmeyi-çizimle-eğitmek",
+    "title": "Algı: Görmeyi Çizimle Eğitmek",
+    "date": "2026-12-08",
+    "description": "Metin, elle çizim ile yapay zekâ ile görsel üretimini aynı işin iki yolu olarak değil, iki ayrı çıktı olarak ele alır: birincisi kişide kalan bir beceri, ikincisi yalnızca bir görsel üretir. Gözlemden çizim ve çizim etkisi terimleri tanımlanır; kapsam yetişkin başlangıç öğrencisinin bilişsel ve duygusal kazançlarıyla sınırlanır. Çizimin gündelik bakıştaki kategori kısa yolunu kapatıp oranı, açıyı ve ışığı tek tek saptatması görmenin eğitimi olarak açıklanır; el ve göz eşgüdümü, perspektif, form ve kompozisyon bu çerçevede sıralanır. Süreç ile sonuç ayrımı kurulur. Çizilen kelimelerin yazılanlardan daha iyi hatırlandığı, kırk beş dakikalık bir sanat oturumunun katılımcıların yaklaşık yüzde yetmiş beşinde kortizolü düşürdüğü, profesyonel sanatçıların yapay zekâ ile ürettiği işlerin acemilerinkinden daha yaratıcı bulunduğu ve emek azaldıkça sahiplik duygusunun azaldığı bildirilir; her bulgunun yöntemsel sınırı ayrıca belirtilir. Net etki bölümünde meta-analizlerin küçük ile orta arası bir etki gösterdiği, çalışmaların çoğunun düşük kaliteli olduğu ve hasta gruplarındaki terapi bulgularının hobi dersine doğrudan genellenemeyeceği vurgulanır. Bedensel etkinliğin etkisinin anlık, çizimin etkisinin yavaş biriken bir dikkat toplama olduğu ayrılır. Figür ve doğa çiziminin duruşu, yüzü, jesti ve ışığı görmeyi öğrettiği; ancak biçimi görmenin anlamı bilmek olmadığı belirtilir. Kazancın yalnızca gözlemden çizimde doğduğu, fotoğraftan kopyanın ve ezber karakter çiziminin aynı sonucu vermediği ileri sürülür. Sonuçta seçimin amaca bağlı olduğu, kanıtın üç noktada sınırlı kaldığı ve maliyeti düşük kararlarda bireysel etkinin ancak denenerek öğrenileceği savunulur.",
+    "pdf": "Algı__Görmeyi_Çizimle_Eğitmek.pdf",
+    "thumb": "thumbs/algı-görmeyi-çizimle-eğitmek.png",
+    "addedAt": "2026-12-08T13:04:01.136Z",
+    "pages": 9,
+    "belge": "BELGE-403",
+    "title_en": "Perception: Training Sight Through Drawing",
+    "description_en": "The text treats hand drawing and AI image generation not as two routes to the same task but as two different outputs: the first produces a skill that stays with the person, the second produces only an image. Observational drawing and the drawing effect are defined, and the scope is limited to the cognitive and emotional gains an adult beginner can expect. Drawing is explained as training of sight, because it closes the everyday shortcut of seeing a category and forces proportion, angle and light to be measured one by one; hand-eye coordination, perspective, form and composition are set out within this frame. A distinction between process and result is drawn. Drawn words are reported to be recalled better than written ones, a forty-five minute art session to lower cortisol in about seventy-five percent of participants, work produced with AI by professional artists to be rated more creative than that of novices, and the sense of ownership to fall as effort falls; the methodological limits of each finding are stated separately. The net effect section stresses that meta-analyses show a small to moderate effect, that most studies are of low quality, and that therapy findings in patient groups cannot be generalised directly to a hobby class. Physical activity is separated from drawing: its effect is immediate, while drawing builds a slowly accumulating gathering of attention. Figure and nature drawing are said to teach seeing posture, face, gesture and light, while seeing form is not the same as knowing meaning. The gain is argued to arise only from observational drawing; copying from photographs and drawing memorised characters do not give the same result. The conclusion holds that the choice depends on the goal, that the evidence is limited on three points, and that for low-cost reversible decisions individual effect is learned only by trying.",
+    "priority": 3,
+    "related": [
+      "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları",
+      "09-rengin-soz-dizimi",
+      "renk-teorisinin-ürettiği-aktarılabilir-bilgi-algısal-ölçüm-bağlamsallık-kısıt-ve-üretim-kuralı",
+      "08-akilda-kaliciligin-hiyerarsisi",
+      "11-ogrenme-yontemleri-ve-kisisel-bilgi-yonetimi",
+      "bilgi-tu-ketiminden-beceri-transferine-serbest-okumaların-mesleg-e-aktarılamama-problemi",
+      "dikkat-eğitimi-olarak-meditasyon-temel-bir-çerçeve",
+      "kullanılabilirlik-algı-sınırlarından-türeyen-tasarım-kuralları",
+      "bilişsel-bilim-algısal-tamamlama-ve-yazılımdaki-karşılıkları",
+      "yaratıcılık-alanlar-arası-fikir-taşıma",
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "i-nsan-okuma-gözlem-kayıt-ve-hipotez-sınama"
+    ]
+  },
+  {
+    "slug": "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri",
+    "title": "Bilgi Kuramı: Tecrîd ve Aklın Mertebeleri",
+    "date": "2026-12-08",
+    "description": "Metin, cennet ve cehennemin gerçek mekânlar mı yoksa soyutlamalar mı olduğu sorusunun ancak soyutlama kavramının ne adlandırdığı belirlendikten sonra cevaplanabileceğini savunur. Soyutlama, tek tek nesnelerden ortak olanı çekip çıkaran zihinsel işlem olarak tanımlanır; tümel ile tikel ayrılır ve kavramın modern bilimin buluşu olduğu kabulü reddedilir. Yunanlıların geometri, hesap ve astronomi malzemesini Mısır ve Babil'den devralıp buna gerekçe ve kanıt isteme alışkanlığını eklediği belirtilir; Thales'in her şeyin aslı sorusu ve geometrik kanıtı çokluğu teke indirme hamlesinin ilk örnekleri olarak ele alınır. Hamlenin Anaksimandros'tan Aristoteles'in aphairesis kavramına uzanan gelişimi ve Yunan şehir devletlerine özgü koşullar aktarılır. Kavramın Arapçaya tecrîd, Latinceye abstractio olarak geçtiği gösterilir. Fârâbî'nin güç, fiil, kazanılmış ve faal akıl mertebeleri ile İbn Sînâ'nın duyu, hayal, vehim ve akıl olarak ayırdığı dört derece açıklanır. Aynı filozofların ahiret tasvirlerini aklî hakikatin halka dönük sembolleri saydığı, Gazâlî ve ana akım kelamın bu okumayı reddettiği belirtilir; Aristoteles'in üç ikna türü ve İbn Rüşd'ün üç okuyucu öğretisi bu tartışmanın zemini olarak sunulur. Yahudilik ve Hristiyanlıkta aynı hamlenin aynı Yunan kaynağıyla yapıldığı gösterilir. Ockham, Locke, Berkeley ve Kant'ın itirazlarıyla kavramın zihindeki bir resimden bir kurala dönüştüğü, modern matematik ve bilgisayar biliminde yönteme dönüştüğü aktarılır; dört derece mühendislik ve aşk örneklerine uygulanır. Sonuçta sorunun cevabının varsayılan soyutlama anlayışına bağlı olduğu ve soyutlamanın tikel ile bağı zayıflatma bedeli taşıdığı ileri sürülür; faal akıl varsayımının çağdaş bilimde karşılık bulmaması sınır olarak belirtilir.",
+    "pdf": "Bilgi_Kuramı__Tecrîd_ve_Aklın_Mertebeleri.pdf",
+    "thumb": "thumbs/bilgi-kuramı-tecr-d-ve-aklın-mertebeleri.png",
+    "addedAt": "2026-12-08T13:03:41.219Z",
+    "pages": 14,
+    "belge": "BELGE-402",
+    "title_en": "Theory of Knowledge: Tajrid and the Degrees of the Intellect",
+    "description_en": "The text argues that the question of whether heaven and hell are real places or abstractions can be answered only after establishing what the concept of abstraction names. Abstraction is defined as the mental operation that draws out what is common from individual objects; universal and particular are distinguished, and the view that the concept is a modern invention is rejected. The Greeks are described as having inherited the material of geometry, arithmetic and astronomy from Egypt and Babylon and adding the habit of demanding reasons and proof; Thales' question about the origin of all things and his geometric proof are treated as the first reductions of the many to the one. Its development up to Aristotle's concept of aphairesis is set out. The concept is shown to have passed into Arabic as tajrid and into Latin as abstractio. Al-Farabi's degrees of potential, actual, acquired and agent intellect and Ibn Sina's four grades of sense, imagination, estimation and intellect are explained. These philosophers are said to have read depictions of the afterlife as symbols of an intellectual truth for the public, a reading rejected by al-Ghazali and mainstream kalam; Aristotle's three modes of persuasion and Ibn Rushd's doctrine of three kinds of reader are presented as the ground of this debate. Judaism and Christianity are shown to have made the same move from the same Greek source. Through the objections of Ockham, Locke, Berkeley and Kant the concept is traced from a mental picture to a rule, and then to a method in mathematics and computer science; the four grades are applied to engineering and to love. The conclusion holds that the answer depends on the conception of abstraction assumed and that abstraction carries the cost of weakening the bond with the particular; the absence of any counterpart to the agent intellect in contemporary science is noted as a limit.",
+    "priority": 2,
+    "related": [
+      "felsefe-tarihi-aristoteles-in-zihin-erdemleri",
+      "03-felsefe-tarihi",
+      "10-sokratik-epistemoloji",
+      "musevilikte-soyutlama-geleneği",
+      "okumanın-anatomisi-talmudik-hermenötikten-genel-bir-çerçeveye",
+      "05-soyut-yapilarin-tasarimi-ve-modern-muhendislik-alanlari",
+      "yapıdan-i-htiyaca-sistem-soyutlama-merdiveni",
+      "mu-zikten-o-g-renmek-soyutlama-ve-geometrik-du-s-u-nme-u-zerine-deneme",
+      "nereden-biliyoruz-bilginin-anatomisi-üzerine-bir-i-nceleme",
+      "bilginin-yönü-reçeteden-teoriye-ve-tersi",
+      "dinleme-üç-kutsal-metin-geleneğinde-i-şitme-kavrayış-ve-aktarım",
+      "02-descartes-ve-kartezyen-muhendislik-gelenegi",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
+    ]
+  },
+  {
+    "slug": "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+    "title": "Davranış Bilimleri: Psikoloji ile Sosyolojinin Kesişimi",
+    "date": "2026-12-08",
+    "description": "Metin, psikolojinin davranışın açıklamasını bireyin zihninde, sosyolojinin ise toplumun yapısında aradığını belirtir ve iki alanın toplumun bireyin içine nasıl girdiği sorusunda kesiştiğini savunur. Yalnızca psikolojiye ve yalnızca sosyolojiye ait konular ayrılır; ortak dal olarak sosyal psikoloji ve kesişimdeki konular sıralanır. Algının birebir kayıt değil, sınandıkça düzelen bir tahmin olduğu gösterilir; tahminin hangi koşullarda gerçekliğe yaklaştığı ve uzaklaştığı listelenir. Belleğin her hatırlayışta yeniden kurulduğu, güdünün iç ve dış güdülenme olarak ayrıldığı belirtilir. Kadın-erkek ilişkisinde kimin adım atacağını, eş seçimini, rolleri ve duygunun gösterilişini değer, norm ve tabakalaşmanın belirlediği; kişinin toplumun verdiği kalıbı çoğu zaman kendi isteği sandığı ileri sürülür. Normun dışına çıkış Merton'un sapma türleriyle açıklanır; aynı davranışın kimin yaptığına ve döneme göre farklı adlandırıldığı belirtilir. Psikolojinin komşu alanlarla kurduğu dallar bir tabloda gösterilir. Evrimsel psikolojide seçilimin ölçütünün mutluluk değil genlerin aktarılması olduğu, yakın neden ile uzak nedenin ayrıldığı ve kişinin yalnızca duyguyu yaşadığı açıklanır; eş seçimi kuramı ve eleştirileri aktarılır. Kültürel psikoloji benlik, dikkat, sebep bulma, duygu, görsel yanılsama ve adalet duygusu üzerinden evrensellik iddialarını sınırlar; bireycilik-toplulukçuluk ekseni bir cetvel olarak ele alınır. Felsefe ve dilbilimle ortak sorular kısaca işlenir. Sonuçta davranışın evrimsel, kültürel, toplumsal ve psikolojik düzeylerin birlikte açıklayabildiği, ortalamaya dayalı bilginin tek kişiyi öngörmediği ve son düzeltmeyi doğrudan gözlemin yaptığı ileri sürülür; bazı bulguların tekrarlanamaması sınır olarak belirtilir.",
+    "pdf": "Davranış_Bilimleri__Psikoloji_ile_Sosyolojinin_Kesişimi.pdf",
+    "thumb": "thumbs/davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi.png",
+    "addedAt": "2026-12-08T13:02:39.224Z",
+    "pages": 21,
+    "belge": "BELGE-401",
+    "related": [
+      "01-davranis-modeli",
+      "02-psikoloji-kavramlari",
+      "evrimsel-psikoloji-eş-seçiminde-devralınan-eğilimler",
+      "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
+      "i-lis-ki-sosyolojisi-evlilik-piyasasında-takas",
+      "karar-kuramı-çok-nedenli-karar-tek-nedenli-anlatı",
+      "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
+      "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
+      "bilişsel-bilim-algısal-tamamlama-ve-yazılımdaki-karşılıkları",
+      "karşılaştırmalı-kültür-i-yi-yaşamın-yerel-adları",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce"
+    ],
+    "title_en": "Behavioural Sciences: The Intersection of Psychology and Sociology",
+    "description_en": "The text states that psychology seeks the explanation of behaviour in the individual mind and sociology in the structure of society, and argues that the two fields meet in the question of how society enters the individual. Topics proper to each field are separated, and social psychology is named as their shared branch. Perception is shown to be not a literal record but a prediction corrected through testing; the conditions under which this prediction approaches or departs from reality are listed. Memory is described as reconstructed at each recall, and motivation is divided into intrinsic and extrinsic forms. In relations between men and women, values, norms and stratification are said to determine who makes the first move, partner choice, roles and the display of emotion, and people are argued often to mistake the pattern society hands them for their own wish. Departure from norms is explained through Merton's types of deviance, with the same act labelled differently by actor and period. Evolutionary psychology is explained as holding that selection favours gene transmission rather than happiness; proximate and ultimate causes are distinguished, and the individual is said to experience only the emotion; the theory of mate choice and its criticisms are presented. Cultural psychology is shown to limit claims of universality through findings on the self, attention, attribution, emotion, visual illusions and fairness, and individualism and collectivism are treated as a scale. The conclusion argues that behaviour is explained only by evolutionary, cultural, social and psychological levels together, that knowledge based on averages does not predict a single person, and that direct observation makes the final correction; the failure of some findings to replicate is noted as a limit.",
+    "priority": 4,
+    "bolum": "insan",
+    "series": "İnsan Okuma & Sosyal Algı"
+  },
+  {
+    "slug": "dilbilim-dil-aileleri-gramer-ve-düşünce",
+    "title": "Dilbilim: Dil Aileleri, Gramer ve Düşünce",
+    "date": "2026-12-08",
+    "description": "Metin, dünya dillerinin ortak bir ata dilden türediği gösterilebilen dil ailelerine ayrıldığını belirtir ve Hint-Avrupa, Çin-Tibet, Afro-Asya, Avustronezya ve Nijer-Kongo ailelerini, orta büyüklükteki aileleri, bölgesel grupları ve yalıtık dilleri döker; Altay ailesi tezinin bugün çoğunlukla kabul görmediği not edilir. Gramer farkları üç soyut eksende toplanır: kelimenin kuruluşu (yalın, eklemeli, bükümlü, çok bireşimli), cümle ögelerinin sırası ve zorunlu kategoriler. Jakobson'dan hareketle dillerin neyi söyleyebildikleriyle değil, neyi söylemek zorunda olduklarıyla ayrıldığı savunulur; Türkçedeki kanıtsallık bunun örneği olarak verilir. Dilin düşünceyi belirlediği yolundaki güçlü iddianın doğrulanamadığı, dilin dikkati belirli ayrımlara alıştırdığı yolundaki zayıf iddianın ise yön, renk, sayı, kanıtsallık ve hareket deneyleriyle desteklendiği belirtilir; Slobin'in konuşmak için düşünme kavramı bu etkilerin çerçevesi olarak sunulur. Beyindeki dil ağının bütün dillerde aynı olduğu, okumanın ve iki dilliliğin beyni değiştirdiği aktarılır. Tonlu dillerde ses perdesinin kelimeyi ayırt ettiği ve sol yarımkürede işlendiği gösterilir. İbranice, üç ünsüzlü kök sistemi ve ünlüleri yazmayan alfabesiyle okuyanı köke yönelten bir örnek olarak incelenir; kök merkezli yorum geleneğinin dil kadar kutsal metin kültürüne dayandığı belirtilir. Harfin sayı olarak kullanıldığı yazı sistemlerinde gematria, izopsefi ve ebced pratiklerinin yazının yan ürünü olarak doğduğu, tarih düşürmenin bunun Osmanlı'daki biçimi olduğu açıklanır. Sonuçta gramerin düşünce üzerindeki etkisinin bir sınır değil bir alışkanlık olduğu ileri sürülür; dil ile kültürün etkisini ayırmanın güçlüğü ve bazı bulguların tartışmalılığı sınır olarak belirtilir.",
+    "pdf": "Dilbilim__Dil_Aileleri__Gramer_ve_Düşünce.pdf",
+    "thumb": "thumbs/dilbilim-dil-aileleri-gramer-ve-düşünce.png",
+    "addedAt": "2026-12-08T13:02:19.145Z",
+    "pages": 15,
+    "belge": "BELGE-400",
+    "title_en": "Linguistics: Language Families, Grammar and Thought",
+    "description_en": "The text states that the world's languages fall into families of demonstrable common descent and surveys the Indo-European, Sino-Tibetan, Afro-Asiatic, Austronesian and Niger-Congo families, the mid-sized families, regional groupings and isolates; it notes that the Altaic hypothesis is now largely rejected. Grammatical differences are gathered along three abstract axes: word formation (isolating, agglutinative, fusional, polysynthetic), constituent order, and obligatory categories. Following Jakobson, languages are argued to differ not in what they can say but in what they must say, with Turkish evidentiality as the example. The strong claim that language determines thought is described as unconfirmed, while the weak claim that language trains attention to certain distinctions is said to be supported by experiments on direction, colour, number, evidentiality and motion; Slobin's notion of thinking for speaking is presented as the frame for these effects. The language network in the brain is reported to be the same across all languages, while literacy and bilingualism are shown to alter the brain. In tonal languages pitch is shown to distinguish words and to be processed in the left hemisphere. Hebrew, with its triconsonantal root system and an alphabet that omits vowels, is examined as a case that directs the reader towards the root; the root-centred interpretive tradition is said to rest as much on the culture of a sacred text as on the language. In writing systems where letters serve as numerals, the practices of gematria, isopsephy and abjad are explained as by-products of the script, with the Ottoman chronogram as their most established form. The conclusion argues that grammar's effect on thought is a habit rather than a limit; the difficulty of separating the effects of language from those of culture and the contested status of some findings are noted as limits.",
+    "priority": 2,
+    "related": [
+      "adın-biçimi-bir-kavramın-kendini-i-cra-etmesi-ve-dillerin-gramatik-kaldıraçları-üzerine",
+      "okumanın-anatomisi-talmudik-hermenötikten-genel-bir-çerçeveye",
+      "musevilikte-soyutlama-geleneği",
+      "dinleme-üç-kutsal-metin-geleneğinde-i-şitme-kavrayış-ve-aktarım",
+      "bilgi-sosyolojisi-kavramların-taşıyıcı-altyapısı",
+      "kavram-üretimi-ülkelere-göre-taşıyıcı-altyapılar",
+      "karşılaştırmalı-kültür-i-yi-yaşamın-yerel-adları",
+      "mu-zik-teorisi",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
+    ]
+  },
+  {
+    "slug": "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri",
+    "title": "İlişki Psikolojisi: Muhtaçlığın Sessiz ve Sesli Biçimleri",
+    "date": "2026-12-08",
+    "description": "Metin, muhtaçlığı temel duygusal dengenin başka birinin varlığına bağlanması olarak tanımlar ve \"onu istiyorum\" ile \"onsuz yapamam\" arasındaki farkı istek ile muhtaçlık ayrımına dayandırır. Muhtaçlığın kadında ve erkekte aynı derinlikte olduğu, yalnızca görünüşünün ve zamanlamasının ayrıldığı savunulur. Erkekte yükün tek bir kişiye taşındığı ve yakında durma, iş görme, koruma ve dokunma gibi sessiz bir dille gösterildiği; kadında ise kaygının sorma, yoklama, güvence isteme ve kontrol yoluyla sesli biçimde ortaya çıktığı belirtilir. Kadının muhtaçlığı önden ödenen bir kaygı, erkeğinki sona saklanan bir fatura olarak nitelenir. Güç dengesi en az ilgi ilkesiyle açıklanır; dört ilişki durumu ve bağımsız görünen dört erkek tipi ayrılır. Muhtaç olmamak ile bağımsızlığa düşkünlük birbirinden ayrılır; yapışmak ile kaçmanın aynı korkunun iki ucu olduğu ileri sürülür. Karşıdakini bedene ya da işleve indirgemek aynı kusurun iki yüzü sayılır; duygusal zekânın bu kusuru gidermediği, yalnızca gizlediği belirtilir. Dolaylı istek, ebeveyn arayışı ve kırılganlığa verilen tepki tekrar ölçütüyle incelenir. Evliliğin ihtiyaç değil araç olduğu, insanları evliliğe çoğu zaman korkunun sürüklediği savunulur; güvenli bağlanmanın özellikleri sıralanır. Son bölümde duyguyu sürdürenin üstüne kurulan hikâye olduğu, \"Neden?\" sorusunun hikâye ürettiği, \"Bu ne?\" sorusunun ise duyguyu adlandırıp kapattığı gösterilir. Sonuçta muhtaçlığın cinsiyete değil korkuya göre dağıldığı, çözümün kişinin kendi muhtaçlığını azaltmasında olduğu ileri sürülür; tiplerin saf hâlde nadir bulunduğu ve gözlemlerin belirli bir kültür ve kuşaktan çıkarıldığı sınır olarak belirtilir.",
+    "pdf": "İlişki_Psikolojisi__Muhtaçlığın_Sessiz_ve_Sesli_Biçimleri.pdf",
+    "thumb": "thumbs/i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri.png",
+    "addedAt": "2026-12-08T13:01:56.359Z",
+    "pages": 12,
+    "belge": "BELGE-399",
+    "title_en": "Relationship Psychology: The Silent and Vocal Forms of Neediness",
+    "description_en": "The text defines neediness as tying one's basic emotional balance to another person's presence and grounds the difference between \"I want them\" and \"I cannot do without them\" in the distinction between desire and neediness. Neediness is argued to run equally deep in women and men, differing only in appearance and timing. In men the load is described as carried to a single person and shown in a silent language of staying close, getting things done, protecting and touching; in women anxiety is said to surface vocally through asking, testing, seeking reassurance and checking. Women's neediness is characterised as anxiety paid in advance, men's as a bill kept until the end. The balance of power is explained through the principle of least interest; four relationship configurations and four types of seemingly independent men are distinguished. Not being needy is separated from attachment to independence, and clinging and fleeing are presented as two ends of the same fear. Reducing the other to a body or to a function is treated as two faces of one flaw; emotional intelligence is said not to remove this flaw but to conceal it. Indirect requests, the search for a parent and reactions to vulnerability are examined through the criterion of repetition. Marriage is argued to be a means rather than a need, with fear more often than love driving people into it; the traits of secure attachment are listed. The final section shows that what sustains an emotion is the story built on top of it: the question \"why?\" generates stories, while \"what is this?\" names the emotion and closes it. The conclusion holds that neediness is distributed by fear rather than by gender and that the remedy lies in reducing one's own neediness; the limits noted are that the types rarely appear in pure form and that the observations derive from a particular culture and generation.",
+    "priority": 6,
+    "bolum": "insan",
+    "series": "Çekim & Yakın İlişkiler",
+    "related": [
+      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı",
+      "i-lişki-psikolojisi-bağlılık-asimetrisi",
+      "sosyal-psikoloji-küçülme-ve-i-htiyaç",
+      "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
+      "sosyal-psikoloji-onay-i-htiyacı-ve-onay-bağımlılığı",
+      "özgüven-hayır-demek-ve-hayır-duymak",
+      "i-lişki-psikolojisi-dolaylı-i-letişimin-maliyeti",
+      "duygu-psikolojisi-duygu-ve-hik-ye-ayrımı",
+      "romantik-bağ-tutulmanın-üç-çıkışı",
+      "i-lis-ki-sosyolojisi-evlilik-piyasasında-takas",
+      "yakın-i-lişkiler-okumak-ve-okunmak",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
+    ]
+  },
+  {
     "slug": "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
     "title": "Beden Süsleri: Piercing ve Dövmenin Bölgeye Göre Okunması",
     "date": "2026-12-06",
@@ -53,7 +397,9 @@
       "duruş-bedenden-karaktere-geçiş",
       "psikoterapi-ekoller-ve-dört-çalışma-ekseni",
       "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "algı-görmeyi-çizimle-eğitmek",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "title_en": "Clinical Observation: Assessing a Person by Looking",
     "description_en": "The text examines the order in which the gaze moves across a person and how that gaze can be turned into systematic observation. Fixation, saccade and eye tracking are defined; drawing on Yarbus, the gaze is described as having a spontaneous core on which intention and task are layered. The first look is shown to land within roughly 100 to 200 milliseconds on the middle of the face just below the eyes, then to trace a triangle between the eyes and the mouth, and then to move to the hair, torso, hands and feet. The automaticity of this first landing is argued from speed, innate predisposition, the fusiform face area and the difficulty of suppressing it; conscious control is said to begin only with later glances. Attention, attraction and impression are separated as three distinct evaluations; the first point of fixation is stressed not to indicate liking, and judgements drawn from observation are described as fast but unguaranteed. Differences arising from individual fixation points, culture, intention, anxiety, autism, familiarity and profession are examined; the regions that medical specialties look at early in everyday life are tabulated, with the note that this rests on examination habits rather than experimental findings. Psychiatric observation is explained within the mental status examination under eye contact, facial expression, speech, dress and grooming, and movement, and is completed with a list of questions the observer asks themselves. The conclusion argues that what distinguishes clinical observation is not a better eye but naming the observation and deferring the inference, that a single sign carries no meaning, and that the weightiest information is change relative to the person's earlier state.",
@@ -169,7 +515,9 @@
       "karakter-okuma-söz-değil-kalıp",
       "davranış-psikolojisi-i-radenin-yapısı-ve-yaygınlığı",
       "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Behavioural Psychology: Momentary Feeling and the Reason Found Afterwards",
     "description_en": "The text argues that behaviour does not always have a plan, a message or a deep feeling behind it, and that a considerable part of it comes directly from a person's bodily and emotional state at the moment. The factors that determine this state are listed as bodily condition, mood, current need, setting and the wish to remain free. That people often do not know their own reasons and produce a plausible explanation when asked is supported by the findings of Nisbett and Wilson. Acting on momentary feeling is held not to be specific to women: male behaviour looks more planned from outside because it is presented with a reason found afterwards. Most of the difference observed between the sexes is attributed to the roles of the approaching and the evaluating party, to how far emotion is expressed, and to the actor-observer asymmetry. A single act is said to carry no meaning, and interpretation is possible only on the basis of repeated behaviour. Liking and desire are treated as two separate systems, following the distinction of Berridge and Robinson between liking and wanting; neither produces the other by itself. Desire and erection are explained as beyond the force of will, since forcing creates tension and has the opposite effect, and the case in which a physical cause should be suspected is indicated. Desire in women is said to arise mostly as a response, supported by removing inhibitors and increasing exciters. The conclusion notes that the findings are average tendencies and that the number of repetitions at which momentary feeling becomes an attitude remains unanswered.",
@@ -198,7 +546,8 @@
       "i-lişki-psikolojisi-bağlılık-asimetrisi",
       "psikanaliz-yüceltmenin-üç-kaynağı",
       "i-lis-ki-psikolojisi-tek-taraflı-duygu-yo-netiminin-sınırı",
-      "yakın-i-lişkiler-heves-eşitsizliği-ve-i-ki-koltuk"
+      "yakın-i-lişkiler-heves-eşitsizliği-ve-i-ki-koltuk",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "title_en": "Sociology of Relationships: Neediness in Marriage and Unreturned Effort",
     "description_en": "The text argues that the distress of the two sexes in marriage differs in kind and timing and not in amount: the woman's discontent accumulates while the marriage lasts, and the man's loss appears when it ends. Effort given is said not to accumulate as a debt in the eyes of the other, because feeling and desire operate in the present; this is linked to Glover's concept of the covert contract. Effort spent to create a claim on someone else is separated from effort that remains with the person. The criterion that distinguishes need from dependence is the reaction to absence, and neediness that has become dependence is counted among the main sources of unnecessary tolerance. What is experienced after divorce as a single desire is held to be the simultaneous loss of sexuality, touch and the attachment figure. One-sided neediness is argued only to move the burden, while balance is built on mutual need that is specific to the person. Terms produced in online communities, including red pill, incel, Female Dating Strategy and therapy speak, are defined one by one, and their observational core is separated from unfalsifiable generalisation. The vocabularies of the two sides are shown to mirror each other and to serve jointly as armour against the fear of being hurt. Emotion regulation is said to make hurt bearable without preventing it, and sublimation is described as a mature defence. The conclusion notes that the data come mainly from the United States and that statements about the sexes describe averages only.",
@@ -309,7 +658,8 @@
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
       "c-ekim-i-lk-bulus-ma-neden-tekrar-edilemez",
       "davranış-psikolojisi-i-radenin-yapısı-ve-yaygınlığı",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "title_en": "Senses and Attention: Scent, Music and Staying in the Present",
     "description_en": "The text considers together the physics of scenting methods used at home and the effect of scent on attention and memory. A reed diffuser is explained as carrying liquid upward by capillary action and letting it evaporate slowly, which makes it effective in small enclosed spaces and weak in large rooms; incense and the ultrasonic diffuser are compared with it in a table by intensity, duration and suitable space. On the basis of systematic reviews, the effect of aromatherapy on relaxation is said to be mild, the most consistent results to have been obtained for lavender, and convincing evidence that it treats any disease to be lacking; safety warnings are given. The short path by which scent reaches the emotional and memory regions of the brain explains why it is the sense that most strongly evokes the past. Contrary to common belief, whether a stimulus carries a person into the past or holds the person in the present is argued to depend not on its type but on whether a memory is attached to it; a new scent without associations and unfamiliar wordless music keep attention in the present. This property is temporary, since a scent becomes attached over time to the period in which it is used. Ways of staying in the present are listed under the body, the senses, handwork and the rule of one task at a time; their common principle is the turning of attention from thought to the senses and the body. The conclusion states that the distinction between stimuli with and without associations is not sharp and that how long a scent takes to acquire an association remains unanswered.",
@@ -338,7 +688,8 @@
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
       "benlik-psikolojisi-olay-ile-hu-ku-m-ayrımı",
       "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
-      "tasavvuf-edebiyatı-mantıku-t-tayr-ve-yedi-vadi"
+      "tasavvuf-edebiyatı-mantıku-t-tayr-ve-yedi-vadi",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Self-Worth: Conditional Acceptance and Paths of Avoidance",
     "description_en": "The text divides emotion into six components, namely event, interpretation, bodily sensation, impulse, expression and name, and states that each can be acted on from a different place. Its main claim is that stopping the interpretation is not the same as stopping the emotion: when both are stopped together, the emotion remains in the body as tension and comes out as harsh behaviour. This hardening, seen in a person new to introspection, is argued to be a sign that control has been applied to the wrong layer and not a regression. Families of emotion are presented in tables by intensity and by the information they carry. Event, reading, story and verdict are separated as four layers; a reading is held as a possibility, while a story presents an unknown cause as known. The operations available are listed according to Gross's process model, and suppression, softening and postponement are compared. The sentence of worthlessness is said to be a verdict and not an emotion, and the origin of contingent self-worth is explained through Rogers's conditions of worth, emotional neglect and Bowlby's compulsive self-reliance. A person who ties worth to the reactions of others develops two paths of avoidance: approaching the wanted thing indirectly, and cutting off the bond when rejected. The same structure leads to seeing people through their functions. The practice consists of three steps: naming with a single word, finding the place in the body, and waiting for it to pass; a calm question is proposed for setting a boundary. The conclusion notes that explanations from childhood should be held as possibilities and that the repair of self-worth belongs largely to the domain of the therapeutic relationship.",
@@ -367,7 +718,9 @@
       "c-ekim-i-lk-bulus-ma-neden-tekrar-edilemez",
       "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
       "o-zlem-du-s-u-ncesi-mavi-c-ic-ekten-tasavvufa-tamlık-arayıs-ı",
-      "tasavvuf-edebiyatı-mantıku-t-tayr-ve-yedi-vadi"
+      "tasavvuf-edebiyatı-mantıku-t-tayr-ve-yedi-vadi",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Attachment Theory: The Root of the Thought “Let There Be Someone”",
     "description_en": "The text accepts that every relationship contains an exchange and separates benefiting from using: to use is to take without regard for what the other person is living through. That a person is classified rapidly and automatically at a first encounter is explained through the work of Willis and Todorov, Fiske, and Asch; a change in the first classification is tied to a new context, the repetition of behaviour that does not fit the class, and the presence of room in the other person. Wanting nothing in return is argued to be almost impossible in romantic love, because the wish to be wanted is part of the feeling; what can be achieved is to love without holding on, and this has two distinct sources, letting go and armour. Four explanations are given for the absence of pain after a loss; the deciding criterion is what is missing once the person has gone. The root of the thought that there should be someone is traced to the need for attachment, following Bowlby, Hazan and Shaver, and Baumeister and Leary. The thought causes a problem only when it begins to choose in the person's place: the other becomes replaceable and incompatibilities are overlooked. A difference in experience is said to impose no obligation on the experienced side, and inexperience to be a disadvantage whose weight lies at the stage of being chosen. That desire precedes traits, so that the same trait is read positively in a wanted person and negatively in an unwanted one, is supported by the halo effect. The conclusion notes that the claim of early desire does not adequately explain relationships born of long acquaintance and that the empirical basis of the generalisations needs to be verified.",
@@ -486,7 +839,8 @@
       "sosyal-psikoloji-hakaret-alınma-ve-kars-ılık",
       "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
       "tasavvuf-edebiyatı-mantıku-t-tayr-ve-yedi-vadi",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Psychology of the Self: Distinguishing Event from Verdict",
     "description_en": "The text separates self-worth from self-confidence and self-esteem and argues that what decides is not its level but what it is tied to. When worth is tied to a condition, the person feels deficient whenever the condition is not met, and the condition usually lies in someone else's hands. Crocker and Wolfe's research on contingency and Rogers's conditions of worth explain the origin of the structure and its specificity to a domain, and its signs are listed. The likelihood of being chosen is kept apart from worth as a human being: the first is information about the outside world, the second a grade a person gives to the self. The main skill is to separate the event a camera could record from the verdict added to it; a sound reading in four steps consists of stating the event in one sentence, accepting that the reason is unknown, holding a guess as a guess, and asking if the matter is important. Following Wood, Perunovic and Lee, the repetition of positive statements is said to backfire in people with low self-esteem, while catching the old sentence is what works. Three ways of seeing another person are distinguished: image, role and human being. Keeping someone in a role reduces pain but leaves the condition in place; seeing a human being with reasons of their own makes it easier to separate event from verdict and is linked to Buber's I–Thou relation. Ways of protecting and developing self-worth are listed as concrete behaviours. The conclusion notes that whether a fully unconditional self-worth is possible is debated and that the threefold framework is a distinction constructed in the text and not an established classification.",
@@ -575,7 +929,8 @@
       "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
       "o-zlem-du-s-u-ncesi-mavi-c-ic-ekten-tasavvufa-tamlık-arayıs-ı",
       "cinsel-psikoloji-kadında-arzunun-olus-umu",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "title_en": "Sexual Script: Where Desire Begins and the Key Link",
     "description_en": "The text treats a romantic relationship as three successive roles: courtship rewards uncertainty, being a couple rewards being chosen, and a long relationship rewards sharing the load, so that behaviour useful at one stage may be harmful at the next. The methods of courtship are explained as instruments of a bargaining process that arises because intention cannot be seen directly. Prospective partners are said to be viewed through a mental picture formed in advance; its layer of taste, concerning a person's qualities, can be met, while its layer of scene, concerning a particular age and doing things for the first time, can be met by no candidate. The distribution of needs, the distinction between wanting and neediness, and the cost of seeing a person as an instrument are treated in separate sections. The central section, starting from Gagnon and Simon's concept of the sexual script, states that desire does not begin at the same place in everyone and that every script has a key link; Basson's model of responsive desire and the excitation and inhibition systems of Bancroft and Janssen are presented. In a moment of closeness the body may be in a state of alarm, excitement or safety. Not being preferred and being deficient are treated as separate propositions, and a six-step path from observation to conclusion is given. The final sections discuss openness to uncommitted sexuality, power as belonging to the side that needs less, the decision to stay, and objections to Gardner's theory of multiple intelligences. The conclusion notes that the concepts of stage, bargaining and picture are interpretations based on observation and not tested theories.",
@@ -601,7 +956,8 @@
       "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
       "bilis-sel-yanlılık-sıcaklıg-ı-eksik-saymak",
       "cinsel-i-stek-ac-lık-deg-il-i-s-tah",
-      "duygusal-farkındalık-tanımayı-hızlandırmanın-dört-adımı"
+      "duygusal-farkındalık-tanımayı-hızlandırmanın-dört-adımı",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "title_en": "Biology of Emotion: Hormones and Unseen Inputs",
     "description_en": "The text treats emotion as a chemical state of the body and uses this chemistry to explain the limit of reading people. The basic functions of dopamine, serotonin, cortisol, adrenaline, oxytocin, endorphin and testosterone are summarised in a table. Drawing on Berridge and Robinson and on Fiorillo, dopamine is presented as the substance of wanting and anticipation and not of pleasure, remaining active longest when the reward is uncertain. General rules are listed: the body comes first and the explanation later, emotion is a wave, a high is followed by a fall, alarm and rest do not operate at the same time, chemistry is changed mostly through the body, and a hormone gives a slope without making a decision. The cycle of oestrogen and progesterone in women, of about twenty-eight days, is described in four phases; what disturbs emotion most is said to be a rapid fall and not a low level. The size of individual differences is emphasised, and disputed claims, such as the change of preference around ovulation, are marked as such. The last section argues that the output is visible and the input is not: the sleep, hunger, hormones and daily events behind an attitude are closed to the observer, and the gap is often filled with intention. Four rules of reading are given: a single moment is not data, a person is compared with a personal baseline, attention is paid to whether the attitude is directed at everyone or at one person, and the body is read while the cause is not. The conclusion notes that the effects are group averages and that attributing a woman's attitude to her cycle is an incomplete explanation.",
@@ -662,7 +1018,8 @@
       "cinsel-senaryo-i-steg-in-bas-ladıg-ı-yer-ve-kilit-halka",
       "c-ekim-i-lk-bulus-ma-neden-tekrar-edilemez",
       "cinsel-psikoloji-kadında-arzunun-olus-umu",
-      "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e"
+      "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ]
   },
   {
@@ -743,7 +1100,9 @@
       "i-nsan-doğası-zaafların-haritası",
       "karar-kuramı-çok-nedenli-karar-tek-nedenli-anlatı",
       "i-lişki-psikolojisi-arzulanmak-ile-sevilmek-ayrımı",
-      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı"
+      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ]
   },
   {
@@ -770,7 +1129,9 @@
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
       "i-lis-ki-psikolojisi-arzunun-kos-ulları-ve-alıs-ma",
       "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "title_en": "Social Psychology: The Limits of Reading People",
     "description_en": "The text treats knowing how a person generally behaves and knowing why that person behaved so at a given moment as two separate tasks, and argues that the first is easy and the second hard. The reason is invisible from outside and is often unknown to the person acting. Nisbett and Wilson's stocking experiment, Johansson's study of choice blindness and Gazzaniga's split-brain patients show that people produce justifications they believe for reasons they do not know. Bem's self-perception theory, Dutton and Aron's bridge experiment and the study by Festinger and Carlsmith support the view that people also infer their own reasons as an observer would. Repeated behaviour is said to settle the question of when, but to turn the question of why only into a strong conjecture; what truly narrows the possibilities is a change in conditions. Eight places to look in observation and five sources of error are listed. Bond and DePaulo's rate of lie detection and Swann and Gill's finding on acquaintance show that time increases confidence more than accuracy. Three things are singled out as certain: the event, the observer's own emotion, and the fact that an interpretation is a conjecture. Knowing the reason is argued to be unnecessary for deciding; the recurring pattern is sufficient. Since constant reading divides attention, an exercise in observation that leads to no conclusion is proposed. The conclusion notes that the justification a person gives for personal behaviour should be held with the same caution and that generalising the experiments to everyday life is debated.",
@@ -803,7 +1164,9 @@
       "sosyal-algı-i-nsanı-okumanın-kanalları-ve-sınırları",
       "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
       "go-rsel-i-letis-im-bana-bak-beni-fark-et-benden-hos-lan",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ]
   },
   {
@@ -882,7 +1245,8 @@
       "duygu-yo-netimi-olgu-ile-hu-kmu-n-ayrılması",
       "sosyal-algı-duygudan-soyutlayarak-i-nsan-okuma",
       "analitik-psikoloji-go-lgenin-olus-ma-anı",
-      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları"
+      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Psychology of Emotion: Distinguishing Regulation from Avoidance",
     "description_en": "The text defines emotion regulation and the avoidance of emotion as two separate responses to the same emotion that often look identical from outside. In regulation the emotion is felt and recognised and the decision about behaviour remains with the person; in avoidance the aim is not to feel the emotion at all. A table compares the two responses across rejection, a tense setting, sadness and anger. Three questions are proposed for telling them apart: what happens to the emotion, what happens to the space of life, and what the intention is. Research on suppression by Wegner and Gross explains why an avoided emotion returns more strongly, while the reward provided by short-term relief explains why the space of life narrows. The timing of the cost differs: avoidance is easy at the moment and paid for later, whereas regulation is hard at the moment and brings its gain later. The text does not regard avoidance as wholly harmful; it works as a short-term instrument when a task must be completed, when the emotion is very intense, when the source is damaging or when nothing can be done, and this is supported by the finding of Sheppes and colleagues on the choice of strategy by intensity. The practical criterion that separates the two uses is the time of return: postponing to a particular hour is a pause, while deciding never to look is avoidance. The conclusion gives prominence to Bonanno and Burton's concept of regulatory flexibility and notes that the criterion of intention depends on accurate self-reading, whereas the return can be observed and is therefore more reliable.",
@@ -940,7 +1304,8 @@
       "i-lişki-psikolojisi-bağlılık-asimetrisi",
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
       "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ]
   },
   {
@@ -970,7 +1335,8 @@
       "sosyal-psikoloji-i-nce-hakaret-ve-go-rsel-okuma",
       "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
       "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ]
   },
   {
@@ -1027,7 +1393,9 @@
       "sosyal-algı-i-nsanı-okumanın-kanalları-ve-sınırları",
       "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
       "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
-      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı"
+      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "bolum": "insan",
     "series": "Sosyal Beceri & Etkileşim"
@@ -1119,7 +1487,8 @@
       "karar-kuramı-belirsizlik-altında-yakınlık",
       "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
       "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
-      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı"
+      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "title_en": "Communication Theory: Words Bind, Behaviour Does Not",
     "description_en": "The text argues that the basic difference between words and behaviour is that words bind. Starting from Watzlawick, Beavin and Jackson's claim that one cannot not communicate, it separates the verbal and behavioural channels. A spoken sentence goes on record, creates a right of reply and presupposes the topic. Behaviour carries the same message without these consequences; Pinker, Nowak and Lee call this plausible deniability, while Brown and Levinson call it an off-record strategy. When a person with command of language sets distance through behaviour rather than words, this is argued to be a choice, not a lack of skill, for five reasons: avoiding accountability, avoiding opening a conversation, treating the matter as nonexistent, protecting one's image as explained by the concept of face, and not closing the door completely. Silence is then a way of using language, readable as a choice only when it recurs consistently on the same subject. Intent is distinguished from game playing: behaviour that repeats and always points in the same direction is intentional, while a game changes direction. Using Goffman's role performance, it shows that where roles are defined, warm words may belong to the professional role and distant behaviour to the boundary-keeping role; when the two diverge, behaviour is taken as the reference. A boundary is said to be drawn only when something approaching it is perceived; four possible causes are listed, and a harsh boundary is argued to show that what was perceived was taken seriously. For an observer who changes their own state to test the response, four indicators are given: distance, language, the word-behaviour gap and whether questions are asked. The conclusion notes that deniable behaviour also remains ambiguous, that the four causes may be indistinguishable from outside, and that some people are genuinely undecided.",
@@ -1185,7 +1554,8 @@
       "sosyal-psikoloji-küçülme-ve-i-htiyaç",
       "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
       "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
-      "sosyal-psikoloji-i-nce-hakaret-ve-go-rsel-okuma"
+      "sosyal-psikoloji-i-nce-hakaret-ve-go-rsel-okuma",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "title_en": "Pragmatics: The Content of an Utterance and the Reason It Is Said",
     "description_en": "The text argues that reassurance is not a single behaviour but covers two tasks with opposite consequences. The first is building a ground of safety on which the other person can stand without expecting judgement or pressure, and it is formed by bearing rather than by words. The second is trying to remove every negative feeling of the other person; this behaviour is said in most cases to serve the reassurer's own anxiety, and it is distinguished from genuine care by the criteria of haste and of letting the other be alone. Constant reassurance, explaining and softening one's words weaken attraction because they remove uncertainty, as supported by Whitchurch, Wilson and Gilbert (2011). Being trustworthy and handing out reassurance are compared in a table. Their common root is identified as a lack of inner ease, and inner ease is defined not as the absence of wanting but as the absence of neediness. The sentence that one does not want a relationship is separated as a possible wall from the sentence that whatever happens is fine, which may be an open door or a costume. Announcing inner ease unprompted is shown to weaken it, because it is an attempt to manage one's image in the other person's mind. The second part treats every sentence as carrying both content and a reason for being said, following Watzlawick, Beavin and Jackson (1967). Whether it was asked, whether it is about oneself, repetition, timing and consistency with behaviour are given as five reading criteria. Language structures such as negation, the word but, vagueness, subject shift and the language of necessity are tabulated; Freud, Pennebaker, Austin, Grice and Schulz von Thun are cited as theoretical counterparts, and a sample sentence is analysed piece by piece. The conclusion records that a single sign is not evidence and that seeking a hidden reason behind every utterance leads to misreading.",
@@ -1486,7 +1856,8 @@
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
       "analitik-psikoloji-go-lgenin-olus-ma-anı",
       "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
-      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları"
+      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Emotional Awareness: Four Steps to Faster Recognition",
     "description_en": "The text argues that being carried away by an emotion can be fast while recognising it can be slow, and that most harmful behaviour arises in the gap between these two speeds. Being carried away is defined as an emotion setting a person in motion before it is named; recognition as noticing and naming the emotion; and the gap as the time between them. Emotion is said not to be stoppable at will; what can be managed is the behaviour that follows it. A person skilled at analysis may be able to use that skill only after the event, and the difficulty is placed not in the naming skill but in the moment it comes into play. In the gap, a small sign is given great meaning, a step is taken in the first heat, and a general verdict is drawn from a single event. Three sources of recognition are given: bodily sensation through the concept of interoception, what the emotion wants done through Frijda's concept of action tendency, and the antecedent event that comes just before the emotion. A person who receives no signal from the body is said to be able to reverse the order and start from events, and emotions arriving in quick succession can be separated through emotional granularity. Four steps for faster recognition are listed: recognising early signs, naming immediately and simply, separating emotion from action, and repetition. The finding that naming reduces the threat response is reported, and a one-word exercise practised in calm moments is described. Two misconceptions are addressed: aiming to stop the emotion and treating its onset as a threat. The conclusion states that explaining afterwards does not substitute for recognising in the moment.",
@@ -1591,7 +1962,9 @@
       "bilis-sel-yanlılık-sıcaklıg-ı-eksik-saymak",
       "benlik-psikolojisi-olay-ile-hu-ku-m-ayrımı",
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Psychology of Emotion: Separating Feeling from Story",
     "description_en": "The text argues that shutting emotions down entirely brings short-term relief but does not work in the long run. Findings are reported that suppression weakens well-being and relationships, that emotional numbing is not selective and dulls positive emotions too, and that experiential avoidance co-occurs with anxiety and depression. The Stoic method is offered as an alternative: passion passes through first shock, impression and assent; the initial bodily reaction is left alone, and only assent to the judgment added to it is withheld. Apatheia is shown not to mean emotionlessness in the modern sense, since the Stoics separately preserved calm and fitting emotions, and the method is presented as a forerunner of cognitive therapy. Lived emotion is split into two components: the raw sensation in the body and the story the mind adds to it. The chain from event to general verdict is described in six links: event, first emotion, story, second emotion, behaviour and general verdict; most of the pain comes from the second emotion, which is directed at the self. Replacing a negative story with a positive one is also described as self-deception, and evidence is set as the criterion: a single event yields no verdict, whereas a pattern or an explicit rejection is an answer in itself. In rejection, the general rule, the particular case and the value judgment are treated as separate propositions. The four-part honest sentence about an event and the distinction between always and often are given. The final section examines the accumulation of rejection, the difference between guarantee and signal, the small invitation, and the behavioural differences between a loving and a measuring stance.",
@@ -1669,7 +2042,8 @@
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
       "saldırganlık-psikolojisi-bag-ıran-kis-inin-altı-ha-li",
       "analitik-psikoloji-go-lgenin-olus-ma-anı",
-      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları"
+      "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "bolum": "insan",
     "series": "Duygu & Öz-Yönetim"
@@ -1891,7 +2265,9 @@
       "i-letişim-kuramı-söz-bağlar-davranış-bağlamaz",
       "kişilerarası-i-letişim-çizgi-çekmenin-kağıt-ve-kalem-modeli",
       "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
-      "i-lis-ki-psikolojisi-tek-taraflı-duygu-yo-netiminin-sınırı"
+      "i-lis-ki-psikolojisi-tek-taraflı-duygu-yo-netiminin-sınırı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "bolum": "insan",
     "series": "İletişim & Dil"
@@ -1923,7 +2299,8 @@
       "i-lişki-psikolojisi-çekimde-çabanın-ters-etkisi",
       "edimbilim-sözün-i-çeriği-ve-söylenme-sebebi",
       "karar-kuramı-kis-isel-hayatta-c-es-itlendirme-i-lkesi",
-      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı"
+      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "bolum": "insan",
     "series": "Benlik, Değer & Özgüven"
@@ -1962,7 +2339,9 @@
       "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
       "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
       "bilis-sel-yanlılık-sıcaklıg-ı-eksik-saymak",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "bolum": "insan",
     "series": "İnsan Okuma & Sosyal Algı"
@@ -2038,7 +2417,8 @@
       "i-lis-ki-sosyolojisi-evlilik-piyasasında-takas",
       "cinsel-i-stek-ac-lık-deg-il-i-s-tah",
       "cinsel-psikoloji-kadında-arzunun-olus-umu",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ],
     "bolum": "insan",
     "series": "Çekim & Yakın İlişkiler"
@@ -2193,7 +2573,8 @@
       "o-zlem-du-s-u-ncesi-mavi-c-ic-ekten-tasavvufa-tamlık-arayıs-ı",
       "go-rsel-i-letis-im-bana-bak-beni-fark-et-benden-hos-lan",
       "sosyal-psikoloji-i-nce-hakaret-ve-go-rsel-okuma",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "bolum": "insan",
     "series": "Çekim & Yakın İlişkiler"
@@ -2228,7 +2609,8 @@
       "i-letişim-kuramı-söz-bağlar-davranış-bağlamaz",
       "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
       "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
-      "sosyal-psikoloji-hakaret-alınma-ve-kars-ılık"
+      "sosyal-psikoloji-hakaret-alınma-ve-kars-ılık",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "bolum": "insan",
     "series": "İletişim & Dil"
@@ -2345,7 +2727,8 @@
       "i-lişki-psikolojisi-evlilik-i-çin-yeterlik-ölçütleri",
       "cinsel-senaryo-i-steg-in-bas-ladıg-ı-yer-ve-kilit-halka",
       "c-ekim-i-lk-bulus-ma-neden-tekrar-edilemez",
-      "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku"
+      "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "title_en": "Romantic Bond: The Three Exits of Limerence",
     "description_en": "The note separates three states that everyday language names with a single word: strongly wanting someone at first sight, being unable to get that person out of one's mind, and the deep bond built over years. Limerence, following Dorothy Tennov, is defined as an intense, involuntary state directed at one person, involving constant thought and a desire for reciprocation; love is functionally limited to a reciprocal romantic bond based on knowing the other. Helen Fisher's three systems of lust, romantic attraction and attachment are shown to operate independently, so that a relationship may begin from any of them. The symptoms of limerence, bodily reactions that make approach harder, its one-sidedness and the scarcity of information explained by Stendhal's metaphor of crystallisation are discussed. Hope and uncertainty are tabulated as sustaining factors, and the end of hope, a clear refusal, distance and the turning of attention elsewhere as extinguishing ones. According to Tennov, limerence ends in three ways: it is reciprocated and becomes a calmer bond, it shifts to another person, or it fades when no hope remains. The second exit shows that limerence is not specific to one person but a state that can recur. Limerence and love are compared by the criteria of reciprocity and knowing, and the note argues that love can also be built without limerence through slowly growing closeness; the difficulty of this path is that it advances without symptoms. A flow chart shows both routes together. In the long term, according to Hatfield and colleagues, passionate love declines and the assumption that calm love lasts by itself is not supported; Acevedo and Aron show that intense love without obsession can endure. Durations are noted to rest on self-reports rather than measurement.",
@@ -2394,7 +2777,8 @@
       "psikoterapi-ekoller-ve-dört-çalışma-ekseni",
       "jung-tipolojisi-güçlü-yanın-maliyeti",
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
-      "analitik-psikoloji-go-lgenin-olus-ma-anı"
+      "analitik-psikoloji-go-lgenin-olus-ma-anı",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "bolum": "insan",
     "series": "Duygu & Öz-Yönetim"
@@ -2424,7 +2808,8 @@
       "i-nsan-faktörleri-zihnin-sınırlarına-göre-tasarım",
       "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
       "go-rsel-i-letis-im-bana-bak-beni-fark-et-benden-hos-lan",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "bolum": "insan",
     "series": "İnsan Okuma & Sosyal Algı"
@@ -2527,7 +2912,9 @@
       "sosyal-psikoloji-i-nsanı-okumanın-sınırları",
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
       "i-lis-ki-psikolojisi-arzunun-kos-ulları-ve-alıs-ma",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "algı-görmeyi-çizimle-eğitmek",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "bolum": "insan",
     "series": "İnsan Okuma & Sosyal Algı"
@@ -2604,7 +2991,8 @@
       "analitik-psikoloji-anima-ve-yansıtmanın-sınırları",
       "i-letişim-kuramı-söz-bağlar-davranış-bağlamaz",
       "kişilerarası-i-letişim-çizgi-çekmenin-kağıt-ve-kalem-modeli",
-      "analitik-psikoloji-go-lgenin-olus-ma-anı"
+      "analitik-psikoloji-go-lgenin-olus-ma-anı",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "bolum": "insan",
     "series": "İnsan Okuma & Sosyal Algı"
@@ -2848,7 +3236,8 @@
       "vekil-değişkenler-ve-örtük-yargı",
       "gerekçenin-taşınması-kuralların-aşınma-mekanizması-ve-bilgi-kaybı",
       "o-rtu-k-bilgi-ve-u-ru-n-gelis-tirici-deneyiminden-bilme-bic-imlerine",
-      "felsefe-tarihi-aristoteles-in-zihin-erdemleri"
+      "felsefe-tarihi-aristoteles-in-zihin-erdemleri",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ]
   },
   {
@@ -2881,7 +3270,8 @@
       "psikoterapi-ekoller-ve-dört-çalışma-ekseni",
       "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
       "c-ekim-i-lk-bulus-ma-neden-tekrar-edilemez",
-      "duyular-ve-dikkat-koku-mu-zik-ve-anda-kalma"
+      "duyular-ve-dikkat-koku-mu-zik-ve-anda-kalma",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "title_en": "Mind Management: Recognising the Alarm",
     "description_en": "The note starts from the view that the human brain was shaped not to see reality accurately but to keep ancestors living in small groups alive. Using the concept of evolutionary mismatch, it argues that settings useful in the old environment produce false alarms in today's. Error management theory and the smoke detector principle explain that when the costs of two kinds of error are unequal, selection yields a brain that systematically magnifies danger. Four areas where this setting misfires today are listed: an unanswered message processed like exclusion, the craving for food, comparison with thousands of faces on a screen, and threat prolonged by turning into thought. Drawing on Wegner's finding of ironic processes, suppression is said to strengthen a thought, and three ways of managing are proposed: recognising the alarm by naming it, removing the trigger from the environment, and meeting old needs such as movement, daylight, sleep, face-to-face contact and belonging. Vigilance is argued to be not a constant watch but necessary only in major decisions, high emotion, tiredness and night, absolute words, and stories that fit too neatly. A single question is given for these moments: do I know this, or am I guessing. Misreadings in the eye, ear, inner ear, stomach, heart, hormones and pain are examined, concluding that organs send raw signals while the brain writes the meaning. As limits, the note states that evolutionary explanations are hard to test because they are built backwards, and that the old brain and new brain distinction is a convenience of exposition.",
@@ -2927,7 +3317,8 @@
       "cinsel-senaryo-i-steg-in-bas-ladıg-ı-yer-ve-kilit-halka",
       "c-ekim-psikolojisi-his-ile-hareket-arasındaki-bos-luk",
       "bag-lanma-kuramı-biri-olsun-du-s-u-ncesinin-ko-ku",
-      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı"
+      "i-lis-ki-sosyolojisi-evlilikte-muhtac-lık-ve-emeg-in-kars-ılıksızlıg-ı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "title_en": "Relationship Psychology: Commitment Asymmetry",
     "description_en": "The note examines the advice 'go to the one who loves you, not the one you love' by splitting it into two claims: a descriptive claim that a relationship with someone who loves less than one loves them does harm, and a prescriptive claim that one should choose the person who loves one more. Waller's principle of least interest and the longitudinal finding of Sprecher and colleagues support the descriptive claim: the less committed partner sets the terms of the relationship. The study by Joel and colleagues pooling 43 couple datasets places perceived partner commitment among the strongest predictors of relationship quality. The prescriptive claim, however, is found incomplete. In the study of 315 couples by Stanley and colleagues, in asymmetric relationships not only the less committed but also the more committed partner reported lower adjustment and more conflict. Two-year break-up rates were 54 percent where the woman was less committed, 29 percent where the man was less committed and 34 percent where commitment was close; the text concludes from this table that lasting and being good are separate criteria. Strong love is shown to form over time through repeated contact, reciprocal liking, responsiveness, self-disclosure and similarity, while contact strengthens the initial feeling in whatever direction it points. Trying to love is distinguished from giving a chance, and two filters are proposed for the latter: basic compatibility and non-zero interest. The defensible form of the advice is stated as 'do not rule out early the one who loves you'. As limits, the note states that most findings come from young, unmarried American couples and are correlational.",
@@ -2978,7 +3369,9 @@
       "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
       "go-rsel-i-letis-im-bana-bak-beni-fark-et-benden-hos-lan",
       "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "bolum": "insan",
     "series": "İnsan Okuma & Sosyal Algı"
@@ -3219,7 +3612,8 @@
       "öz-denetim-karanlık-oda-yöntemi",
       "beden-dili-bakmadan-yürüyüşün-anlamı",
       "jung-tipolojisi-güçlü-yanın-maliyeti",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "series": "Benlik, Değer & Özgüven"
   },
@@ -3256,7 +3650,8 @@
       "i-lis-ki-psikolojisi-arzunun-kos-ulları-ve-alıs-ma",
       "davranıs-psikolojisi-anlık-his-ve-sonradan-bulunan-gerekc-e",
       "bilişsel-psikoloji-bağlama-bağlı-hafıza",
-      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması"
+      "beden-süsleri-piercing-ve-dövmenin-bölgeye-göre-okunması",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ],
     "series": "İnsan Okuma & Sosyal Algı"
   },
@@ -3302,7 +3697,8 @@
       "kişilerarası-i-letişim-çizgi-çekmenin-kağıt-ve-kalem-modeli",
       "i-lis-ki-psikolojisi-tek-taraflı-duygu-yo-netiminin-sınırı",
       "sosyal-psikoloji-hakaret-alınma-ve-kars-ılık",
-      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı"
+      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "series": "Benlik, Değer & Özgüven"
   },
@@ -3475,7 +3871,8 @@
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
       "o-zdeg-er-kos-ullu-kabul-ve-kac-ınma-yolları",
       "sosyal-psikoloji-hakaret-alınma-ve-kars-ılık",
-      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı"
+      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
+      "i-lişki-psikolojisi-muhtaçlığın-sessiz-ve-sesli-biçimleri"
     ],
     "title_en": "Social Psychology: The Need for Approval and Approval Dependence",
     "description_en": "The text argues that wanting approval is not a weakness and that the real problem is when a person's sense of their own worth becomes tied to others' approval; at its centre is the question of whether a person can remain themselves once attached. The need for approval, approval dependence, the contingent self-worth of Crocker and Wolfe, and Bowen's differentiation of self are defined as core terms. Baumeister and Leary's need to belong and self-determination theory establish that the need for approval is human, while Leary's sociometer hypothesis treats self-esteem as a gauge of acceptance; the problem is a gauge that is oversensitive. Need and dependence are told apart by what happens when approval does not come; the distinguishing question is whether the first thought after a negative remark concerns its content or the loss of affection. The effort to make oneself accepted produces a self-reinforcing cycle of conformity. Holding an opinion, stating wishes and tolerating uncertainty are core skills, practised across everyday life rather than in a single relationship. Using Homans's view of social exchange, relationships are treated as a mutual exchange of needs; weighing who needs whom more is named the scale trap. Conditional value within a relationship is separated from a person's own worth, showing that much of the fear of loss comes from attraction rather than from the relationship itself. Tolerating uncertainty has a limit: persistent non-reciprocation is an answer. Drawing on Cohen and Wills and on Linville, a varied social circle reduces the weight of any single source; drawing on Fiske and colleagues, confident posture is balanced with warmth. When uncertainty turns into an answer remains an open question.",
@@ -3638,7 +4035,8 @@
       "kadın-psikolojisi-karanlık-taraf",
       "sosyal-algı-i-nsanı-okumanın-kanalları-ve-sınırları",
       "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
-      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı"
+      "sosyal-etki-rıza-ile-boyun-eg-me-ayrımı",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "series": "İnsan Okuma & Sosyal Algı"
   },
@@ -3783,7 +4181,8 @@
       "beden-dili-bakmadan-yürüyüşün-anlamı",
       "sosyal-biliş-i-nsan-okumanın-kanalları-ve-koşulları",
       "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
-      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek"
+      "klinik-gözlem-i-nsanı-bakarak-değerlendirmek",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "series": "İnsan Okuma & Sosyal Algı"
   },
@@ -3847,7 +4246,9 @@
       "kaybolan-gerekçe-devir-teslimsiz-kod-tabanlarında-çalışma",
       "yazılım-testi-öncelik-sırası",
       "güvenilirlik-mühendisliği-yöntemler-ve-alternatifleri-haritası",
-      "yazılım-tasarımı-özellik-etkileşimi-problemi"
+      "yazılım-tasarımı-özellik-etkileşimi-problemi",
+      "yazılım-testi-test-etki-analizi",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ]
   },
   {
@@ -3875,7 +4276,9 @@
       "dayanıklılık-mühendisliği-chaos-monkey-ve-gizli-bağımlılıklar",
       "kalite-yönetimi-gereksiz-testin-ayıklanması",
       "yazılım-tasarımı-özellik-etkileşimi-problemi",
-      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun"
+      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun",
+      "yazılım-testi-test-etki-analizi",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ]
   },
   {
@@ -3908,7 +4311,9 @@
       "edimbilim-sözün-i-çeriği-ve-söylenme-sebebi",
       "i-letişim-kuramı-söz-bağlar-davranış-bağlamaz",
       "etkileşim-sosyolojisi-gündelik-davranışın-gizli-kuralları",
-      "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları"
+      "i-letis-im-kuramı-i-s-aret-ve-durum-katmanları",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma",
+      "yakın-i-lişkiler-okumak-ve-okunmak"
     ],
     "series": "İletişim & Dil"
   },
@@ -4063,7 +4468,8 @@
       "duygu-yo-netimi-olgu-ile-hu-kmu-n-ayrılması",
       "bireysel-farklar-zihin-neden-bazılarında-az-hika-ye-kurar",
       "duyular-ve-dikkat-koku-mu-zik-ve-anda-kalma",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "duygu-düzenleme-haklılık-arayışı-ve-kaçınma"
     ],
     "title_en": "Emotion Psychology: Rumination and Emotion Regulation",
     "priority": 8,
@@ -4247,7 +4653,8 @@
       "kontrol-sistemleri-açık-ve-kapalı-döngü-tasarımı",
       "yazılım-kalitesi-deneyim-borcu",
       "yazılım-testi-katmanlı-regresyon-stratejisi",
-      "yazılım-tasarımı-özellik-etkileşimi-problemi"
+      "yazılım-tasarımı-özellik-etkileşimi-problemi",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "description_en": "The text argues that software quality is achieved not by a single test or tool but by combining layers whose holes lie in different places, as in Reason's Swiss cheese model, and starts from Dijkstra's finding that testing cannot show the absence of bugs. The layers are, in order, preventing bugs before they are written, catching them by human eye, designing tests correctly, having the machine search for bugs, system and resilience, interface and security, delivery and production, and learning from bugs found. The prevention layer covers TDD, complexity limits, types that make invalid states unrepresentable, fail fast and database constraints; the review layer covers single-purpose PRs of 200 to 400 lines, checklists, BDD, threat modeling and FMEA. Test design treats boundary values, decision tables, state transitions, pairwise and error guessing, and against the oracle problem golden, characterization and contract tests. The machine layer covers fuzzing, property-based, differential and metamorphic testing, symbolic execution and the race detector; mutation testing measures the test strength that coverage cannot show. Drawing on Fenton and Ohlsson, the text records that bugs concentrate in a small share of modules and that test effort should be directed to risky areas through hotspot analysis. Quality is defined as the distance between intent and behaviour and divided into the functions of prevention, detection, mitigation and learning. The proposed core set is small PRs, a mandatory linter and race detector, boundary-value tests, fuzzing for parsers, a regression test for every bug and error tracking in production. When quality investment is sufficient is left as an open question."
   },
@@ -4351,7 +4758,8 @@
       "jung-tipolojisi-güçlü-yanın-maliyeti",
       "duygu-psikolojisi-yo-netim-ve-kac-ınma-ayrımı",
       "saldırganlık-psikolojisi-bag-ıran-kis-inin-altı-ha-li",
-      "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler"
+      "duygu-biyolojisi-hormonlar-ve-go-ru-nmeyen-girdiler",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "bolum": "insan",
     "description_en": "The text treats being carried away by emotion not as a weakness but as an ordinary consequence of how the human mind works, and defines the realistic goal of emotion regulation not as eliminating emotion but as placing a small distance between emotion and behaviour. Starting from Gross's definition, it separates feeling an emotion from letting that emotion make the decision alone. Through Zajonc and LeDoux it shows that the emotional response forms before conscious evaluation and that behaviour occurs in the short interval between them; sleep deprivation, hunger, stress, loneliness and alcohol are listed as conditions that shorten this distance. Stoicism, Buddhist mindfulness practice and MBSR, the Sufi discipline of the nafs, cognitive behavioural therapy, dialectical behaviour therapy and the training of professions working under pressure are compared as traditions that treat the skill as a habit strengthened by regular practice. The first impression in the face of physical attractiveness is examined as an example: the halo effect attributes unearned qualities to a person found attractive, the reverse effect leads to the early dismissal of a person not found attractive, and the mere exposure effect partly explains how attraction can grow with familiarity. Stress control is divided into two paths, calming the body and regulating the mind; tools such as extended exhalation, sleep, the dichotomy of control, questioning thoughts and writing are given with their sources. A separate section addresses the ontology of emotion through intentionality, its layers, and the approaches of James, the Stoics, Darwin, Barrett, Heidegger and Spinoza. The line between regulation and suppression, and when emotion should be trusted, are left as open questions.",
@@ -4577,7 +4985,8 @@
       "duygu-psikolojisi-duygu-ile-davranış-arasındaki-mesafe",
       "yazılım-kalitesi-amaç-zanaat-bilgisi-ve-yargı",
       "bilgi-felsefesi-bacon-ın-dört-i-dolü",
-      "ahlak-felsefesi-tercih-olarak-i-yilik"
+      "ahlak-felsefesi-tercih-olarak-i-yilik",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ]
   },
   {
@@ -4642,7 +5051,9 @@
       "kullanılabilirlik-algı-sınırlarından-türeyen-tasarım-kuralları",
       "i-nsan-faktörleri-zihnin-sınırlarına-göre-tasarım",
       "renk-teorisinin-ürettiği-aktarılabilir-bilgi-algısal-ölçüm-bağlamsallık-kısıt-ve-üretim-kuralı",
-      "bilişsel-psikoloji-bağlama-bağlı-hafıza"
+      "bilişsel-psikoloji-bağlama-bağlı-hafıza",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi",
+      "algı-görmeyi-çizimle-eğitmek"
     ]
   },
   {
@@ -4695,7 +5106,8 @@
       "hata-avcılığı-yazılımda-kalite-pratikleri",
       "mühendislik-güven-bir-his-değil-kanıttır",
       "okuma-notları-bir-araba-nasıl-yapılır-adrian-newey",
-      "kontrol-sistemleri-açık-ve-kapalı-döngü-tasarımı"
+      "kontrol-sistemleri-açık-ve-kapalı-döngü-tasarımı",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ]
   },
   {
@@ -5002,7 +5414,9 @@
       "bilgi-tu-ketiminden-beceri-transferine-serbest-okumaların-mesleg-e-aktarılamama-problemi",
       "yatay-okuma-ve-derinlik-disiplinlerarası-düşünme-üzerine",
       "epistemik-çaprazlamanın-biçimsel-temelleri",
-      "yazılım-kalitesi-deneyim-borcu"
+      "yazılım-kalitesi-deneyim-borcu",
+      "algı-görmeyi-çizimle-eğitmek",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ]
   },
   {
@@ -5024,7 +5438,8 @@
       "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları",
       "bilinen-yapıya-i-ndirgeme-bir-problem-teşhis-protokolü",
       "sistem-dusuncesi-gorsellestirme",
-      "düşünce-tarihi-alman-geleneğinden-sekiz-düşünme-aracı"
+      "düşünce-tarihi-alman-geleneğinden-sekiz-düşünme-aracı",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ]
   },
   {
@@ -5113,7 +5528,8 @@
       "bir-fikrin-kültürel-yaşamı-hatırlanma-konuşulma-ve-yerleşme-dinamikleri-tr",
       "03-ulusal-muhendislik-kulturlerinin-felsefi-kokenleri",
       "sibernetik-savaş-ve-sermaye-kurumsal-dilin-karşılaştırmalı-bir-i-ncelemesi",
-      "bildiğini-sandığın-kelime-otomasyon-örneği-üzerinden-kavramın-sınırları"
+      "bildiğini-sandığın-kelime-otomasyon-örneği-üzerinden-kavramın-sınırları",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce"
     ],
     "title_en": "Concept Production: Carrier Infrastructures by Country",
     "description_en": "The text argues that concept production exists in every major country and that the difference lies in who produces a concept and for what purpose. In the United States the market (business schools, consulting firms, magazines) produces concepts in order to sell them, and a concept fades once its fashion passes; in China the party produces them to steer, and a concept recedes from official texts when the leader changes; in Europe the Commission and states produce them to regulate, and a concept persists by entering law; in Russia the state and the security establishment produce them to legitimise and deter. The common pattern is that the idea originates locally while the name and the package are often supplied in America: the name lean was given by MIT researchers, frugal innovation and Start-up Nation are names applied from outside, and Galeotti, who coined the term Gerasimov Doctrine, later retracted it. The reach of American concepts is explained not by superiority but by control of English and of the distribution network. Fashion is held to be wasteful, yet a crowd around a concept produces suppliers, falling prices, trained people, money, standards and a larger number of trials; the cost of solar electricity fell by about 82 percent between 2010 and 2019, and according to Perez the infrastructure remains when a bubble collapses. The conclusion states that the first question about a concept is who produced it and why and that this question also predicts the concept's lifespan. Limitations it records: the four country types are a coarse division, and the benefit of the crowd is strong for physical products that get cheaper with scale and weak for management concepts.",
@@ -5137,7 +5553,9 @@
       "japon-estetik-geleneg-i-bos-luk-form-ve-zamanın-kavramsal-c-erc-evesi",
       "amerikan-giris-imcilik-ve-mu-hendislik-ku-ltu-ru-nde-cesaret-hız-ve-toparlanma-mantıg-ı",
       "03-ulusal-muhendislik-kulturlerinin-felsefi-kokenleri",
-      "09-stoacilik-eksen-ve-duzen"
+      "09-stoacilik-eksen-ve-duzen",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ]
   },
   {
@@ -5254,7 +5672,8 @@
       "tasarım-kuramı-özgürlüğün-altyapısı-olarak-kısıt",
       "i-nsan-faktörleri-zihnin-sınırlarına-göre-tasarım",
       "bilişsel-bilim-algısal-tamamlama-ve-yazılımdaki-karşılıkları",
-      "yazılım-kalitesi-deneyim-borcu"
+      "yazılım-kalitesi-deneyim-borcu",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "title_en": "Usability: Design Rules Derived from the Limits of Perception",
     "description_en": "The text argues that interface rules come from two distinct sources: some are measured cognitive and physiological limits such as the Fitts, Hick and Miller laws and contrast thresholds, while others, such as component choices, layout patterns and visual style, are accumulated practice that varies with context; most design disagreements within a team are attributed to confusing these two sets. The software principles of information hiding, modularity and grouping are mapped onto progressive disclosure, component systems and Gestalt principles in the interface. Visual hierarchy, proximity, typographic measure, WCAG contrast ratios, the 44-pixel touch target, the Doherty threshold, Jakob's law and the aesthetic-usability effect are defined with concrete examples. The most frequently skipped part of frontend development is identified as state coverage: the empty, loading, error and edge states of every screen require as much design as the ideal state, and an error state must convey what happened, why, and what can be done now. The text holds that perceived performance improves through reducing uncertainty rather than actual duration, that undo is preferable to a confirmation dialog, and that accessibility is a structural decision beginning with the choice of the correct HTML element. Forms, navigation, responsive design, design systems, motion and measurement methods are treated in separate sections; dark patterns are classified as the use of the same knowledge against the user. The text records that the rules were produced in a Western, left-to-right screen context, that Tesler's law has no written primary source, and that the 60-30-10 ratio has no empirical basis.",
@@ -5302,7 +5721,8 @@
       "bir-fikrin-kültürel-yaşamı-hatırlanma-konuşulma-ve-yerleşme-dinamikleri-tr",
       "01-sovyet-biyomimetigi-ve-ogas",
       "kavram-üretimi-ülkelere-göre-taşıyıcı-altyapılar",
-      "kurumsal-anlam-yönetimi-bir-kavram-nasıl-doğru-kalır"
+      "kurumsal-anlam-yönetimi-bir-kavram-nasıl-doğru-kalır",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce"
     ]
   },
   {
@@ -5349,7 +5769,8 @@
       "yazılım-testi-katmanlı-regresyon-stratejisi",
       "kalite-yönetimi-gereksiz-testin-ayıklanması",
       "yazılım-tasarımı-özellik-etkileşimi-problemi",
-      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun"
+      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun",
+      "yazılım-testi-test-etki-analizi"
     ],
     "title_en": "Software Testing: Order of Priority",
     "description_en": "The text presents a three-term criterion for ordering test types by when they are set up, a list divided into seven groups by that criterion, and sections addressing two questions the list does not answer. In order of precedence, the criterion asks whether the failure class has occurred in this system, how long setup takes and how long a run takes; the first term dominates. There are two exceptions: zero-cost checks stay on permanently, and a new feature's own rule is written for every feature without requiring a prior failure. The groups range from zero-cost checks, through pinning existing code in the first week, input design and pipeline integrity, user flows, and tests requiring real dependencies, to slow tests run nightly and families kept off until the first failure. The writing-time section records that a regression test protects only a failure that has already occurred, and prescribes writing invariants for failures not yet seen, checked at test time through property-based testing and at run time through runtime assertions. Writing the rule before the code and seeing it red is justified through TDD and BDD; mutation testing shows where the test suite is blind, and variant analysis shows the other instances of a found failure. For the deploy moment and the dropped request, a family of graceful shutdown, a readiness signal, idempotency, retry with backoff, job leases and a circuit breaker is defined. The final section reports an intersection scan conducted at the points where components meet, which produced about fifty findings, and its counterparts in the literature such as STPA, FMEA, HAZOP and differential testing; for the next scan it recommends using STPA, HAZOP and differential testing together.",
@@ -5382,7 +5803,8 @@
       "hata-avcılığı-yazılımda-kalite-pratikleri",
       "yazılım-testi-katmanlı-regresyon-stratejisi",
       "yazılım-tasarımı-özellik-etkileşimi-problemi",
-      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun"
+      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun",
+      "yazılım-testi-test-etki-analizi"
     ]
   },
   {
@@ -5443,7 +5865,8 @@
       "gerekçenin-taşınması-kuralların-aşınma-mekanizması-ve-bilgi-kaybı",
       "1976-nın-ekonomisi-kod-i-ncelemesinin-kökeni-ve-sürekliliği",
       "bilişsel-psikoloji-yazılım-mühendisliğine-aktarım",
-      "kaybolan-gerekçe-devir-teslimsiz-kod-tabanlarında-çalışma"
+      "kaybolan-gerekçe-devir-teslimsiz-kod-tabanlarında-çalışma",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "title_en": "Mental Model: A Procedure for Understanding an Unfamiliar System",
     "description_en": "Explains an experienced engineer's reversal of a rule learned years earlier not as added knowledge but as seeing the constraints under which the rule was true. Rules taught at the start are context-free and safe for the Dreyfus novice stage; in the field trade-offs replace them. The bearing lubrication example shows a quantity undermining its own purpose past a threshold; balance is argued to be not the average of two extremes but a choice that requires knowing them. The method for understanding an unfamiliar system is defined as building a mental model before changing it; the concept is traced to Craik and Norman, the view of programming as theory building to Naur. An analysis card (purpose, inputs, side effects, business rules, assumptions, open questions) is proposed, along with mental execution on a small input set; but mental execution leans toward confirming the reader's hypothesis, while version history, tests and running the code produce more reliable evidence. Occam's razor, safety margin, order-of-magnitude estimation, separating outcome from process, sunk cost and bounded rationality are treated with engineering examples. The disorientation that accompanies a change of conviction is argued to carry no evidential value: the same feeling arises identically in a correct revision and in a mistaken overgeneralisation. The distinguishing test is external: the functions the old rule served are written down and the mechanism covering each in the new arrangement is shown; the abandonment of code review is worked through as the example. That the trade-off framework cannot be extended to hard-constraint domains such as data loss and security, and that fabricated example code does not represent real legacy code, are recorded as limits.",
@@ -5539,7 +5962,8 @@
       "müdahale-ederek-anlama-karmaşık-yazılım-sistemlerini-anlamanın-yöntem-kataloğu",
       "yazılım-testi-dört-soru-ile-test-sınıflandırması",
       "yazılım-mimarisi-kuruluş-ve-girdi-varsayımları",
-      "yapay-zek-sanity-check"
+      "yapay-zek-sanity-check",
+      "yazılım-testi-test-etki-analizi"
     ],
     "title_en": "Software Maintenance: The Propagation of Change",
     "description_en": "The text addresses the problem of a fix for one defect producing a new defect elsewhere, and keeps two levels apart: a conceptual framework and a practical procedure. The conceptual level starts from the observation that tests carry four kinds of knowledge: a behaviour test records the current contract, a regression test a past breakage, an integration test the contract between components, and a boundary test where the domain of validity ends. From these the dimensions of behaviour, structure, evolution and boundary are derived; a literature survey shows that each has an independent counterpart but that the four have not been combined into a single minimal taxonomy, so the framework is recorded as a testable hypothesis rather than a finding. Purpose, a candidate fifth dimension, is judged weak; evidence, which concerns how something is known, is placed beneath the others rather than beside them. At the practical level, starting from a case in which an AI agent produced an oversimplified fix, a six-step procedure is described: isolating the problem, mapping the change area, listing the invariants, reading the existing tests as an impact map, making the change and verifying the affected area. It is argued that the smallest code change is not the smallest system risk. On measurement, coverage is held not to be equivalent to understanding; the goal is not the proportion of executed lines but the reduction of uncertainty. The text records its own limits: defect types are not classified, the design and production sides are not treated, verification cost is not weighed, and whether the procedure lowers the defect rate has not been measured.",
@@ -5567,7 +5991,8 @@
       "yazılım-testi-katmanlı-regresyon-stratejisi",
       "yazılım-tasarımı-özellik-etkileşimi-problemi",
       "yapay-zek-sanity-check",
-      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun"
+      "tekrarlanabilirlik-yazılımdan-bilime-ortak-bir-sorun",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "title_en": "Software Testing: The Oracle Problem",
     "description_en": "The text treats the basis on which a test declares pass or fail as a problem separate from the test itself and names it the oracle problem. Software testing involves two independent decisions: which input to run the program with, and whether the result is accepted as correct. In most real systems the expected output cannot be written in advance, so correctness is checked not against an absolute value but through a relation between two executions. Oracle types are classified: specified, derived (metamorphic, regression, differential, inverse, model-based), implicit, human and partial oracles. In metamorphic testing, source and follow-up test case, transformation function and output relation are defined; equality, ordering, scaling, composition and containment relations are illustrated. The inheritance of the terminology from mathematical names such as symmetry, invariance, idempotency and permutation is presented as the main reason the method is little known in industry. The method's blind spot is recorded: if both executions produce the same wrong result the relation holds and the test passes; on a violation it is not known which side is wrong. Scenario discovery is defined as a problem of imagination; property-based testing, fuzzing, mutation testing and feedback from real failures are given as the remedy. Ariane 5, Mars Climate Orbiter and the 737 MAX are used to argue that the most expensive failures are validation, not verification, failures; the layers used in high-cost domains do not eliminate error but cover one another's blind spots. Two questions are left open: whether relation discovery can be systematized, and the cost-benefit balance of runtime invariant checking.",
@@ -5645,7 +6070,8 @@
       "hata-avcılığı-yazılımda-kalite-pratikleri",
       "kontrol-sistemleri-açık-ve-kapalı-döngü-tasarımı",
       "yazılım-testi-katmanlı-regresyon-stratejisi",
-      "yazılım-tasarımı-özellik-etkileşimi-problemi"
+      "yazılım-tasarımı-özellik-etkileşimi-problemi",
+      "yazılım-testi-test-etki-analizi"
     ]
   },
   {
@@ -5668,7 +6094,8 @@
       "bilişsel-psikoloji-yazılım-mühendisliğine-aktarım",
       "yanlışlanabilirlik-ölçütünün-kurumlara-uygulanması",
       "yaratıcılık-alanlar-arası-fikir-taşıma",
-      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı"
+      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ]
   },
   {
@@ -5758,7 +6185,8 @@
       "teori-vadisi-bilgi-üretimi-ile-kurumsal-uygulama-arasındaki-boşluk",
       "mükemmellik-adaları-yoğunlaşma-modelinin-ekonomisi",
       "eğitim-tarihi-fransız-okul-yöntemleri-ve-kökenleri",
-      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı"
+      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ]
   },
   {
@@ -6262,7 +6690,8 @@
       "kapasite-ve-kullanım-ölçülemeyeni-ölçmek",
       "lotus-termit-ve-wright-kardeşler-katman-seçiminin-üç-vakası",
       "yazılım-mimarisi-seçim-zamanlama-ve-kademeli-değişim",
-      "organizasyon-kuramı-kısıt-ve-bağ-geometrisi"
+      "organizasyon-kuramı-kısıt-ve-bağ-geometrisi",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ]
   },
   {
@@ -6649,7 +7078,9 @@
       "09-stoacilik-eksen-ve-duzen",
       "sezgi-i-çgüdü-kökeni-yazılımı-ve-kalibrasyonu",
       "05-bilissel-carpitmalar",
-      "oyunculuk-kuramı-stanislavski-sistemi-ve-gündelik-hayat"
+      "oyunculuk-kuramı-stanislavski-sistemi-ve-gündelik-hayat",
+      "algı-görmeyi-çizimle-eğitmek",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "priority": 3,
     "belge": "BELGE-167"
@@ -6764,7 +7195,8 @@
       "epistemik-çaprazlamanın-biçimsel-temelleri",
       "disiplinler-arası-transferin-ölçütleri",
       "tasarım-kuramı-özgürlüğün-altyapısı-olarak-kısıt",
-      "yaratıcılık-alanlar-arası-fikir-taşıma"
+      "yaratıcılık-alanlar-arası-fikir-taşıma",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "priority": 9,
     "belge": "BELGE-163"
@@ -6817,7 +7249,8 @@
       "epistemik-ve-ontik-belirsizlik-mühendislikte-olasılığın-i-ki-yüzü",
       "savaş-ve-strateji-düşüncesi-teorisyenler-ve-i-ş-dünyasına-köprüler",
       "felsefe-tarihi-aristoteles-in-zihin-erdemleri",
-      "bilgi-felsefesi-bacon-ın-dört-i-dolü"
+      "bilgi-felsefesi-bacon-ın-dört-i-dolü",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "title_en": "How Do We Know? An Examination of the Anatomy of Knowledge",
     "description_en": "When we say we “know” something, what are we really claiming? This piece builds up the philosophy of knowledge (epistemology) from scratch — what knowledge is, what makes a belief count as knowledge, whether certainty is possible — but doesn't stop there. Its real interest: what if someone is deliberately trying to mislead you? If whoever hands you the “evidence” is trying to deceive you, how do the classic methods fall short? It works this through with concrete examples: when a software test passes, “did it pass because the system is correct, or because the test never probed the fault?”; how intelligence analysis is an institutionalized practice of “how do we know?”; and, most strikingly, why Israel was caught by surprise in the 1973 Yom Kippur War despite holding plenty of warning signs — because an entrenched assumption had become a filter that bent every new piece of evidence to fit it. It examines World War II's famous deception operations (a fake army, forged documents carried on a corpse) by the mental weakness each one targeted. It ends with everyday forms of “fake knowing” (“I cited a source,” “an expert said so,” “the AI said the same thing”) and ties it all to one question: what evidence, if it appeared, would make you change your mind?",
@@ -6866,7 +7299,8 @@
       "duvarlarla-i-lerlemek-test-güdümlü-geliştirmeden-ölçüt-önceliği-i-lkesine",
       "yenilikçi-düşünme-yöntemlerinin-yazılım-tasarımına-uygulanması-bir-i-ndirme-i-zleme-download-tracking-vaka-çalışması",
       "09-rengin-soz-dizimi",
-      "bilişsel-bilim-algısal-tamamlama-ve-yazılımdaki-karşılıkları"
+      "bilişsel-bilim-algısal-tamamlama-ve-yazılımdaki-karşılıkları",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "title_en": "The Transferable Knowledge Produced by Color Theory: Perceptual Measurement, Contextuality, Constraint, and the Generative Rule",
     "description_en": "At first glance color theory looks like it's only about aesthetics. This piece shows that ideas developed about color actually travel far beyond it — into measurement, perception, design, and engineering — and lays out four simple principles you can carry anywhere: (1) What we measure and what we feel aren't the same — a single candle added to a dark room is obvious, the same candle added to a bright room goes unnoticed; what matters is the ratio, not the absolute amount. (2) How something looks depends on its surroundings — the same gray looks light on a dark background and dark on a light one, so a measurement means something only together with its context. (3) Setting limits improves quality — using a defined palette instead of unlimited colors keeps things consistent and removes the burden of deciding again every time. (4) Define a “rule” instead of picking examples one by one, so consistency holds automatically when something new is needed. The second half explains why this kind of clear, transferable knowledge matured specifically around color: color is measurable, its feedback is instant, and it's at once a technical and an artistic problem. Each principle comes with its counterpart in software and design.",
@@ -7023,7 +7457,8 @@
       "tersine-mühendislik-ve-mühendislik-refleksi-sistem-modellemesinden-örgütsel-öğrenmeye",
       "test-mühendisliği-yeterlilik-etkinlik-güvenilirlik",
       "yazılım-testi-öncelik-sırası",
-      "üretim-felsefesi-deming-den-sola-kaydırmaya"
+      "üretim-felsefesi-deming-den-sola-kaydırmaya",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "priority": 9,
     "belge": "BELGE-153"
@@ -7117,7 +7552,9 @@
       "teknolojik-bilginin-kaybı-aktarım-zincirleri-örtük-bilgi-ve-kurumsal-süreklilik-stratejileri-üzerine-bir-i-nceleme",
       "gerekçenin-taşınması-kuralların-aşınma-mekanizması-ve-bilgi-kaybı",
       "i-letişim-kuramı-kelimenin-üstü-ve-altı",
-      "kur-an-kavramları-fıtrattan-kalb-i-sel-me"
+      "kur-an-kavramları-fıtrattan-kalb-i-sel-me",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "priority": 2,
     "belge": "BELGE-149"
@@ -7178,7 +7615,9 @@
       "sınıfı-kapatmak-güvenlik-bulgularının-tip-tasarımındaki-karşılığı",
       "kalite-mühendisliği-ürün-geliştirmede-temel-araçlar",
       "kurumsal-anlam-yönetimi-bir-kavram-nasıl-doğru-kalır",
-      "i-letişim-kuramı-kelimenin-üstü-ve-altı"
+      "i-letişim-kuramı-kelimenin-üstü-ve-altı",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler",
+      "yazılım-testi-test-etki-analizi"
     ],
     "title_en": "The Limits of Meaning: From Wittgenstein to Ontology and Domain-Driven Design",
     "description_en": "The text reads the same word naming different objects in different communities as the software form of late Wittgenstein's finding that meaning arises from use, and compares two institutional answers to this problem, Palantir Ontology and Domain-Driven Design, on their shared philosophical ground. It starts from the findings that a canonical schema silently erases the difference and that translation cannot be eliminated, only located. Ontology dissolves the difference into a shared object layer and translates once, where data enters the platform; Domain-Driven Design preserves the difference and places translation at every community boundary through an explicitly named layer, the Anticorruption Layer and Translation Map. The text treats boundary translation through the minimal-state principle and the hybridization warning, and tactical design through Entity, Value Object, Domain Service, Aggregate and Domain Event. Per the concept mapping, the two approaches largely overlap at the level of objects, properties and functions; divergence concentrates in the boundary-drawing tools, and Context Map and Aggregate have no direct counterpart in Ontology. Every tactical decision rests on testing a sentence spoken to the domain expert; the text reads this as the engineering form of the rule-following finding. The thesis is that the real difference lies not in effectiveness but in the visibility of power: Domain-Driven Design turns whose language prevails and where the consistency boundary falls into explicit decision objects, while Ontology buries the same decisions in infrastructure configuration. Source asymmetry and the lack of empirical grounding are recorded openly; six counter-arguments, tactical cost among them, are addressed.",
@@ -7228,7 +7667,8 @@
       "zamanlama-problemi-olarak-teknoloji-takibi",
       "yazılım-mimarisi-seçim-zamanlama-ve-kademeli-değişim",
       "mimari-kararların-katmanları-ve-geri-alınabilirliği",
-      "kurumsal-anlam-yönetimi-bir-kavram-nasıl-doğru-kalır"
+      "kurumsal-anlam-yönetimi-bir-kavram-nasıl-doğru-kalır",
+      "yazılım-testi-test-etki-analizi"
     ],
     "title_en": "From a Core Layer to Bounded Contexts: An Evolutionary Path to Domain-Driven Architecture",
     "description_en": "Addresses two intertwined problems — the duplication and behavioral drift caused by writing the same business rules separately on mobile and web clients, and business logic staying buried in interface code — along a single evolutionary path: starting from a three-part structure of a central core layer holding the business logic and the mobile/web clients that consume it, it builds step by step the transition to an architecture where that core is restructured along Domain-Driven Design (DDD) principles. It ranges from defining the layers (core, domain, application, client) and the direction of dependency to discovering bounded contexts, the context map and the anti-corruption layer, the model building blocks (entity, value object, aggregate, repository), the tension between persistence and the domain model, and a context-by-context, incremental migration strategy. It stays at the level of concepts and decision criteria without code examples, using a restaurant chain and a shipping company as analogies.",
@@ -7287,7 +7727,8 @@
       "düzen-nereden-çıkar-sistemler-ağlar-evrim-ve-zihin-üzerine",
       "yenilikçi-düşünme-yöntemlerinin-yazılım-tasarımına-uygulanması-bir-i-ndirme-i-zleme-download-tracking-vaka-çalışması",
       "bilinen-yapıya-i-ndirgeme-bir-problem-teşhis-protokolü",
-      "epistemik-çaprazlamanın-biçimsel-temelleri"
+      "epistemik-çaprazlamanın-biçimsel-temelleri",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "pdf": "Yapısal_İzomorfizm__Kaynaklar__Gelenekler__Sentez.pdf",
     "thumb": "thumbs/yapısal-i-zomorfizm-kaynaklar-gelenekler-sentez.png",
@@ -7519,7 +7960,9 @@
       "epistemik-triyaj-retorik-şişirmenin-teşhisi-ve-marjinal-bilgi-değerinin-ölçülmesi",
       "düşünce-tarihi-alman-geleneğinden-sekiz-düşünme-aracı",
       "eğitim-tarihi-fransız-okul-yöntemleri-ve-kökenleri",
-      "kur-an-kavramları-fıtrattan-kalb-i-sel-me"
+      "kur-an-kavramları-fıtrattan-kalb-i-sel-me",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "belge": "BELGE-132"
   },
@@ -7558,7 +8001,9 @@
     "related": [
       "bilgi-eylem-rejimleri-ve-crumb-economy-toplama-kesişme-yorum",
       "dinleme-üç-kutsal-metin-geleneğinde-i-şitme-kavrayış-ve-aktarım",
-      "kur-an-kavramları-fıtrattan-kalb-i-sel-me"
+      "kur-an-kavramları-fıtrattan-kalb-i-sel-me",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "belge": "BELGE-130"
   },
@@ -7573,7 +8018,8 @@
     "pages": 5,
     "related": [
       "görünmeyeni-bilmenin-taksonomisi-yirmi-dört-i-lke-on-aile",
-      "ko-tu-projede-agent-tahmin-eder-yazılımda-niyet-ve-i-z"
+      "ko-tu-projede-agent-tahmin-eder-yazılımda-niyet-ve-i-z",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "title_en": "Projection and Structure: The Interdisciplinary Trace of Invisibility",
     "description_en": "Addresses a common structural question recurring across disciplines: behind an observable phenomenon (V), is there a structure (G) that is not directly observable but produces that phenomenon, and how can it be reached? Collecting examples from fields ranging from aesthetics (the Japanese concept of yūgen) to systems theory, from economics to architecture and engineering, it tests the proposition that G can be reached only through indirect inference via V.",
@@ -7785,7 +8231,8 @@
       "bireysel-sınırlar-kurumsal-borc-ve-i-letis-im-yazılım-ekiplerinde-performans-ve-bu-yu-me-i-c-in-bir-c-erc-eve",
       "s-irketlerde-performans-deg-erlendirmesi",
       "artımlı-teslimat-ve-sıfır-kesintili-s-ema-gec-is-i-risk-sınıflandırmasından-bes-as-amalı-migrasyon-modeline",
-      "sosyal-beceri-özgüven-ve-umursamazlık-ayrımı"
+      "sosyal-beceri-özgüven-ve-umursamazlık-ayrımı",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "belge": "BELGE-119"
   },
@@ -7828,7 +8275,9 @@
       "08-akilda-kaliciligin-hiyerarsisi",
       "mu-zikten-o-g-renmek-soyutlama-ve-geometrik-du-s-u-nme-u-zerine-deneme",
       "düşünme-araçları-tablolarla-düşünme",
-      "düşünme-araçları-şekil-kataloğu"
+      "düşünme-araçları-şekil-kataloğu",
+      "algı-görmeyi-çizimle-eğitmek",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "belge": "BELGE-116"
   },
@@ -7848,7 +8297,8 @@
     "related": [
       "sekizinci-soru-doğrulanamayan-araştırma-programlarının-anatomisi",
       "epistemik-triyaj-retorik-şişirmenin-teşhisi-ve-marjinal-bilgi-değerinin-ölçülmesi",
-      "yazılım-kalitesi-deneyim-borcu"
+      "yazılım-kalitesi-deneyim-borcu",
+      "i-letişim-kuramı-sözün-bedeli-ve-dolaylı-konuşma"
     ],
     "belge": "BELGE-117"
   },
@@ -7894,7 +8344,8 @@
       "paranın-psikolojisi-davranıs-zaman-risk-ve-finansal-kararların-i-nsani-temelleri",
       "dikkat-eğitimi-olarak-meditasyon-temel-bir-çerçeve",
       "romantik-bağ-tutulmanın-üç-çıkışı",
-      "davranış-psikolojisi-i-radenin-yapısı-ve-yaygınlığı"
+      "davranış-psikolojisi-i-radenin-yapısı-ve-yaygınlığı",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "belge": "BELGE-115"
   },
@@ -8075,7 +8526,8 @@
       "müdahale-ederek-anlama-karmaşık-yazılım-sistemlerini-anlamanın-yöntem-kataloğu",
       "bilinen-yapıya-i-ndirgeme-bir-problem-teşhis-protokolü",
       "bilgi-i-şleme-i-şlemleri-bir-terminoloji-denemesi",
-      "problemi-tanımak-sınıflandırma-eksenleri-ve-sınırları"
+      "problemi-tanımak-sınıflandırma-eksenleri-ve-sınırları",
+      "bilişsel-bilim-analojik-modeller-ve-gündelik-nesneler"
     ],
     "belge": "BELGE-105"
   },
@@ -8114,7 +8566,8 @@
     "priority": 2,
     "related": [
       "renk-teorisinin-ürettiği-aktarılabilir-bilgi-algısal-ölçüm-bağlamsallık-kısıt-ve-üretim-kuralı",
-      "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları"
+      "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "belge": "BELGE-104"
   },
@@ -8130,7 +8583,10 @@
     "tab": "muzik",
     "pages": 124,
     "priority": 1,
-    "belge": "BELGE-103"
+    "belge": "BELGE-103",
+    "related": [
+      "dilbilim-dil-aileleri-gramer-ve-düşünce"
+    ]
   },
   {
     "slug": "mu-zikte-notlarım",
@@ -8198,7 +8654,8 @@
     "priority": 5,
     "related": [
       "dört-k-ağır-metinleri-okumak-i-çin-bir-yöntem-denemesi",
-      "yaratıcılık-alanlar-arası-fikir-taşıma"
+      "yaratıcılık-alanlar-arası-fikir-taşıma",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "belge": "BELGE-099"
   },
@@ -8612,7 +9069,8 @@
       "yazılım-testi-oracle-problemi",
       "yazılım-testi-dört-soru-ile-test-sınıflandırması",
       "yazılım-testi-öncelik-sırası",
-      "hata-avcılığı-yazılımda-kalite-pratikleri"
+      "hata-avcılığı-yazılımda-kalite-pratikleri",
+      "yazılım-testi-test-etki-analizi"
     ]
   },
   {
@@ -8700,7 +9158,8 @@
       "sokratik-yo-ntem-go-ru-lme-ve-epistemik-saygı",
       "türkler-pragmatizmi-öğrenebilir-mi",
       "09-stoacilik-eksen-ve-duzen",
-      "bilgi-felsefesi-bacon-ın-dört-i-dolü"
+      "bilgi-felsefesi-bacon-ın-dört-i-dolü",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "title_en": "From Philosophy to Practice: Socrates, the Allegory of the Cave, Hellenistic and Medieval Thought, and Rhetoric",
     "description_en": "This piece treats certain turning points in the history of philosophy through their practical and transformative dimensions more than abstract theory: Socrates's method of inquiry, Plato's allegory of the cave, the life-philosophies of the Hellenistic period, the multicultural intellectual tradition of the Middle Ages, and the art of rhetoric. These are presented as complementary links for a person's understanding of themselves and the world; the core is the shift, with Socrates, of philosophy's focus from nature to the human and to the question 'what is the good life?'",
@@ -8730,7 +9189,8 @@
       "duygu-psikolojisi-ruminasyon-ve-duygu-düzenleme",
       "benlik-psikolojisi-ayna-olarak-öteki",
       "analitik-psikoloji-gölge-ve-bütünleşme",
-      "duygusal-zek-bilgi-ve-yakıt-olarak-duygu"
+      "duygusal-zek-bilgi-ve-yakıt-olarak-duygu",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ],
     "belge": "BELGE-073"
   },
@@ -8755,7 +9215,8 @@
       "02-psikoloji-kavramlari",
       "i-letişim-kuramı-kelimenin-üstü-ve-altı",
       "karakter-okuma-söz-değil-kalıp",
-      "karar-kuramı-belirsizlik-altında-yakınlık"
+      "karar-kuramı-belirsizlik-altında-yakınlık",
+      "davranış-bilimleri-psikoloji-ile-sosyolojinin-kesişimi"
     ],
     "belge": "BELGE-072"
   },
@@ -8771,7 +9232,8 @@
     "pages": 9,
     "related": [
       "yaşayan-organizasyonlar-ve-öğrenme-metabolizması-tr",
-      "şirketlerde-üretim-ve-öğrenme-dinamikleri-tr"
+      "şirketlerde-üretim-ve-öğrenme-dinamikleri-tr",
+      "beden-kuramı-nesne-özne-ve-i-şaret-olarak-beden"
     ],
     "title_en": "Proto-Self-Awareness as the Core of Living Intelligence",
     "description_en": "Modern intelligent systems need not only to process data or execute tasks but also the ability to understand their own operational state; traditional AI architectures act but do not observe themselves in the act. This text makes the concept of 'Living Intelligence' concrete along three axes: an internal metric triad of Energy, Friction, and Empathy; reflective loops for operational self-awareness (the Morning Design Ritual, the Refactor Loop); and finally, aliveness ceasing to be an abstract metaphor and turning into a measurable operational state.",
@@ -8987,7 +9449,8 @@
       "kod-tabani-geometrisi",
       "geometrinin-otesi",
       "kontrol-teorisi-ve-yazılım-denetimi",
-      "yazılım-tasarımı-boyut-sınırıyla-yönlendirilen-modüler-ayrıştırma"
+      "yazılım-tasarımı-boyut-sınırıyla-yönlendirilen-modüler-ayrıştırma",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "belge": "BELGE-061"
   },
@@ -9078,7 +9541,8 @@
     "description_en": "Learning is determined not only by the quality of the content but also by how that content is processed and stored; passive reading and scattered accumulation of information lower both retention and reusability. This piece examines two axes: the SQ3R method that structures text-based learning (survey, question, read, recite, review) and the externalized knowledge systems that make acquired knowledge durable — the engineering value of storing knowledge in a structured form outside the mind and of access speed.",
     "priority": 6,
     "related": [
-      "dört-k-ağır-metinleri-okumak-i-çin-bir-yöntem-denemesi"
+      "dört-k-ağır-metinleri-okumak-i-çin-bir-yöntem-denemesi",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "belge": "BELGE-057"
   },
@@ -9095,7 +9559,8 @@
     "related": [
       "sokratik-yo-ntem-go-ru-lme-ve-epistemik-saygı",
       "03-felsefe-tarihi",
-      "09-stoacilik-eksen-ve-duzen"
+      "09-stoacilik-eksen-ve-duzen",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "title_en": "Socratic Epistemology: On Understanding the Human, the Theory of Recollection, and Kinds of Knowledge",
     "description_en": "The nature of knowledge, what learning is, and how the mind grasps are among philosophy's oldest questions. The Socratic tradition develops an original answer: real knowledge cannot be transmitted from outside but can be brought out in an individual's mind through the right questions. This piece examines this epistemology along three axes: the limits of understanding the human, the nature of learning through the theory of recollection and the maieutic method, and finally kinds of knowledge. The core claim: real learning is not the giving of the answer but the individual reaching it by their own reason.",
@@ -9262,7 +9727,8 @@
       "05-muhendislik-dusuncesinin-gelisimi",
       "03-ulusal-muhendislik-kulturlerinin-felsefi-kokenleri",
       "eğitim-tarihi-fransız-okul-yöntemleri-ve-kökenleri",
-      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı"
+      "mühendislik-eğitimi-ecole-polytechnique-yaklaşımı",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "belge": "BELGE-049"
   },
@@ -9320,7 +9786,8 @@
     "priority": 7,
     "related": [
       "duvarlarla-i-lerlemek-test-güdümlü-geliştirmeden-ölçüt-önceliği-i-lkesine",
-      "belirsizliğin-korunumu-kodun-determinizminden-ajan-kısıtlarına"
+      "belirsizliğin-korunumu-kodun-determinizminden-ajan-kısıtlarına",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "belge": "BELGE-046"
   },
@@ -9380,7 +9847,8 @@
       "03-akademik-ve-endustriyel-karsiliklar",
       "07-yapay-zekaya-mimari-tanimlama-geometri-once-yaklasim",
       "test-mühendisliği-yeterlilik-etkinlik-güvenilirlik",
-      "yazılım-testi-katmanlı-regresyon-stratejisi"
+      "yazılım-testi-katmanlı-regresyon-stratejisi",
+      "yazılım-kalitesi-olmamalıdan-olmalıya"
     ],
     "belge": "BELGE-043"
   },
@@ -9400,7 +9868,8 @@
     "related": [
       "06-tasarim-muhendisligi",
       "01-yazilim-ve-iluzyon",
-      "01-yapay-zeka-destekli-gelistirmede-teknik-borc"
+      "01-yapay-zeka-destekli-gelistirmede-teknik-borc",
+      "bilgi-kuramı-tecr-d-ve-aklın-mertebeleri"
     ],
     "belge": "BELGE-042"
   },
@@ -9623,7 +10092,8 @@
     "priority": 3,
     "related": [
       "11-bauhaus",
-      "renk-teorisinin-ürettiği-aktarılabilir-bilgi-algısal-ölçüm-bağlamsallık-kısıt-ve-üretim-kuralı"
+      "renk-teorisinin-ürettiği-aktarılabilir-bilgi-algısal-ölçüm-bağlamsallık-kısıt-ve-üretim-kuralı",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "belge": "BELGE-031"
   },
@@ -9643,7 +10113,8 @@
     "related": [
       "go-rsel-du-s-u-nme-bir-bilis-sel-simu-lasyon-aracı-olarak-deg-erlendirme-ve-sınırları",
       "hik-ye-anlatıcılığı-anlam-yapı-ve-etki",
-      "i-letişim-yazılı-ve-sözlü-kanalda-zor-mesaj"
+      "i-letişim-yazılı-ve-sözlü-kanalda-zor-mesaj",
+      "algı-görmeyi-çizimle-eğitmek"
     ],
     "belge": "BELGE-030"
   },
@@ -10204,7 +10675,8 @@
     "related": [
       "ürünlerle-düşünmek-bilginin-alete-aletin-yargıya-dönüşümü",
       "anlamın-sınırları-wittgenstein-dan-ontolojiye-ve-domain-driven-design-a",
-      "fransız-şiiri-zamanın-mantosu"
+      "fransız-şiiri-zamanın-mantosu",
+      "dilbilim-dil-aileleri-gramer-ve-düşünce"
     ],
     "belge": "BELGE-002"
   },
