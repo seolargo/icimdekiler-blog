@@ -1,0 +1,713 @@
+Keşif: Ontolojik Bir Bakış Açısı
+Ömer Faruk Yavuz
+December 2026
+Özet
+Keşif (discovery), bir özne ile zaten var olan ama özne tarafından henüz bilin-
+meyen bir nesne arasında gerçekleşen bilgi değişimi olayıdır. Bir nesne ya da
+süreç değil, bir olaydır; üst kavramı bilgi edinmedir. Üç kurucu şartı vardır:
+nesne önceden var olmalı, özne onu bilmemeli, olaydan sonra bilmelidir. Bu
+şartlar keşfi icattan, tespitten, aramadan ve muayeneden ayırır. Bug bir olay
+değil nesne olduğu için doğru karşılaştırma “bug ile keşif” değil, “bug tespiti ile
+keşif” arasındadır. Yaşam döngüsü mühendisliğinde, resme ve kıyafete bakışta
+ve yazılımda yapı aynıdır; değişen, nesneyi gizleyen örtüdür. Keşif nesneyi
+değiştirmez, özneyi ve sorulabilecek soruları değiştirir. Kavramın nesnesi on-
+tolojiye, olayın kendisi epistemolojiye aittir.
+1
+
+-- 1 of 24 --
+
+Giriş
+Discovery kelimesi birbirinden uzak alanlarda kullanılır. Yaşam döngüsü mühendisliğinde
+(life-cycle engineering, bir ürünün tasarımdan kullanım sonuna kadar bütün
+ömrünü ele alan mühendislik yaklaşımı) ihtiyaçların ve kusurların ortaya çıkmasını
+anlatır. Resimde ve kıyafette gözle taramanın sonucunu, yazılımda ise bilin-
+meyen bir davranışın fark edilmesini karşılar. Aynı kelimenin bu kadar farklı işi
+karşılaması, ortak bir yapının bulunup bulunmadığı sorusunu doğurur.
+Yaygın kabul, keşfi “bir şey bulmak” ile eş tutar. Bu kabul eksiktir: her
+keşif bir bulmadır, ancak her bulma keşif değildir. Kaybolan anahtar bulunur,
+keşfedilmez; çünkü ne olduğu ve var olduğu zaten bilinmektedir.
+Bulma
+kaybolan anahtarı
+bulmak
+Keşif
+bilinmeyen bir
+davranışı görmek
+Sekil: Her keşif bir bulmadır, her bulma keşif değildir.
+Burada ontoloji iki anlamda kullanılır. Birincisi, bir kavramın türlerini,
+parçalarını, ilişkilerini ve kurallarını gösteren düzenli yapıdır. ˙Ikincisi, “ne
+vardır?” sorusunu soran felsefe dalıdır. Epistemoloji ise “bir şey nasıl bilinir?”
+sorusunu soran daldır. Kapsam kavramsal yapıyla sınırlıdır; belirli bir alanın
+keşif yöntemleri uygulama düzeyinde ele alınmaz.
+2
+
+-- 2 of 24 --
+
+Kelimenin Kökü ve Ortak Yapı
+Örtüyü Kaldırmak
+Discover, “örtmek” anlamındaki kökün başına ayırma bildiren dis- ekinin gelme-
+siyle oluşur ve “örtüyü kaldırmak” demektir. Türkçedeki “keşif” de Arapça keşf
+kelimesinden gelir ve “örtüyü açmak” anlamını taşır. ˙Iki ayrı dil aynı resmi
+seçmiştir: şey zaten oradadır, yalnızca üstü kapalıdır.
+Önce: nesne var, örtülü
+keşif
+Sonra: aynı nesne, örtü kalkmış
+Sekil: Keşif nesneyi yaratmaz, üstündeki örtüyü kaldırır.
+Üç Alanda Üç Örtü
+Yaşam Döngüsü Mühendisliği
+Örtü zamandır. ˙Ihtiyaç başta tam bilinmez, proje ilerledikçe açılır. Bir hata
+tasarımda doğup yıllar sonra sahada ortaya çıkabilir. Hata ne kadar geç keşfedilirse,
+üzerine kurulan iş arttığı için düzeltmesi genellikle o kadar pahalı olur (Boehm,
+1981).
+düzeltme maliyeti
+gereksinim tasarım kodlama test saha
+hata doğar
+hata keşfedilir
+örtü: zaman
+Sekil: Hatanın doğduğu an ile keşfedildiği an arası (şematik; ölçülmüş veri
+değildir).
+Resim ve Kıyafet
+Örtü dikkattir. Her şey göz önündedir, ancak göz hepsini aynı anda net göremez.
+Bakış sıçrayarak ilerler; çoğunlukla önce kontrasta, yüze ve parlak renge, sonra
+ayrıntıya gider. Bakışın izlediği yol, bakan kişiye verilen göreve göre de değişir
+3
+
+-- 3 of 24 --
+
+(Yarbus, 1967). ˙Iyi bir ressam ya da tasarımcı, yalnızca nesneyi değil bu keşfin
+sırasını da tasarlar.
+1 2
+3
+4
+1. yüz
+2. parlak renk
+3. giysi
+4. ayrıntı
+Sekil: Bakışın yüzey üzerinde sıçrayarak ilerlemesi (örnek bir yol).
+Yazılım
+Örtü varsayımdır. “Bu böyle çalışıyor” kabulü, bakılmayan yeri oluşturur. Hata
+çoğunlukla bu bakılmayan yerde kalır.
+sistem
+bakılan
+modül
+bakılan
+modül
+“bu zaten çalışıyor”
+hata
+Sekil: Varsayım, bakılmayan bölgeyi oluşturur.
+4
+
+-- 4 of 24 --
+
+Kavramın Yeri
+Üst Kavram: Bilgi Edinme
+Bütün örneklerde bilinmeyen bir şey bilinen bir şeye dönüşür. Bu nedenle keşfin
+üst kavramı bilgi edinmedir (inquiry, knowledge acquisition). Sözlük anlamında
+daha dar bir üst kelime de vardır: bulma (finding).
+Varlık Olay Bilişsel
+olay
+Bilgi
+edinme Keşif
+en genel en özel
+Sekil: Keşfin üst zinciri. Her ok, daha özel bir türe iner.
+Kardeş Kavramlar
+Kavram Bilinen Bilinmeyen
+Arama (search) Ne arandığı Yeri
+Tespit (detection) Neye benzediği Var olup olmadığı
+Muayene (inspection) Yeri Durumu
+Keşif (discovery) Baştan belirli bir şey yok Ne olduğu ve orada olduğu
+Bilgi edinme
+Arama
+“Nerede?”
+Tespit
+“Var mı?”
+Muayene
+“Durumu ne?”
+Keşif
+“Burada ne var?”
+bug bulma
+çoğunlukla burada
+Sekil: Kardeş kavramlar ve her birinin sorduğu soru.
+Bug bulma çoğunlukla tespit sınıfına girer. Tarama (scanning) ise bu lis-
+tenin üyesi değildir; bir yöntemdir. Taramayla arama, tespit ve keşif yapılabilir.
+Yaşam döngüsü mühendisliğinde de keşif, sürecin kendisi değil, içindeki bir
+aşama ya da andır.
+5
+
+-- 5 of 24 --
+
+Keşfin Ontolojisi
+Tanım
+Keşif, bir özne ile zaten var olan ama henüz bilinmeyen bir şey
+arasındaki bilgi değişimi olayıdır.
+Parçalar
+• Özne: Keşfeden.
+• Nesne: Keşfedilen; olaydan önce de vardır.
+• Örtü: Nesneyi gizleyen şey.
+• Yöntem: Tarama, deney, gezinme ya da kullanma.
+• Ortam: Keşfin gerçekleştiği yer.
+• Sonuç: Yeni bilgi.
+• Aracı: Her keşifte bulunmayan, keşfi başkası için hazırlayan rol.
+Aracıya örnek olarak müze küratörü, vitrin tasarımcısı, iyi bir öğretmen
+ya da bir müzik uygulamasının öneri listesi verilebilir. Öneri listesinde şarkıyı
+dinleyici bulmaz; şarkı ona buldurulur.
+˙Ilişkiler
+• Özne, yöntemi ortamda uygular.
+• Örtü, nesneyi gizler.
+• Yöntem, örtüyü kaldırır.
+• Keşif bilgiyi üretir, nesneyi üretmez.
+• Bilgi, öznenin beklentisini değiştirir.
+6
+
+-- 6 of 24 --
+
+ortam
+Özne Yöntem Örtü Nesne
+Keşif Bilgi
+Aracı
+uygular kaldırır gizler
+kalkınca
+üretir
+beklentiyi değiştirir
+hazırlar
+konusudur
+Sekil: Keşfin parçaları ve aralarındaki ilişkiler.
+Üç Alana Uygulanışı
+Yaşam döngüsü Resim ve kıyafet Yazılım
+Özne Mühendis ekibi Bakan kişi Geliştirici, testçi
+Nesne ˙Ihtiyaç, risk, gizli kusur Ayrıntı, ilişki, düzen Bilinmeyen davranış
+Örtü Zaman Dikkatin sınırı Varsayım
+Yöntem Analiz, prototip, saha
+kullanımı
+Gözle tarama Keşif testi (exploratory
+testing)
+Ortam Ürünün ömrü Yüzey C alışan sistem
+Sonuç Yeni gereksinim Yeni görme Yeni sistem bilgisi
+Kurallar
+1. Her keşfin bir öznesi ve bir nesnesi vardır.
+2. Nesne, keşiften önce vardır.
+3. Özne, keşiften önce nesneyi bilmez.
+4. Keşif doğruysa bilgi üretir; yanlışsa keşif değil, yanılgıdır.
+5. Aynı nesne, farklı özneler tarafından ayrı ayrı keşfedilebilir.
+6. Bir keşif, yeni keşiflerin önkoşulu olabilir.
+Bu kurallardan bir özellik çıkar: aynı özne aynı şeyi, unutmadıkça, iki kez
+keşfedemez. Arama ve muayene tekrarlanabilir; keşif o özne için bir kez olur.
+7
+
+-- 7 of 24 --
+
+nesne
+A öznesinin bilgisi
+B öznesinin bilgisi
+A keşfeder B keşfeder
+zaman
+Sekil: Nesne baştan beri vardır; her özne onu kendi anında bir kez keşfeder.
+8
+
+-- 8 of 24 --
+
+Türler ve Evreler
+Keşif
+Nesneye göre Yeniliğin kapsamına göre Niyete göre
+varlık, özellik
+ilişki, neden
+imkân, sorun
+kişi
+grup
+insanlık
+güdümlü
+tesadüfi
+Sekil: Keşfi türlere ayırmanın üç ölçütü. Bir keşif üçünde de aynı anda yer
+alır.
+Nesneye Göre Türler
+• Varlık keşfi: Böyle bir şeyin var olduğu öğrenilir. Yeni bir gezegen ya da
+bilinmeyen bir servis örnektir.
+• Özellik keşfi: Bilinen bir şeyin nasıl olduğu öğrenilir. Kumaşın ışıkta
+renk değiştirmesi örnektir.
+• ˙Ilişki keşfi: ˙Iki şeyin bağlı olduğu görülür. Sistemdeki yavaşlığın yedek-
+leme saatine denk gelmesi örnektir.
+• Neden keşfi: Bir şeyin neden olduğu bulunur. Kök neden (root cause)
+analizi bunu hedefler.
+• ˙Imkân keşfi: Bir şeyle başka ne yapılabileceği görülür. Bir aracın düşünülmemiş
+kullanımı örnektir.
+• Sorun keşfi: Asıl sorunun ne olduğu anlaşılır. Ürün keşfi (product discov-
+ery), yani neyin yapılmaya değer olduğunu belirleme çalışması bu türdendir.
+!
+varlık özellik ilişki neden imkân
+?
+sorun
+Sekil: Altı tür. Turuncu, her türde yeni öğrenilen kısmı gösterir.
+Yeniliğin Kapsamına Göre Türler
+• Kişiye göre: Kişi ilk kez öğrenir, başkaları zaten bilmektedir.
+• Gruba göre: Ekip ya da topluluk ilk kez öğrenir.
+• ˙Insanlığa göre: Daha önce kimse bilmemektedir.
+9
+
+-- 9 of 24 --
+
+insanlık: kimse bilmiyordu
+grup: ekip ilk kez öğreniyor
+kişi: ben ilk kez
+Sekil: Yeniliğin kapsamı. Dıştaki halka için yeni olan, içtekiler için de yenidir.
+Aynı olay bir özneye göre keşif, ötekine göre eski bilgi olabilir. “Amerika’nın
+keşfi” ifadesi bu nedenle tartışmalıdır: kıtada zaten yaşayanlar vardı.
+Niyete Göre Türler
+• Güdümlü keşif: Bir alan bilerek araştırılır.
+• Tesadüfi keşif (serendipity): Başka bir şey aranırken ortaya çıkar.
+Özne
+araştırılan alan
+Güdümlü
+Özne
+aranan
+bulunan
+Tesadüfi
+Sekil: Güdümlü ve tesadüfi keşif.
+Evreler
+1. Karşılaşma: Nesne öznenin önüne gelir.
+2. Fark etme: Orada bir şey olduğu görülür.
+3. Tanıma: Onun ne olduğu anlaşılır.
+4. Doğrulama: Gerçekten öyle olduğu gösterilir.
+5. Adlandırma: Başkasına anlatılabilir hâle gelir.
+10
+
+-- 10 of 24 --
+
+Karşılaşma Fark etme Tanıma Doğrulama Adlandırma
+keşif burada başlar
+gözden kaçırma sahte keşif
+Sekil: Keşfin evreleri ve iki çıkış noktası.
+Karşılaşmak yeterli değildir. Bir hata kaydı aylarca log dosyasında durabilir
+ve herkes önünden geçebilir. Keşif, fark etmeyle başlar.
+11
+
+-- 11 of 24 --
+
+Önkoşullar, Örtüler ve Etkiler
+Önkoşullar
+• Erişim: Nesneye ulaşılabilmelidir. Kayıt tutulmayan sistemde hatanın
+izi de görülemez.
+• Araç: Mikroskoptan önce de bakteri vardı, ancak görülemiyordu.
+• Kavram: Adı bilinmeyen şey zor fark edilir. Yarış durumu (race con-
+dition), sonucun işlemlerin zamanlamasına bağlı olarak değişmesidir. Bu
+kavramı bilmeyen kişi yalnızca “bazen bozuluyor” der.
+• Hazır göz: Usta terzi dikiş hatasını hemen görür; acemi aynı yere bakar
+ve görmez.
+Erişim
+ulaşabiliyor mu?
+Araç
+görebiliyor mu?
+Kavram
+adını biliyor mu?
+Hazır göz
+ayırt ediyor mu?
+Fark etme
+Sekil: Önkoşullar bir süzgeç gibi çalışır; biri eksikse nesne fark edilmeyebilir.
+Bilinen ile Bilinmeyenin Dört Hâli
+Bir bilginin var olması ile kişinin bundan haberdar olması ayrı şeylerdir. ˙Ikisi
+çaprazlandığında dört hâl ortaya çıkar.
+Bildiğini bilmek
+Keşfe gerek yoktur.
+Bilmediğini bilmek
+Arama ve araştırma
+alanıdır.
+Bildiğini bilmemek
+Örtük bilgi: ustanın elinin
+bildiği ama anlatamadığı.
+Bilmediğini bilmemek
+Asıl keşif alanıdır.
+bilgi var bilgi yok
+farkında
+farkında
+değil
+Sekil: Bilinen ile bilinmeyenin dört hâli.
+Bu dörtlü sınıflandırmanın ilk kaynağı doğrulanmalıdır.
+12
+
+-- 12 of 24 --
+
+Örtünün C eşitleri
+• Uzaklık: Gidilmemiş yer.
+• Ölçek: C ok küçük ya da çok büyük olan.
+• Zaman: Henüz ortaya çıkmamış olan.
+• Gürültü: C ok şeyin arasında kaybolan.
+• Alışkanlık: Her gün görüldüğü için artık görülmeyen.
+• Kasıt: Biri tarafından saklanan.
+Dikkatin sınırı ve varsayım da bu listeye eklenir; resim ve yazılım örneklerindeki
+örtüler bunlardır.
+Nesne
+Uzaklık
+Ölçek
+Zaman
+Gürültü
+Alışkanlık
+Kasıt
+Dikkatin sınırı
+Varsayım
+Sekil: Aynı nesneyi gizleyebilen sekiz örtü.
+Keşfin Değiştirdikleri
+• Nesneyi değiştirmez. Bug, bulunmadan önce de oradadır.
+• Özneyi değiştirir. Resimdeki gizli figürü gören kişi, onu bir daha görmezden
+gelemez.
+• Alanı değiştirir. Yeni sorular açar. ˙Iyi bir keşif, cevaptan çok soru
+üretir.
+Keşif
+Nesne: aynı kalır
+Özne: eski gözle bakamaz
+Alan: yeni sorular açılır Yeni keşif
+Sekil: Keşfin etkileri. Alan değiştiği için bir keşif yenisini doğurabilir.
+13
+
+-- 13 of 24 --
+
+Sınırlar ve Karşıtlar
+˙Icat
+˙Icatta (invention) nesne önceden yoktur, olayla birlikte var olur. Keşifte nesne
+önceden vardır.
+Keşif nesne
+bilgi
+˙Icat nesne
+bilgi
+olay
+zaman
+Sekil: Keşifte yalnızca bilgi yenidir; icatta nesne de yenidir.
+Tespit ve Bug
+Tespitte nesnenin tanımı önceden bellidir. Bug ise beklenen davranıştan sap-
+madır; bir olay değil, nesnedir. Keşfin nesnesi olabilir, ancak keşfin karşısına
+konamaz. Doğru karşılaştırma bug tespiti ile keşif arasındadır.
+˙Ikisini ayıran şey beklentidir. Bug tespitinde “şöyle olmalıydı, olmadı”
+yargısı vardır. Keşifte beklenti yoktur ya da çok gevşektir; soru “burada ne
+var?” biçimindedir. Aynı ayrım testte de görülür: önceden yazılmış test bilinen
+bir soruyu sorar, keşif testi ise soruyu ilerlerken bulur. Keşif testinde öğrenme,
+test tasarımı ve testin yürütülmesi eş zamanlıdır (Bach, 2003).
+Bug tespiti Beklenti Gözlem Karşılaştırma Sapma: bug
+Keşif Gezinme Gözlem Yeni soru Yeni bilgi
+Sekil: Tespit beklentiyle başlar; keşif gezinmeyle başlar ve sorusunu yolda bulur.
+Tespitin Keşfe Dönüşmesi
+Penzias ve Wilson, antenlerindeki fazla gürültünün kaynağını önce cihazda aramış,
+güvercin pisliğini bile temizlemiştir. Gürültü kaybolmamıştır; çünkü kaynağı
+kozmik mikrodalga arka plan ışımasıdır, yani Büyük Patlama’dan kalan ışımadır.
+Bulgularını 1965’te yayımlamış, 1978’de Nobel Fizik Ödülü’nü paylaşmışlardır
+(Penzias ve Wilson, 1965). Arıza sanılan şey keşif çıkmıştır.
+14
+
+-- 14 of 24 --
+
+Fazla gürültü “Arıza var” Cihaz
+temizlenir
+Gürültü
+sürer
+Beklenti
+yanlış
+Kozmik arka plan ışıması
+tespit
+keşif
+Sekil: Arıza aramasının keşfe dönüşmesi.
+Bug, beklentiye uymayan şeydir. Keşif ise bazen beklentinin kendisinin
+yanlış olduğunu görmektir.
+Karşıtlar
+• Gizleme: Örtünün bilerek konmasıdır. Yazılımda kapsülleme (encapsu-
+lation), iç ayrıntıları bir arayüzün arkasında saklayarak bunu yapar.
+• Unutma: Bilginin kaybolmasıdır. Ardından yeniden keşif gelebilir.
+• Gözden kaçırma: Karşılaşıp fark etmemektir.
+• Sahte keşif: Olmayan bir şeyin bulunduğunu sanmaktır; yanlış pozitif
+(false positive) bu gruptadır.
+Bilinmeyen Bilinen
+keşif, yeniden keşif
+unutma
+gözden kaçırma,
+gizleme:
+bilinmeyen kalır
+Yanılgı
+sahte keşif: nesne yoktur
+Sekil: Keşif ve karşıtlarının bilgi durumunu nasıl değiştirdiği.
+Zor Durumlar
+• Matematik: Sayılar insandan bağımsız olarak varsa teorem keşiftir; insan
+tarafından kurulduysa icattır. Tartışma sürmektedir.
+• Resimde anlam: Ressamın koymadığı bir anlam görüldüğünde, anlam
+resimde varsa keşif, bakanda doğuyorsa yorum söz konusudur.
+15
+
+-- 15 of 24 --
+
+• Gereksinim: Müşterinin ihtiyacı önceden var olabilir ya da konuşurken
+oluşabilir. C oğu zaman ikisi birlikte görülür.
+Nesne önceden var mıydı?
+Evet: keşif Kısmen: belirsiz Hayır: icat ya da yorum
+matematik, resimde anlam, gereksinim
+Sekil: Zor durumları ayıran tek soru.
+Üç durumda da aynı şart sınanır: nesnenin gerçekten önceden var olup ol-
+madığı.
+16
+
+-- 16 of 24 --
+
+Alanlara Göre Kullanım, Ekonomi ve Kanıt
+Alanlara Göre Anlam
+• Hukuk: Bazı hukuk sistemlerinde discovery, duruşmadan önce tarafların
+birbirine bilgi ve belge açmasıdır. Örtü karşı taraftır.
+• Ağ ve yazılım: Servis keşfinde (service discovery) servisin adı bilinir,
+adresi bilinmez. Adı keşif olsa da yapısı aramadır.
+• ˙Ilaç: ˙Ilaç keşfinde (drug discovery) molekülün etkisi keşfedilir, molekülün
+kendisi ise çoğu zaman üretilir. Keşif ile icat iç içedir.
+• Veri: Bilgi keşfinde (knowledge discovery) veri eldedir, içindeki örüntü
+gizlidir (Fayyad, Piatetsky-Shapiro ve Smyth, 1996).
+• Müzik ve içerik: “Discover” listeleri, keşfi kullanıcı adına hazırlayan bir
+aracıdır.
+Arama Keşif ˙Icat
+servis keşfi veride bilgi keşfi ilaç keşfi
+Sekil: Aynı “discovery” adını taşıyan işlerin arama, keşif ve icat arasındaki
+yaklaşık yeri.
+Keşfin Ekonomisi
+• Keşfetme ve yararlanma (exploration / exploitation): Kaynak, yeni
+olanı araştırmakla bilineni kullanmak arasında paylaştırılır (March, 1991).
+Sürekli keşfeden derinleşemez, hiç keşfetmeyen eskir.
+• Azalan getiri: ˙Ilk bakışta çok şey çıkar, sonra bulgular seyrekleşir.
+• Bitiş sorunu: Arama, aranan bulununca biter. Keşfin doğal bir sonu
+yoktur; durmaya karar verilir. Projelerde keşif aşamasına süre konmasının
+nedeni budur.
+Keşfetme Yararlanma
+yalnızca bu: derinleşemez yalnızca bu: eskir
+Sekil: Keşfetme ile yararlanma arasındaki denge.
+17
+
+-- 17 of 24 --
+
+toplam bulgu
+harcanan süre konan süre
+sınırı
+hızlı artış
+seyrek bulgu
+Sekil: Azalan getiri ve süre sınırı (şematik; ölçülmüş veri değildir).
+Kanıt Sorunu
+Bir şeyin var olduğunu tek örnek gösterebilir. Yok olduğunu göstermek ise bütün
+durumların incelenmesini gerektirdiği için çok daha zordur. Dijkstra (1970)
+aynı noktayı test için belirtmiştir: test hatanın varlığını gösterebilir, yokluğunu
+gösteremez.
+Bir hata bulundu:
+hata var, kesin.
+Hata bulunmadı:
+hata yok denemez.
+Sekil: Her daire bir durumdur. Mavi: sınandı, sorunsuz. Kırmızı: hatalı.
+Beyaz: sınanmadı.
+18
+
+-- 18 of 24 --
+
+Felsefedeki Karşılıklar
+Kavram Eşleştirmesi
+Ontolojideki öğe Felsefi kavram Düşünür
+Örtüyü kaldırmak Aletheia: gizli olanın açığa
+çıkması
+Heidegger (Yunan-
+cadan)
+Nesnenin önceden varlığı Realizm; karşısında idealizm ve
+inşacılık
+Genel tartışma
+Matematikte keşif ya da
+icat
+Platonculuk; karşısında kurgucu-
+luk ve sezgicilik
+Platon, Frege; Field,
+Brouwer
+Keşfin olay oluşu Olay ontolojisi Davidson
+Aramanın uğraş, keşfin
+sonuç oluşu
+Görev ve başarı fiilleri Ryle
+Bilmediğini bilmemek Menon paradoksu Platon
+Kavram olmadan fark ede-
+memek
+Kavramsız görünün körlüğü Kant
+Ustanın görüp aceminin
+görmemesi
+Gözlemin kuram yüklülüğü Hanson
+Bildiğini bilmemek Örtük bilgi Polanyi
+Alışkanlık örtüsü El altında olma (Zuhandenheit) Heidegger
+Beklentiye uymayan bulgu Anomali ve paradigma değişimi Kuhn
+Neden keşfi Abdüksiyon Peirce
+Karşılaşma ile
+doğrulamanın ayrılığı
+Keşif bağlamı ve gerekçelendirme
+bağlamı
+Reichenbach
+Testin yokluğu
+gösterememesi
+Tümevarım sorunu,
+yanlışlamacılık
+Hume, Popper
+Resimde anlam Hermeneutik Gadamer
+Nesne Örtü Özne Doğrulama
+realizm
+Platonculuk
+olay ontolojisi
+hermeneutik
+aletheia
+el altında olma
+Menon paradoksu
+kavramsız görü
+kuram yüklülük
+örtük bilgi
+abdüksiyon
+anomali
+gerekçelendirme
+tümevarım sorunu
+başarı fiilleri
+Sekil: Felsefi kavramların, keşfin hangi parçasına ışık tuttuğu.
+Kavramların Kısa Açıklaması
+• Realizm: Nesnelerin, onları bilen özneden bağımsız var olduğunu savunur.
+˙Idealizm varlığı zihne bağlar; inşacılık bilginin ya da nesnenin kurulduğunu
+savunur.
+• Platonculuk: Matematiksel nesnelerin insandan bağımsız var olduğunu
+savunur. Frege (1884) sayıları nesnel kabul eder. Field (1980) kurgu-
+19
+
+-- 19 of 24 --
+
+culuğu, Brouwer (1913) matematiği zihinsel inşa sayan sezgiciliği temsil
+eder.
+• Olay ontolojisi: Olayları, nesneler gibi varlığın temel bir türü olarak ele
+alır (Davidson, 1980).
+• Kavramsız görü: Kant’a (1787) göre duyuların verdiği şey, kavramla
+birleşmeden bilgi olmaz.
+• Kuram yüklülük: Gözlem, gözlemcinin önceki bilgisinden bağımsız değildir
+(Hanson, 1958).
+• Örtük bilgi: Kişi, anlatabildiğinden fazlasını bilir (Polanyi, 1966).
+• Anomali: Yerleşik çerçevenin açıklayamadığı bulgudur. Birikmesi, çerçevenin
+yani paradigmanın değişmesine yol açabilir (Kuhn, 1962).
+• Abdüksiyon: Eldeki olguyu açıklayacak bir hipoteze gitmektir. Terim
+Peirce’e aittir (Peirce, 1931–1958); “en iyi açıklamaya çıkarım” biçimindeki
+yaygın anlamı sonraki kullanımın ürünüdür.
+• Keşif ve gerekçelendirme bağlamı: Bir düşüncenin nasıl bulunduğu
+ile neden doğru sayıldığı ayrı sorulardır (Reichenbach, 1938).
+• Tümevarım sorunu: Sınırlı sayıda gözlem genel bir yargıyı kesinleştiremez
+(Hume, 1748). Yanlışlamacılığa göre kuram kesin olarak doğrulanamaz,
+ancak sınanıp yanlışlanabilir (Popper, 1934).
+• Hermeneutik: Anlamanın ve yorumun kuramıdır. Gadamer’e (1960)
+göre anlam, eser ile yorumcunun karşılaşmasında oluşur.
+Yerleşik
+çerçeve Anomali Anomalilerin
+birikmesi
+Yeni
+çerçeve
+zamanla yerleşir
+Sekil: Kuhn’a göre anomaliden paradigma değişimine (sadeleştirilmiş).
+Merkezdeki Üç Kavram
+Menon Paradoksu
+Bir şey biliniyorsa aranmasına gerek yoktur; bilinmiyorsa bulunduğunda tanınamaz.
+Platon’un Menon diyaloğundaki cevabı, öğrenmenin bir hatırlama (anamnesis)
+olduğudur. Arama ile keşfin ayrılması da bu soruya bir cevap verir: aramada
+nesne kısmen bilinir, keşifte bilinmez.
+20
+
+-- 20 of 24 --
+
+Aranan şey biliniyor mu?
+Evet Kısmen Hayır
+Aramaya
+gerek yok
+Arama
+mümkün
+Bulunca nasıl
+tanınacak?
+paradoksun atladığı ara hâl
+Sekil: Menon paradoksu ve kısmi bilginin açtığı yol.
+Ryle’ın Ayrımı
+Ryle (1949), bir uğraşı bildiren fiilleri başarı bildiren fiillerden ayırır. “Aramak”
+bir uğraştır ve başarısız olabilir. “Keşfetmek” başarının adıdır; “yanlış keşfetti”
+denmez. Yanlış keşfin yanılgı sayılması kuralı bu ayrıma dayanır.
+aramak, bakmak, araştırmak
+uğraş: sürer
+keşfetmek: başarı
+bulamamak
+Sekil: Uğraş bir süre kaplar; keşif onun başarılı bitiş noktasıdır.
+Heidegger’in C ekici
+Heidegger’e (1927) göre çekiç sorunsuz kullanılırken fark edilmez; bozulduğunda
+dikkat çeker. Yazılımda da benzer bir durum vardır: sistem çalışırken görünmezdir,
+bug çıktığında nasıl çalıştığı öğrenilir. Bu uyarlamada bug, bazen örtüyü kaldıran
+şeyin kendisidir.
+C alışırken:
+dikkat işte, araç silik
+bozulma
+Bozulunca:
+araç görünür olur
+Sekil: Alışkanlık örtüsünü bozulma kaldırır.
+21
+
+-- 21 of 24 --
+
+˙Iki Alanın Kesişimi
+“Ne vardır?” sorusu ontolojiye, “onu nasıl biliriz?” sorusu epistemolojiye ait-
+tir. Keşfin nesnesi ontolojiye, olayı epistemolojiye bağlıdır. Kavram, iki alanın
+kesiştiği yerde durur.
+Ontoloji
+ne vardır?
+(nesne)
+Epistemoloji
+nasıl biliriz?
+(olay)
+Keşif
+Sekil: Keşfin iki felsefe alanı arasındaki yeri.
+22
+
+-- 22 of 24 --
+
+Sonuç
+Bir çalışmanın arama mı, tespit mi, muayene mi, keşif mi olduğunu bilmek,
+ondan ne bekleneceğini belirler. Aramada bitiş ölçütü nesnenin bulunmasıdır;
+keşifte ise süre ya da bütçe baştan konmalıdır. Tespit için iyi bir tanım, keşif için
+erişim, araç, kavram ve hazır bir göz gerekir. Yalnızca önceden yazılmış testlere
+dayanan bir ekip bildiği soruların cevabını alır; bilmediği soruları bulmak için
+ayrıca keşfe yer açması gerekir.
+Örtünün türünü sormak da pratik bir araçtır. Örtü zamansa erken prototip,
+dikkatse bakışın sırasını değiştirmek, varsayımsa kabulü sınamak, gürültüyse
+ayıklama işe yarar.
+Zaman Erken prototip
+Dikkat Bakış sırasını değiştirmek
+Varsayım Kabulü sınamak
+Gürültü Ayıklamak
+Örtü ˙Işe yarayan hamle
+Sekil: Örtünün türüne göre seçilen hamle.
+C erçevenin en zayıf noktası, nesnenin önceden var olması şartıdır. Matem-
+atikte, yorumda ve müşteri ihtiyacında bu şartın sağlanıp sağlanmadığı açık
+değildir. ˙Ilaç keşfi gibi alanlarda keşif ile icat birbirinden kolay ayrılmaz. Kardeş
+kavramların sınırları da keskin değildir; tespit amacıyla başlayan bir iş keşfe
+dönüşebilir.
+Açık kalan soru şudur: nesne, keşif sırasında kısmen oluşuyorsa olay hâlâ
+keşif sayılır mı, yoksa keşif ile icat arasında üçüncü bir kavram mı gerekir?
+Kaynaklar
+• Bach, J. (2003). Exploratory Testing Explained.
+• Boehm, B. W. (1981). Software Engineering Economics. Prentice-Hall.
+• Brouwer, L. E. J. (1913). Intuitionism and Formalism. Bulletin of the
+American Mathematical Society.
+• Davidson, D. (1980). Essays on Actions and Events. Oxford University
+Press.
+• Dijkstra, E. W. (1970). Notes on Structured Programming.
+• Fayyad, U., Piatetsky-Shapiro, G. ve Smyth, P. (1996). From Data Mining
+to Knowledge Discovery in Databases. AI Magazine.
+23
+
+-- 23 of 24 --
+
+• Field, H. (1980). Science Without Numbers.
+• Frege, G. (1884). Die Grundlagen der Arithmetik.
+• Gadamer, H.-G. (1960). Wahrheit und Methode.
+• Hanson, N. R. (1958). Patterns of Discovery. Cambridge University Press.
+• Heidegger, M. (1927). Sein und Zeit.
+• Hume, D. (1748). An Enquiry Concerning Human Understanding.
+• Kant, I. (1787). Kritik der reinen Vernunft (2. baskı).
+• Kuhn, T. S. (1962). The Structure of Scientific Revolutions. University
+of Chicago Press.
+• March, J. G. (1991). Exploration and Exploitation in Organizational
+Learning. Organization Science.
+• Peirce, C. S. (1931–1958). Collected Papers of Charles Sanders Peirce.
+Harvard University Press.
+• Penzias, A. A. ve Wilson, R. W. (1965). A Measurement of Excess An-
+tenna Temperature at 4080 Mc/s. The Astrophysical Journal.
+• Platon. Menon.
+• Polanyi, M. (1966). The Tacit Dimension.
+• Popper, K. (1934). Logik der Forschung.
+• Reichenbach, H. (1938). Experience and Prediction. University of Chicago
+Press.
+• Ryle, G. (1949). The Concept of Mind.
+• Yarbus, A. L. (1967). Eye Movements and Vision. Plenum Press.
+24
+
+-- 24 of 24 --

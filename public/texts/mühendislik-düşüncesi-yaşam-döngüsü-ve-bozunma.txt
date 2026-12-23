@@ -1,0 +1,259 @@
+Mühendislik Düşüncesi: Yaşam Döngüsü ve
+Bozunma
+Ömer Faruk Yavuz
+December 2026
+Özet
+Yaşam döngüsü düşüncesi, bir varlığı yalnızca bugünkü hâliyle değil, tasarımdan
+ömür sonuna kadar geçirdiği bütün aşamalarla değerlendirir. Bu bakışta dayanıklılık
+sabit bir sayı olmaktan çıkar, zamanla azalan ve bakımla yönetilen bir niceliğe
+dönüşür. Korozyon ve yazılım çürümesi, bozunma adı verilen aynı genel olgunun
+iki ayrı görünümüdür. Aralarındaki temel fark, metalin kendisinin, yazılımın
+ise öncelikle çevresinin değişmesidir. Güvenilirlik mühendisliği bozulmanın ih-
+timalini, bakım mühendisliği müdahalenin zamanını, varlık yönetimi ise tamir,
+yenileme ya da kullanımdan kaldırma kararını ele alır. Yazılımdaki işlem yaşam
+döngüsü bunlardan farklı bir kavramdır: sistemin yaşlanmasını değil, tek bir
+işlemin baştan sona izlediği yolu konu alır. Bu yolun sağlam olması için ayrılan
+her kaynağın sonunda ya kesilmesi ya da geri bırakılması gerekir.
+1
+
+-- 1 of 10 --
+
+Giriş
+Mühendislikte sık sorulan soru, bir parçanın belirli bir yüke dayanıp dayan-
+madığıdır. Bu soru tek bir ana aittir. Oysa bir boru yıllar içinde paslanır,
+titreşir, ısınıp soğur. ˙Ilk gün güvenli olan parça yirminci yılda güvenli olmaya-
+bilir.
+Yaşam döngüsü düşüncesi (life-cycle thinking), bir ürünü ya da sistemi
+tasarım, üretim, kullanım, bakım ve ömür sonu aşamalarının bütünüyle ele alan
+bakış açısıdır. Bozunma (degradation), bir sistemin işini yapma gücünü za-
+manla kaybetmesidir.
+Yaşam döngüsü ifadesi iki ayrı anlamda kullanılır. Birincisi bir varlığın
+ömrüdür: borunun kaç yıl dayanacağı. ˙Ikincisi bir işlemin yoludur: bir kre-
+dinin ayrılmasından kesilmesine kadar geçtiği durumlar. ˙Iki anlamın ortak yanı
+tek ana değil bütün sürece bakmaktır, ancak kullandıkları yöntemler farklıdır.
+2
+
+-- 2 of 10 --
+
+Yaşam Döngüsü Düşüncesi
+Anlık Dayanımdan Ömür Boyu Dayanıma
+Bir borunun et kalınlığı 10 mm, basınca dayanması için gereken en az kalınlık 6
+mm, korozyon hızı yılda 0,1 mm olsun. Beklenen ömür şöyle hesaplanır:
+10 − 6
+0,1 = 40 yıl
+Aradaki 4 mm bugünkü basınç için gerekli değildir, gelecekteki kayıp için
+konur. Buna korozyon payı (corrosion allowance) denir. Hesap, korozyonun
+sabit hızla ilerlediğini varsayar. Gerçekte hız değişebildiği için kalınlık belirli
+aralıklarla ölçülür ve kalan ömür yeniden hesaplanır.
+C atı Kavram ve Yöntemleri
+Yaşam döngüsü düşüncesi bir hesap yöntemi değil, bir bakış açısıdır. Bu bakışın
+tasarıma uygulanmasına yaşam döngüsü mühendisliği (life-cycle engineering)
+denir. Ölçme işini ise şu yöntemler yapar:
+• Yaşam döngüsü değerlendirmesi (life-cycle assessment, LCA): C evresel
+etkiyi hesaplar. ˙Ilkeleri ISO 14040 standardında tanımlanmıştır (ISO,
+2006).
+• Yaşam döngüsü maliyeti (life-cycle cost, LCC): Satın alma, işletme, bakım
+ve ömür sonu maliyetlerini birlikte hesaplar. On yılda bir değişen ucuz bir
+boru, kırk yıl dayanan pahalı bir borudan toplamda daha masraflı olabilir.
+• Sosyal yaşam döngüsü değerlendirmesi (social life-cycle assessment, S-
+LCA): C alışanlar ve toplum üzerindeki etkiyi inceler.
+Bu üç yöntemin birlikte kullanılmasına yaşam döngüsü sürdürülebilirlik değerlendirmesi
+(life-cycle sustainability assessment, LCSA) denir (Kloepffer, 2008).
+3
+
+-- 3 of 10 --
+
+Bozunma
+Bozunma Türleri
+• Korozyon: Malzemenin çevresiyle tepkimeye girerek bozulması. Örnek:
+paslanan boru.
+• Yorulma (fatigue): Tekrarlanan yük altında çatlak oluşması ve büyümesi.
+Örnek: uçak kanadı.
+• Aşınma (wear ): Sürtünmeyle malzeme kaybı. Örnek: fren balatası.
+• Sünme (creep): Sürekli yük altında, çoğunlukla yüksek sıcaklıkta yavaş
+şekil değiştirme. Örnek: türbin kanadı.
+• Eskime (obsolescence): Parça sağlam kaldığı hâlde çevresinin değişmesi.
+Örnek: yedek parçası artık üretilmeyen makine.
+Korozyon Mühendisliği
+Korozyon mühendisliği, malzemelerin çevreleriyle tepkimeye girerek bozulmasını
+inceler ve bu süreci yavaşlatır. Malzeme bilimi ile elektrokimyanın kesişiminde
+yer alır.
+Demir doğada çoğunlukla oksit hâlinde bulunur ve enerji harcanarak metale
+dönüştürülür. Su ve oksijenle karşılaştığında daha kararlı olan oksitli hâline
+dönme eğilimi gösterir. Süreç küçük bir pil gibi işler: metalin bir bölgesi elektron
+vererek çözünür, başka bir bölgesinde bu elektronlar harcanır, su ise devreyi
+tamamlar.
+Yaygın Korozyon Türleri
+• Genel korozyon: Yüzey yaklaşık eşit biçimde incelir. Tahmini en kolay
+türdür.
+• C ukurcuk korozyonu (pitting): Küçük bir noktadan derine ilerler. Boru-
+nun geneli sağlam görünürken delinme olabilir.
+• Galvanik korozyon: ˙Iki farklı metal iletken bir sıvı içinde temas ettiğinde
+biri hızla çözünür.
+• Gerilmeli korozyon çatlaması (stress corrosion cracking): C ekme gerilmesi
+ile belirli bir kimyasal ortam birleştiğinde metal çatlar.
+Korunma Yolları
+Uygun malzeme seçimi, kaplama, korozyon yavaşlatıcı kimyasallar (inhibitör)
+ve katodik koruma başlıca yöntemlerdir (Fontana, 1986). Katodik korumanın
+bir türünde boruya çinko ya da magnezyum bağlanır. Boru yerine bu metal
+çözündüğü için ona kurban anot denir.
+4
+
+-- 4 of 10 --
+
+Yazılımda Bozunma
+Yazılımdaki karşılık, yazılım çürümesi (software rot) ya da yazılım yaşlanması
+(software aging) olarak adlandırılır. Kod metal gibi aşınmaz, on yıl sonra
+da aynı karakterlerden oluşur. Parnas (1994) yaşlanmanın iki nedenini ayırır:
+yazılımın değişen ihtiyaçlara uyarlanmaması ve yapılan değişikliklerin yapıyı
+bozması.
+Lehman (1980), kullanımdaki bir yazılımın sürekli uyarlanmadığında giderek
+daha az işe yaradığını, özel çaba gösterilmediğinde ise karmaşıklığının arttığını
+belirtir.
+Genel kavram Boruda Yazılımda
+Bozunma Korozyon Yazılım çürümesi
+Gizli kusur C ukurcuk Fark edilmemiş hata
+Arayüz sorunu Galvanik korozyon Uyumsuz servisler
+Güvenlik payı Korozyon payı Fazladan kapasite
+Durum izleme Kalınlık ölçümü Test, kayıt, izleme
+Yenileme Boruyu değiştirme Yeniden düzenleme ya da yazma
+Benzetmenin sınırı ömür hesabında ortaya çıkar. Boruda yıllık kayıp milime-
+treyle ölçülebilir, yazılımda bu kadar güvenilir bir hız yoktur. Yazılımda önceden
+bilinebilen tarihlerin başında, kullanılan sürümün destek bitiş tarihi (end of life)
+gelir.
+5
+
+-- 5 of 10 --
+
+Bozunmayı Yöneten Alanlar
+Güvenilirlik Mühendisliği
+Güvenilirlik mühendisliği, bir sistemin ne zaman ve hangi ihtimalle bozulacağını
+inceler. Kesin tarih vermez. Örneğin bir pompa için “üç yıl arızasız çalışma
+ihtimali %90’dır” biçiminde konuşur.
+• Arızalar arası ortalama süre (mean time between failures, MTBF): Tamir
+edilebilir bir sistemde iki arıza arasındaki ortalama süre.
+• Weibull analizi: Arıza verisinden erken arıza, rastgele arıza ve yaşlanma
+davranışını ayırt etmeye yarar. Dayandığı dağılımı Weibull (1951) yaygınlaştırmıştır.
+• Hata türü ve etkileri analizi (failure mode and effects analysis, FMEA):
+Neyin bozulabileceğini ve bunun sonucunu sistemli biçimde listeler.
+• Yedeklilik (redundancy): Bir birim bozulduğunda diğerinin işi sürdürmesidir.
+MTBF garanti edilen ömür değildir. Arıza hızının sabit olduğu varsayılırsa,
+MTBF değeri 10 yıl olan bir pompanın ilk yıl içinde bozulma ihtimali şöyledir:
+1 − e−1/10 ≈ 0,095
+Yani böyle bir pompanın ilk yılda bozulma ihtimali yaklaşık %9,5’tir.
+Arıza hızının zamanla değişimi çoğunlukla küvet eğrisiyle (bathtub curve)
+anlatılır: başta üretim hataları nedeniyle yüksek, ortada düşük, sonda yaşlanma
+nedeniyle yeniden yüksektir. Bu model her parçaya uymaz. Nowlan ve Heap
+(1978), inceledikleri uçak parçalarının yalnızca küçük bir bölümünün bu eğriyi
+izlediğini göstermiştir.
+Bakım Mühendisliği
+Bakım mühendisliği, müdahalenin zamanını ve biçimini belirler. C ok erken
+bakım parça ve emek israfına, çok geç bakım arıza ve duruşa yol açar.
+• Düzeltici bakım: Arıza olduktan sonra yapılır.
+• Önleyici bakım: Arıza beklenmeden, belirli aralıklarla yapılır.
+• Kestirimci bakım: Ölçülen durumun gidişatına göre, arızadan önce yapılır.
+P-F aralığı, bozulmanın ilk fark edilebildiği an ile işlev kaybı arasındaki
+süredir. Titreşimi artan bir pompa üç ay sonra bozuluyorsa, ölçümler üç aydan
+daha sık yapılmalıdır. Aksi hâlde belirti hiç görülmeden arıza oluşabilir.
+Güvenilirlik merkezli bakım (reliability-centered maintenance, RCM), her
+parçaya arızasının sonucuna göre bakım türü seçer (Moubray, 1997). Ucuz ve
+önemsiz bir parçada arızayı beklemek bu yaklaşımda doğru karar olabilir.
+6
+
+-- 6 of 10 --
+
+Varlık Yönetimi
+Varlık yönetimi (asset management) tek parçaya değil, bütün tesise ve bütçeye
+bakar. Maliyeti, riski ve performansı birlikte tartar. Alanın uluslararası çerçevesi
+ISO 55000 standart serisidir.
+• Tamir: Hasar sınırlı ve kalan ömür yeterliyse uygundur.
+• Yenileme: Eskiyi çalıştırmanın yıllık maliyeti, yenisinin yıllık toplam maliyetini
+aştığında uygundur.
+• Kullanımdan kaldırma: Varlığın gördüğü işe artık ihtiyaç kalmadığında
+uygundur.
+Üç Alanın Birlikte C alışması
+Güvenilirlik analizi, bir pompada beşinci yıldan sonra arıza ihtimalinin hızla
+arttığını gösterebilir. Bakım mühendisliği bu bilgiyle dördüncü yıldan itibaren
+aylık titreşim ölçümü planlar. Varlık yönetimi ise sekizinci yılda pompanın
+yenilenmesine karar verir ve bütçeyi önceden ayırır. Birinin çıktısı diğerinin
+girdisidir.
+7
+
+-- 7 of 10 --
+
+Yazılımda ˙Işlem Yaşam Döngüsü
+Kavram
+˙Işlem yaşam döngüsü (transaction lifecycle), tek bir işlemin başlangıcından
+kapanışına kadar geçtiği durumların bütünüdür. C oğunlukla durum makinesi
+(state machine) ile kurulur. Durum makinesi, izin verilen durumları ve bunlar
+arasındaki geçişleri açıkça tanımlayan modeldir.
+Örnek: Kredi ile C alışan Bir Sistem
+Kullanıcıların kredi harcayarak işlem yaptığı bir yazılımda, bakiyesi yetmeyen
+kullanıcının isteği sessizce reddedilsin. Fiyat önceden gösterilmesin ve ret kayda
+geçmesin. Bu durumda reddetme kararı doğrudur, sorun kararın görünmez ol-
+masıdır. Kullanıcı nedenini bilmez, geliştirici de olayı kayıtlardan göremez.
+Sorunun kaynağı, tasarımın yalnızca “bakiye yetiyor mu” sorusunun sorulduğu
+ana bakmasıdır. Bütün yol ele alındığında akış şu adımlara ayrılır:
+1. ˙Işlemden önce fiyat gösterilir.
+2. Bakiye kontrol edilir, yetersizse kullanıcıya nedeni bildirilir.
+3. Gerekli kredi ayrılır.
+4. ˙Iş teslim edildiğinde ayrılan kredi kesilir.
+5. Her adım denetim izine (audit trail ) yazılır.
+Önce ayırıp sonra kesme düzeni, ödeme sistemlerindeki provizyon ve tahsilat
+(authorize / capture) ayrımıyla aynı mantığa dayanır. Otelin girişte karttan
+provizyon alıp ücreti sonra çekmesi bunun bilinen örneğidir.
+Başarısızlık Yolları
+Yalnızca işin yolunda gittiği durumu tanımlayan bir döngü eksiktir. Su durum-
+ların da karşılığı bulunmalıdır:
+• ˙Iş başarısız olursa ayrılan kredi geri bırakılır.
+• ˙Iş yarıda takılırsa ayırma işlemi belirli bir süre sonunda çözülür.
+• Aynı istek iki kez gelirse kredi bir kez kesilir. Bu özelliğe eşgüçlülük (idem-
+potency) denir.
+• Teslimden sonra iade gerekirse ayrı bir kayıt açılır, eski kayıt silinmez.
+Ayrılan her kredi sonunda ya kesilir ya da geri bırakılır, ortada kalan
+kredi olmaz.
+8
+
+-- 8 of 10 --
+
+Terimlerin Ayrımı
+Yaşam döngüsü düşüncesi ağırlıklı olarak çevre ve sürdürülebilirlik alanının ter-
+imidir. Yazılımda bir işlemin bütün yolunu tasarlamak için işlem yaşam döngüsü
+yönetimi, bu bakış alışkanlığı için ise uçtan uca düşünme (end-to-end thinking)
+ifadesi daha anlaşılırdır.
+9
+
+-- 9 of 10 --
+
+Sonuç
+Bir tasarımın yeterliliği, yalnızca çalıştığı ana bakılarak değerlendirilemez. Fizik-
+sel bir varlıkta eksik kalan soru “ne kadar süre, hangi bakımla ve toplam hangi
+maliyetle” sorusudur. Bir yazılım işleminde ise “öncesinde ne gösterildi, son-
+rasında ne oldu ve başarısızlıkta ne olacak” sorusudur.
+˙Iki alanın ortak dersi görünürlüktür. Ölçülmeyen bir çukurcuk ile kayda
+geçmeyen bir ret, aynı türden bir risk taşır: sorun vardır, ancak kimse görmez.
+Bu nedenle izleme, tasarıma sonradan eklenen bir özellik değil, tasarımın parçasıdır.
+Boru ile yazılım arasındaki benzetme kavramları öğretmek için yararlıdır,
+hesap yapmak için yeterli değildir. Korozyon fiziksel bir süreçtir ve hızı ölçülebilir.
+Yazılımın bozunması ise ihtiyaçlara, bağımlılıklara ve ekip kararlarına bağlıdır.
+Yazılımda kalan ömrün güvenilir biçimde nasıl tahmin edilebileceği açık bir
+sorudur.
+Kaynaklar
+• Fontana, M. G. (1986). Corrosion Engineering. McGraw-Hill.
+• ISO (2006). ISO 14040: Environmental Management — Life Cycle As-
+sessment — Principles and Framework.
+• ISO. ISO 55000: Asset Management standart serisi.
+• Kloepffer, W. (2008). Life Cycle Sustainability Assessment of Products.
+The International Journal of Life Cycle Assessment.
+• Lehman, M. M. (1980). Programs, Life Cycles, and Laws of Software
+Evolution. Proceedings of the IEEE.
+• Moubray, J. (1997). Reliability-centered Maintenance. Industrial Press.
+• Nowlan, F. S. ve Heap, H. F. (1978). Reliability-Centered Maintenance.
+United Airlines / U.S. Department of Defense.
+• Parnas, D. L. (1994). Software Aging. Proceedings of the 16th Interna-
+tional Conference on Software Engineering.
+• Weibull, W. (1951). A Statistical Distribution Function of Wide Applica-
+bility. Journal of Applied Mechanics.
+10
+
+-- 10 of 10 --
