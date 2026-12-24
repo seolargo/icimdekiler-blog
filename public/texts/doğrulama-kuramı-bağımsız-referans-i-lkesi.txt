@@ -1,0 +1,587 @@
+Doğrulama Kuramı: Bağımsız Referans ˙Ilkesi
+Ömer Faruk Yavuz
+December 2026
+Özet
+Doğrulama, bir iddianın kendisinden bağımsız bir referansla karşılaştırılması
+ve aradaki farkın önceden belirlenmiş bir toleransa göre değerlendirilmesidir.
+Mühendislik, tıp ve muhasebe bu yapıyı paylaşır; ayrıldıkları nokta, neyi refer-
+ans aldıkları ve ne ölçüde kesinlik vadettikleridir. Hiçbir alan mutlak kesinlik
+üretmez, elde edilen şey gerekçeli güvendir. Satır satır inceleme yazılı olanın
+hatasını yakalar; yazılmamış olanı, kaynağın kendi yanlışını ve bütünden çıkan
+yanlış sonucu yakalayamaz. Doğrulamanın gücünü kontrol sayısı değil, kon-
+trolün bağımsızlığı belirler: üreten ile denetleyen aynı olduğunda hata dene-
+timden geçer. Havacılık, yalnızca işi değil doğrulama yönteminin kendisini de
+düzelttiği için bütün bir sistem olarak en güçlü örnektir. Farklı mesleklerin
+uygulamaları on sekiz yönteme indirgenebilir ve hangi yöntemin seçileceğini, o
+alandaki en olası ve en pahalı hata belirler.
+1
+
+-- 1 of 18 --
+
+Giriş
+Bir sonucun doğru görünmesi ile doğru olması ayrı şeylerdir. Dengeli bir muhasebe
+defteri yanlış hesaba işlenmiş kayıtlar içerebilir; bütün testlerden geçen bir
+yazılım yanlış ihtiyacı karşılayabilir; akıcı bir metin uydurma bir rakam taşıyabilir.
+Doğrulama problemi, bu iki durumu birbirinden ayırma problemidir.
+Doğrulama, geniş anlamıyla, bir iddianın bağımsız bir dayanakla karşılaştırılarak
+sınanmasıdır. Referans, iddianın karşılaştırıldığı dayanaktır: bir şartname,
+bir laboratuvar testi ya da bir banka ekstresi. Tolerans, iddia ile referans
+arasında kabul edilebilir sayılan farktır. Bağımsızlık, referansın iddiayla aynı
+hata kaynağını paylaşmamasıdır.
+Yaygın bir kabule göre daha çok kontrol daha çok doğruluk demektir. Bu
+kabul eksiktir. Aynı kaynaktan beslenen on kontrol, aynı hatayı on kez onaylar.
+Belirleyici olan kontrolün sayısı değil, hangi hatayı aradığı ve ne kadar bağımsız
+olduğudur.
+Ele alınan çerçeve, mesleklerin yerleşik doğrulama uygulamalarını ve bunlar-
+dan çıkan ortak yöntemleri kapsar. Alanlara özgü mevzuatın ve standartların
+ayrıntıları kapsam dışındadır.
+2
+
+-- 2 of 18 --
+
+Üç Alanda Doğrulama
+Mühendislik
+Mühendislikte iki soru birbirinden ayrılır. Verification, ürünün doğru yapılıp
+yapılmadığını, yani şartnameye uyup uymadığını sorar. Validation, doğru
+ürünün yapılıp yapılmadığını, yani gerçek ihtiyacın karşılanıp karşılanmadığını
+sorar. Ayrım yazılım mühendisliğinde bu biçimiyle Boehm (1984) tarafından
+yaygınlaştırılmıştır. Bir köprü, çizimine birebir uyduğu hâlde yanlış trafik yüküne
+göre tasarlanmış olabilir; bu durumda verification başarılı, validation başarısızdır.
+Başlıca yöntemler dört grupta toplanır:
+• Test: Sistem çalıştırılır ve ölçülür. Yazılımda birim testi ve entegrasyon
+testi, inşaatta beton numunesinin kırılması bu gruba girer.
+• Analiz: Davranış hesapla ya da simülasyonla belirlenir.
+• ˙Inceleme: ˙Işi yapmayan bir göz çıktıya bakar. Kod incelemesi (code
+review ) ve çizim kontrolü buna örnektir.
+• Gösterim: Sistem gerçek koşullarda çalıştırılarak işlevini yerine getirdiği
+gösterilir.
+Ölçü aletinin kendisi de doğrulanır. Bu işleme kalibrasyon denir; alet,
+değeri daha iyi bilinen bir referansla karşılaştırılır. Kalibre edilmemiş bir aletle
+yapılan ölçüm ne kadar dikkatli olursa olsun, aletin hatasını sonuca taşır.
+Tıp
+Tıpta doğrulama olasılıklar üzerinden yürür, çünkü aynı belirti birçok hastalıktan
+kaynaklanabilir ve hiçbir test kusursuz değildir.
+Tanının doğrulanması
+Sikâyet ve muayeneden olası hastalıkların listesi çıkarılır, testlerle liste daraltılır.
+Bu sürece ayırıcı tanı (differential diagnosis) denir. Tarama testinde şüpheli bir
+sonuç alındığında daha kesin bir teste geçilir; mamografide şüpheli bir kitle
+görülmesi hâlinde biyopsi yapılması bunun örneğidir.
+Testin kendisi de, alandaki en güvenilir yöntem sayılan altın standart ile
+karşılaştırılarak değerlendirilir. ˙Iki temel ölçü kullanılır (Altman ve Bland,
+1994):
+• Duyarlılık (sensitivity): Hasta olanların ne kadarının test tarafından
+yakalandığı.
+• Özgüllük (specificity): Hasta olmayanların ne kadarının test tarafından
+doğru ayrıldığı.
+3
+
+-- 3 of 18 --
+
+Tedavinin doğrulanması
+Hastalar rastgele iki gruba ayrılır. Bir grup yeni tedaviyi, öteki plaseboyu ya
+da mevcut tedaviyi alır. Rastgele dağıtım, gruplar arasındaki farkın tedavi
+dışındaki etkenlerden doğma ihtimalini azaltır. Mümkün olduğunda çift kör
+düzen kurulur: kimin hangi tedaviyi aldığını ne hasta ne de hekim bilir. Böylece
+iki tarafın beklentisi de sonucu etkileyemez. Bulgunun başka çalışmalarda tekrar-
+lanması ayrıca beklenir.
+Finans ve Muhasebe
+Muhasebede temel soru, kaydın gerçeği gösterip göstermediğidir. Başlıca araçlar
+şunlardır:
+• C ift taraflı kayıt: Borç ve alacak toplamları eşit olmak zorundadır.
+Eşitlik gereklidir, ancak yeterli değildir; yanlış hesaba işlenen bir kayıt da
+eşitliği korur.
+• Mutabakat (reconciliation): Defter kaydı, banka ekstresi ya da karşı
+firmanın kaydıyla karşılaştırılır.
+• Belge kontrolü: ˙Iki yönde yapılır. Kayıttan belgeye gidildiğinde uy-
+durma kayıt, belgeden kayda gidildiğinde eksik kayıt yakalanır.
+• Fiziki sayım: Stok ve kasa yerinde sayılır.
+• Görev ayrılığı (segregation of duties): Ödemeyi giren ile onaylayan farklı
+kişilerdir.
+• Bağımsız denetim: Dışarıdan bir denetçi örneklem üzerinden inceleme
+yapar.
+Denetçi, tabloların hatasız olduğunu bildirmez. Uluslararası Denetim Stan-
+dartları, denetimin amacını önemli yanlışlık bulunmadığına dair makul güvence
+(reasonable assurance) sağlamak olarak tanımlar; bu güvence yüksektir, ancak
+mutlak değildir (IAASB, ISA 200).
+Karşılaştırma
+Alan Referans Tipik yöntem Kesinlik
+Mühendislik Sartname ve gerçek kul-
+lanım
+Test, ölçüm Test edilen koşullar
+içinde yüksek
+Tıp Altın standart, kontrol
+grubu
+Teyit testi, klinik
+deney
+Olasılık düzeyinde
+Muhasebe Belge, banka, fiziki varlık Mutabakat, denetim Makul güvence
+Üç alanda da doğrulama, hatayı bulmak için ciddi bir çaba gösterip bulama-
+mak anlamına gelir. C abanın ne kadar sıkı olacağını yanılmanın bedeli belirler.
+Uçak yazılımı bu yüzden bir blog sitesinden çok daha sıkı sınanır.
+4
+
+-- 4 of 18 --
+
+Doğrulamanın Soyut Yapısı
+Bileşenler
+Alanlara özgü ayrıntılar çıkarıldığında altı bileşen kalır:
+1. ˙Iddia: Doğru olduğu söylenen şey. “Köprü bu yükü taşır”, “hastada şu
+hastalık vardır”, “kasada 100 lira vardır” birer iddiadır.
+2. Referans: ˙Iddianın karşılaştırıldığı dayanak. Sartname, altın standart ve
+banka ekstresi bu işi görür.
+3. Bağımsızlık: Referansın iddiayla aynı kaynaktan gelmemesi. Ortak kay-
+nak, ortak hata demektir.
+4. Karşılaştırma: ˙Ikisinin yan yana konması. Test, teyit ve mutabakat
+bunun biçimleridir.
+5. Tolerans: Kabul edilebilir fark. Sonuç görüldükten sonra değil, baştan
+belirlenir; aksi hâlde sonuca göre ayarlanabilir.
+6. Karar: Kabul, ret ya da “yeterli kanıt yok”.
+Değişmeyen Kurallar
+• Yanlış çıkma ihtimali bulunmalıdır. Her durumda “doğru” diyen
+bir kontrol hiçbir şeyi kontrol etmez. Bu ilke, Popper’in (1959) bilimsel
+önermeler için koyduğu yanlışlanabilirlik ölçütüyle akrabadır.
+• ˙Iki tür hata vardır. Yanlış olan kabul edilebilir, doğru olan reddedilebilir.
+Aynı kanıtla biri azaltıldığında öteki artar. ˙Ikisini birden azaltmak daha
+çok ya da daha iyi kanıt gerektirir.
+• Tutarlılık doğruluk değildir. Bir anlatı kendi içinde çelişkisiz olduğu
+hâlde gerçeğe uymayabilir.
+• Referans da doğrulama ister. Bu zincir sonsuza gitmez; bir noktada
+güven kabul edilerek durulur. Durulan yerin bilinmesi, kalan riskin nerede
+olduğunu gösterir.
+• Sıkılığı yanılmanın bedeli belirler. Bedel büyüdükçe istenen kanıt
+artar.
+Üreten ile kontrol eden ayrı olmalı, kontrol “hayır” diyebilmeli, kon-
+trolün nerede duracağını yanılmanın bedeli belirlemelidir.
+5
+
+-- 5 of 18 --
+
+Satır Satır ˙Inceleme
+Tanım ve Adlandırma
+Bir metindeki her cümlenin ve her rakamın tek tek kaynağıyla karşılaştırılması,
+doğrulamanın inceleme kolunda yer alır. Muhasebede her rakamın kaynağına
+kadar izlenip işaretlenmesine tick and tie, yayıncılıkta iddiaların tek tek kaynağa
+sorulmasına fact-checking, yazılımda kodun satır satır okunmasına line-by-line
+review denir.
+Yakaladığı Hatalar
+• Yanlış yazılmış rakam, tarih ve isimler
+• Kaynakta bulunmayan, uydurulmuş cümleler
+• Kaynaktan daha iddialı kurulmuş cümleler; “olabilir” ifadesinin “olur”
+hâline gelmesi gibi
+• Metnin kendi içindeki çelişkiler
+Yöntem, yapay zekâ ile üretilen metinlerde özellikle yararlıdır. Bu metinlerde
+hata, akıcı bir cümlenin içinde yer aldığı için ilk okumada göze çarpmaz.
+Kaçırdığı Hatalar
+• Eksik olan: Var olan cümleler kontrol edilirken yazılmamış cümle in-
+celemecinin karşısına çıkmaz. Eksikliği görmek için ters yönde, kaynaktan
+metne gidilmesi gerekir.
+• Kaynağın hatası: Rakam kaynakla birebir uyuşur, ancak kaynak yanlıştır.
+• Bütünün hatası: Cümlelerin her biri doğrudur, ancak onlardan çıkarılan
+sonuç yanlıştır.
+• Yanlış soru: Metin kusursuzdur, ancak sorulana cevap vermez.
+Satır satır inceleme “yazılan doğru mudur” sorusunu cevaplar. “Eksik olan
+nedir” ve “bu sonuç gerçekten çıkmakta mıdır” soruları ayrıca sorulmalıdır.
+Bağımsızlık Sorunu
+Bir metni üreten yapay zekâ modeli aynı oturumda kendi metnini denetlediğinde,
+kendi hatasını makul bulmaya yatkındır. Modelin “kontrol edildi, tamamı
+doğru” demesi de kanıt sayılmaz. Bağımsızlığı artıran önlemler şunlardır:
+• Denetimin ayrı bir oturumda, yalnızca metin ve kaynak verilerek yaptırılması
+• Her iddianın yanına kaynaktaki yerinin yazdırılması
+6
+
+-- 6 of 18 --
+
+• Hesapların okunarak değil, kodla yeniden yapılarak sınanması
+• “Doğru mu” yerine “yanlış olanı bul” denmesi, ancak “bulunamadı” cevabına
+da izin verilmesi; aksi hâlde denetleyen hata uydurabilir
+Ölçülülük
+Her cümleye aynı emeğin verilmesi pahalıdır ve dikkati dağıtır. Öncelik rakam-
+lara, tarihlere, isimlere, alıntılara ve sonucu taşıyan cümlelere verilir. Müşteriye
+giden rapor, sözleşme ya da para içeren metin baştan sona incelenir; gündelik
+bir not için bu düzey gerekli değildir.
+7
+
+-- 7 of 18 --
+
+S irketlerde ve Kurumlarda Uygulama
+Musk’ın Sirketleri: ˙Iki Zıt Örnek
+Roket tarafı
+SpaceX’te her kod değişikliğini otomatik sınayan sürekli entegrasyon (continu-
+ous integration, CI) sistemine gerçek donanım içeren test düzenekleri de bağlıdır
+(Stack Overflow Blog, 2021). Bu yaklaşıma donanım döngüde test (hardware-
+in-the-loop, HITL) denir: yazılım, benzetim ortamında çalışırken gerçek do-
+nanımla birlikte sınanır. Crew Dragon’un Uluslararası Uzay ˙Istasyonu’na bir
+uçuşu da araç uçmadan önce yerdeki aviyonik test düzeneğinde benzetilmiştir
+(NASA Commercial Crew Program, t.y.).
+Musk’ın beş adımlı yöntemi şu sırayı izler: gereksinimi sorgulamak, parçayı
+ya da süreci silmek, sadeleştirmek, hızlandırmak ve en son otomatikleştirmek.
+˙Ilk adımda her gereksinimin, onu koyan kişinin adıyla gelmesi istenir (Isaac-
+son, 2023). Bu adım validation işlevi görür; yanlış sorunun doğru çözülmesini
+engeller.
+Yöntemin son adımına ilişkin aktarımlarda, sorunlar teşhis edildikten ve
+ürünler hattın sonunda yüksek oranda kabul edilmeye başladıktan sonra süreç
+içi testlerin kaldırılması da yer alır. Bu yaklaşımda kontrol kalıcı bir alışkanlık
+değil, işi bitince kaldırılan bir araçtır.
+Bilgi tarafı
+Yapay zekâ ile üretilen ansiklopedi Grokipedia’da maddeleri Grok modeli yazar,
+“fact-checked by Grok” ibaresini de aynı model ekler. Üreten ile denetleyen
+aynıdır. PolitiFact, incelediği maddelerde kaynak kullanımını ve doğruluğu
+Wikipedia’ya göre daha zayıf bulmuştur (Tuquero, 2025). Media Bias/Fact
+Check (2026) de bağımsız editör denetimi bulunmadığı için hataların kalıcı ola-
+bildiğini belirtir.
+˙Iki örnek arasındaki fark, bağımsızlığın etkisini gösterir. Roket tarafında
+referans fiziksel gerçekliktir ve “hayır” diyebilir; bilgi tarafında referans, denetle-
+nen modelin kendisidir.
+Amazon: Testten ˙Ispata
+Geleneksel test, seçilmiş durumlara bakar. Biçimsel doğrulama (formal veri-
+fication) ise sistemin matematiksel bir modelinin şartnameye uyduğunu mantık
+yoluyla ispatlar ve modelin kapsadığı bütün durumlar için geçerli olur. Di-
+jkstra’nın (1972) belirttiği gibi, test hataların varlığını gösterebilir, yokluğunu
+gösteremez.
+Amazon Web Services (AWS) bu yaklaşımı kendi sistemlerinde kullanmak-
+tadır (Newcombe vd., 2015; AWS Security Blog, t.y.). Aynı yaklaşım yapay
+zekâ çıktılarına da taşınmıştır:
+8
+
+-- 8 of 18 --
+
+• Amazon Bedrock’taki Automated Reasoning checks özelliğinde cevabı dil
+modeli üretir, tanımlı kurallara uygunluğu ayrı bir mantık motoru denetler
+(AWS Machine Learning Blog, t.y.).
+• Kiro adlı kodlama aracı, kod yazılmadan önce gereksinimlerdeki çelişki ve
+boşlukları arar (Bishop, 2026).
+˙Ispatın da sınırı vardır. Kodun kurala uyduğunu gösterir, kuralın doğru
+olduğunu göstermez.
+NASA: Uçulacak Gibi Test Etmek
+Test like you fly ilkesi, yer testlerinin uçuş koşullarına olabildiğince benzemesini
+ister. ˙Ilke Artemis programı bağlamında da ele alınmaktadır (Gill vd., 2025).
+Gerekçesi açıktır: test ile kullanım arasındaki her fark, hatanın saklanabileceği
+bir boşluktur.
+Uygulamadan C ıkan Üç ˙Ilke
+1. Metni ya da ürünü ortaya koyan ile denetleyen ayrılmalıdır.
+2. Kurala bağlanabilen kontroller (hesap, toplam, tarih sırası) dil modeline
+değil koda verilmelidir.
+3. Ayrıntılara geçilmeden önce istenen şeyin doğru olup olmadığı sorulmalıdır.
+9
+
+-- 9 of 18 --
+
+En Güçlü Doğrulama Sistemi: Havacılık
+Gerekçe
+Havacılık tek bir meslek değil, birbirini denetleyen mesleklerin oluşturduğu bir
+sistemdir: tasarımcı, bakım teknisyeni, pilot ve kaza araştırmacısı.
+• Bağımsızlık kurala bağlanmıştır. Uçuş yazılımı standardı DO-178C,
+en kritik yazılım düzeylerinde birçok doğrulama hedefinin bağımsız olarak
+yerine getirilmesini ister (RTCA, 2011). Kritik bakım işlerine de ikinci bir
+göz bakar.
+• ˙Izlenebilirlik vardır. Kritik parçaların kaynağı, kimin tarafından takıldığı
+ve ne zaman kontrol edildiği kayıtlıdır.
+• Uzmanlık muafiyet sağlamaz. Yirmi yıllık bir pilot da kontrol listesini
+okur ve düzenli olarak simülatörde sınanır.
+• Hatadan öğrenilir. Kaza bağımsız bir ekip tarafından incelenir. Amaç
+suçlu bulmak değil, tekrarı önlemektir; çıkan ders sektöre yayılır.
+Belirleyici olan sonuncusudur. C oğu meslek işi doğrular; havacılık, doğrulama
+yönteminin kendisini de düzeltir.
+Tek Ölçüte Göre En ˙Iyiler
+Ölçüt Meslek Gerekçe
+Kesinlik Matematikçi ˙Ispat, varsayımları içinde her durumu
+kapsar
+Rakam inceleme Denetçi Kaydı belgeye kadar izler
+Cümle inceleme Dergi doğrulamacısı
+(fact-checker )
+Her iddiayı kaynağına sorar
+Kendi yanılgısına karşı
+önlem
+Klinik araştırmacı C ift kör deneyle kendi beklentisini de-
+vre dışı bırakır
+Matematiğin kesinliği daha yüksektir, ancak ispat fiziksel dünyanın belirsi-
+zliğiyle uğraşmaz. Havacılık yorgun insanla, eskiyen parçayla ve kötü havayla
+uğraşır ve bu koşullarda güvenilir kalır.
+Karşı Örnek: Boeing 737 MAX
+2018 ve 2019’daki iki 737 MAX kazasında toplam 346 kişi hayatını kaybetmiştir.
+Uçağın burnunu aşağı yönlendiren MCAS (Maneuvering Characteristics Aug-
+mentation System) yazılımı tek bir hücum açısı sensörünün verisine dayanıyordu.
+Sertifikasyon işinin önemli bir bölümü de Boeing’in kendi çalışanlarına devredilmişti
+(U.S. House Committee on Transportation and Infrastructure, 2020). En güçlü
+sistem, bağımsızlığın iki yerde birden zayıflamasıyla bozulmuştur: ölçümde tek
+kaynak, denetimde üreticinin kendisi.
+10
+
+-- 10 of 18 --
+
+Mesleklere Göre Doğrulama
+C elişki, Kayıt ve Son Karar
+Meslek Doğruladığı Yöntemi
+Hâkim C elişen iddialar ˙Iki tarafı dinler, ispat yükünü kural
+olarak iddia edene verir
+Adli bilimci Delilin bozulmadığı Delile kimin, ne zaman dokunduğunu
+kaydeder
+Tarihçi Eski belgenin güvenilirliği Yazanı, zamanı ve yazanın çıkarını sorgu-
+lar
+Araştırmacı gazeteci Saklanan bilgi Birbirinden bağımsız kaynaklara teyit et-
+tirir
+˙Istihbarat analisti Eksik ve aldatıcı bilgi Kaynağın güvenilirliği ile bilginin
+doğruluğunu ayrı puanlar
+Eczacı Başkasının kararı Doz, etkileşim ve alerjiyi son anda kon-
+trol eder
+Ameliyat ekibi Doğru hasta, doğru bölge Kesiden önce durup yüksek sesle teyit
+eder
+Metrolog Ölçü aleti Daha hassas referansla karşılaştırır, be-
+lirsizliği yazar
+Deneysel fizikçi Bulgunun şans eseri ol-
+madığı
+C ok yüksek eşik koyar, kimi zaman
+sonucu analiz bitene kadar gizler
+Sızma testçisi Sistemin dayanıklılığı Saldırgan gibi davranıp sistemi kırmaya
+çalışır
+Sanat eksperi Eserin sahte olmadığı Sahiplik geçmişini, malzemeyi ve üslubu
+ayrı ayrı inceler
+C evirmen Anlamın korunduğu Metni ikinci bir kişiye geri çevirtip aslıyla
+karşılaştırır
+Kesiden önceki durma adımı (time out), Dünya Sağlık Örgütü’nün cerrahi
+güvenlik kontrol listesinde yer alır (WHO, 2009).
+Bu meslekler dört tarza ayrılır:
+1. ˙Iz sürenler: “Bu nereden geldi?” Adli bilimci, tarihçi, sanat eksperi.
+2. C apraz soranlar: “Başka kim söylüyor?” Gazeteci, hâkim, istihbarat
+analisti.
+3. Kırmaya çalışanlar: “Bu nasıl bozulur?” Sızma testçisi, fizikçi.
+4. Son kapıda duranlar: “Geri dönüş yokken her şey tamam mı?” Eczacı,
+ameliyat ekibi.
+11
+
+-- 11 of 18 --
+
+Süreç, Aktarım ve Tahmin
+Meslek Doğruladığı Yöntemi
+Nükleer santral op-
+eratörü
+Doğru düğmeye basıldığı Elini koyar, durur, adını okur, sonra
+basar
+Hava trafik kon-
+trolörü
+Mesajın doğru anlaşıldığı Pilot talimatı geri okur, kontrolör dinler
+Kriptograf Mesajın değişmediği ve
+kimden geldiği
+Matematiksel imza ve özet (hash) kul-
+lanır
+Aktüer Tahminin tuttuğu Beklenen hasarı gerçekleşenle
+karşılaştırır
+Meteorolog Kendi eminlik düzeyi Verdiği olasılığı gerçekleşme sıklığıyla
+karşılaştırır
+Satranç oyuncusu Hamlesi Oynamadan önce rakibin en iyi cevabını
+arar
+Sigorta eksperi Anlatılan hikâye Hasarın anlatılan olayla uyuşup
+uyuşmadığına bakar
+Arkeolog Buluntunun yaşı Toprak katmanı ile laboratuvar tarihini
+karşılaştırır
+Gıda güvenliği uz-
+manı
+Sürecin güvenliği Son ürünü beklemez, kritik noktaları
+sürekli ölçer
+Noter Kimlik ve imza Kimin, ne zaman imzaladığını resmı
+kayda geçirir
+Hadis âlimi Sözün aktarımı Aktaranlar zincirini (isnad) ve metni
+(metin tenkidi) ayrı inceler
+Editör, musahhih Metin Her okumada tek tür hataya bakar
+Meteorolojideki kontrol somut bir örnekle anlaşılır: “%70 yağmur” denen
+günlerin yaklaşık %70’inde yağmur yağmışsa tahminci iyi kalibredir. Olasılık
+tahminlerinin sayısal olarak puanlanması Brier’e (1950) dayanır.
+Zor Koşulda Doğrulama
+Bazı mesleklerde inceleme konusu konuşamaz, bilgi saklanır ya da hata ancak
+iş işten geçtikten sonra görülür.
+12
+
+-- 12 of 18 --
+
+Meslek Doğruladığı Yöntemi
+Veteriner Konuşamayan hastanın
+derdi
+Yalnızca sahibinin anlattığına değil,
+muayene ve teste dayanır
+Patolog Tanı Dokuyu inceler, zor vakayı ikinci pa-
+toloğa gösterir
+Adli muhasebeci Saklanan para Beyan edilen gelir ile yaşam tarzını
+karşılaştırır
+Dilbilimci Kuralın gerçekten var
+olduğu
+Kuralı bozan cümleyi kurar, anadili
+konuşana sorar
+Anketör, istatistikçi Cevabın gerçeği yansıttığı Aynı şeyi farklı biçimde sorar, örneklemi
+kontrol eder
+Kaynak muayenecisi Metalin içindeki çatlak Parçayı kırmadan ultrason ya da
+röntgenle bakar
+Paraşüt katlayıcısı Paraşütün açılacağı Sabit sırayla katlar, işi kaydedip imzalar
+Kuyumcu, ayarcı Altının saflığı Yoğunluğu ölçer, kimyasal test yapar
+Tadımcı Kendi damağı Etiketi görmeden tadar, aynı örneği
+habersizce tekrar alır
+Video yardımcı
+hakem (VAR)
+Anlık karar Ancak açık hata varsa düzeltmeye gider
+Astronom Sinyalin gerçekliği Başka bir teleskobun da görmesini bekler
+Seçim görevlisi Sayım Rakip tarafların gözü önünde sayar, tu-
+tanağı imzalatır
+Liste uzadıkça yeni meslekler çoğunlukla bilinen yöntemlerin başka biçimlerini
+getirir. Kuyumcunun testi metrologun referansına, tadımcının kör tadımı klinik
+araştırmacının körlemesine karşılık gelir. Meslek sayısı artarken yöntem sayısının
+doygunluğa ulaşması, altta sınırlı sayıda ortak yöntem bulunduğuna işaret eder.
+13
+
+-- 13 of 18 --
+
+Ortak Yöntemler
+Temel Yöntemler
+Yöntem Sorusu Yakaladığı hata
+˙Iz sürme Bu nereden geldi? Uydurma, bozulma
+C apraz teyit Bağımsız başka kim söylüyor? Tek kaynağın yanılgısı
+Ters yön Kaynakta olup burada olmayan ne? Eksiklik
+Yeniden üretme Baştan yapılsa aynı sonuç çıkar mı? Hesap ve işlem hatası
+C ürütme Bu nasıl bozulur? Gizli zayıflık
+Körleme Beklenti bilinmeden bakılsa ne
+görülürdü?
+Kendini kandırma
+Son kapı Geri dönüş yokken her şey tamam
+mı?
+Dalgınlık, unutma
+Süreç ve Aktarım Yöntemleri
+• Geri okuma: Karşı taraf anladığını tekrar eder. Hata, işe dönüşmeden
+yakalanır.
+• Eminlik kalibrasyonu: Yalnızca sonuç değil, sonuca duyulan eminlik de
+ölçülür. C ok emin olup sık yanılan bir değerlendirici, tek tek hatalarından
+daha derin bir sorun taşır.
+• Süreç kontrolü: Bitmiş iş incelenmek yerine hatanın doğduğu nokta
+izlenir.
+• Zincir kontrolü: Bilginin geçtiği her halkaya ayrı bakılır. Zincir en zayıf
+halkası kadar sağlamdır.
+• Tek işli okuma: Bir turda yalnızca rakamlara, bir turda yalnızca isimlere
+bakılır. Dikkat bölünmediği için kaçan hata azalır.
+• Uyum testi: Geride kalan iz ile anlatılan hikâyenin birbirini tutup tut-
+madığına bakılır.
+Zor Koşul Yöntemleri
+• Dolaylı iz: Seyin kendisi görülemiyorsa bırakması gereken ize bakılır.
+• Karşı örnek: Kuralı destekleyen yüz örnek yerine onu bozan tek bir
+örnek aranır.
+• Tutarlılık tuzağı: Aynı soru farklı biçimlerde sorulur, cevabın değişip
+değişmediğine bakılır.
+• Rakip gözetimi: C ıkarı ters olan taraflar aynı anda izler; birinin gi-
+zleyeceğini öteki söyler.
+14
+
+-- 14 of 18 --
+
+• Müdahale eşiği: Her şüphede değil, açık hatada düzeltme yapılır. Aşırı
+düzeltme de hata üretir.
+Metin ˙Incelemesine En C ok Katkı Sağlayanlar
+• ˙Istihbarat analistinden: Kaynak ile bilgi ayrı değerlendirilir.
+• Sızma testçisinden: Metin onaylanmak için değil, çürütülmek için okunur.
+• Tarihçiden: Cümlenin doğruluğundan önce neden yazıldığına bakılır.
+• Musahhihten: Her okuma tek bir hata türüne ayrılır.
+• Meteorologdan: “Eminim” sözünün geçmişte ne ölçüde tuttuğu izlenir.
+15
+
+-- 15 of 18 --
+
+Dersler ve Uygulama
+On Ders
+1. Yöntemi hata seçer. Önce en olası ve en pahalı hata belirlenir, yöntem
+sonra gelir.
+2. Bağımsızlık sayıdan önemlidir. Aynı yerden beslenen on kaynak tek
+kaynaktır.
+3. Kaynak ile bilgi ayrı tartılır. Güvenilir kişi yanılabilir, güvenilmez kişi
+doğru söyleyebilir.
+4. Niyet de veridir. Söyleyenin çıkarı iddiayı yanlış yapmaz, ancak daha
+sıkı bakmayı gerektirir.
+5. ˙Ispat yükü iddia edendedir. C ürütülememiş olmak doğru olmak değildir.
+6. Uzmanlık kontrolden muaf tutmaz. Alışkanlık dikkati azaltır; kontrol
+listesi bu yüzden vardır (Gawande, 2009).
+7. Ölçen de ölçülür. Kontrol aracı bozuksa bütün sonuçlar şüphelidir.
+8. Belirsizlik yazılır. “Doğru” demek yerine ne kadar ve neden emin ol-
+unduğu bildirilir.
+9. Zamanlama önemlidir. En sıkı kontrol, geri dönüşü olmayan adımdan
+hemen önce yapılır.
+10. Kaçan hata yöntemi düzeltir. Yalnızca hata değil, onu kaçıran kontrol
+de onarılır.
+Uygulama Sırası
+1. ˙Iddia netleştirilir.
+2. En pahalı hata belirlenir.
+3. O hatayı yakalayacak yöntem seçilir.
+4. Bağımsız bir referansla karşılaştırma yapılır.
+5. ˙Iddia çürütülmeye çalışılır.
+6. Eminlik düzeyi ve bakılamayan noktalar yazılır.
+7. Sonradan hata çıkarsa yöntem güncellenir.
+Örnek olarak müşteriye gidecek bir mali rapor ele alınabilir. ˙Iddia, raporun
+dönem gelirini doğru gösterdiğidir. En pahalı hata yanlış bir toplam ya da
+atlanmış bir faturadır. Yanlış toplam için hesap kodla yeniden yapılır, atlanmış
+fatura için faturalardan rapora doğru ters yönde gidilir. Sonuç banka ekstresiyle
+karşılaştırılır, tutarı bozabilecek kayıtlar özellikle aranır ve ulaşılamayan belgeler
+rapora yazılır.
+16
+
+-- 16 of 18 --
+
+Sonuç
+Doğrulama, nasıl yanılınabileceğinin önceden düşünülmesi ve o yanılgıyı yakalay-
+acak bağımsız bir engelin kurulmasıdır. Bu tanımın pratik karşılığı, kontrolün
+“ne kadar” yapılacağından önce “neye karşı” yapılacağının sorulmasıdır. Uydur-
+maya karşı iz sürme, eksikliğe karşı ters yön, kendini kandırmaya karşı körleme
+gerekir; biri ötekinin yerini tutmaz.
+Bağımsızlık, bütün örneklerin birleştiği noktadır. 737 MAX ile Grokipedia
+çok farklı alanlardan gelir, ancak aynı zayıflığı gösterir: denetleyen, denetlenene
+fazla yakındır. Yapay zekâ çıktılarının yine yapay zekâ ile denetlenmesi yaygınlaştıkça
+bu zayıflık daha sık görülebilir. Ayrı oturum bağımsızlığı artırır, ancak aynı
+model aynı yanılgıları taşıyabileceği için tam bağımsızlık sağlamaz.
+C erçevenin sınırları vardır. Havacılığın en güçlü örnek sayılması ölçülmüş
+bir sıralama değil, gerekçeli bir değerlendirmedir; kesinlik ölçüt alındığında
+matematik öne geçer. Meslek tabloları yerleşik uygulamaları tek cümleye in-
+dirger, ülkeye ve kuruma göre değişen ayrıntıları göstermez ve satır satır kay-
+naklandırılmamıştır. Yöntemler arasındaki sınırlar da keskin değildir; uyum
+testi ile dolaylı iz çoğu durumda iç içe geçer.
+˙Iki soru açık kalır. Birincisi, güven zincirinin nerede durdurulacağının yanılma
+bedeli dışında bir ölçütü olup olmadığıdır. ˙Ikincisi, bağımsız referansın hiç bu-
+lunmadığı durumlarda doğrulamadan söz edilip edilemeyeceğidir. Bu ikinci soru
+doğrulamayı bilgi felsefesine bağlar: orada da gerekçelerin sonsuza uzayıp uza-
+madığı ve nerede durulabileceği tartışılır.
+Kaynaklar
+• Altman, D. G. ve Bland, J. M. (1994). Diagnostic Tests 1: Sensitivity and
+Specificity. BMJ.
+• AWS Machine Learning Blog (t.y.). How Automated Reasoning Checks
+in Amazon Bedrock Transform Generative AI Compliance.
+• AWS Security Blog (t.y.). An Unexpected Discovery: Automated Reason-
+ing Often Makes Systems More Efficient and Easier to Maintain.
+• Bishop, T. (2026). AWS Targets AI Slop with New Spec Check in Kiro
+Coding Tool. GeekWire.
+• Boehm, B. W. (1984). Verifying and Validating Software Requirements
+and Design Specifications. IEEE Software.
+• Brier, G. W. (1950). Verification of Forecasts Expressed in Terms of Prob-
+ability. Monthly Weather Review.
+• Dijkstra, E. W. (1972). The Humble Programmer. Communications of
+the ACM.
+• Gawande, A. (2009). The Checklist Manifesto. Metropolitan Books.
+17
+
+-- 17 of 18 --
+
+• Gill, T. R. vd. (2025). The Test Like You Fly and Test What You Fly
+Approach for the Artemis Human Spaceflight Paradigm. NASA Technical
+Reports Server.
+• IAASB. International Standard on Auditing (ISA) 200 : Overall Objec-
+tives of the Independent Auditor.
+• Isaacson, W. (2023). Elon Musk. Simon & Schuster.
+• Media Bias/Fact Check (2026). Grokipedia: Bias and Credibility.
+• NASA Commercial Crew Program (t.y.). Crew Dragon Simulated Flight
+Ensures Hardware, Software are Ready for Missions.
+• Newcombe, C. vd. (2015). How Amazon Web Services Uses Formal Meth-
+ods. Communications of the ACM.
+• Popper, K. (1959). The Logic of Scientific Discovery. Hutchinson.
+• RTCA (2011). DO-178C : Software Considerations in Airborne Systems
+and Equipment Certification.
+• Stack Overflow Blog (2021). Testing Software So It’s Reliable Enough for
+Space.
+• Tuquero, L. (2025). Musk’s AI-powered Grokipedia: A Wikipedia Spin-off
+with Less Care to Sourcing, Accuracy. PolitiFact.
+• U.S. House Committee on Transportation and Infrastructure (2020). Fi-
+nal Committee Report: The Design, Development and Certification of the
+Boeing 737 MAX.
+• WHO (2009). WHO Guidelines for Safe Surgery.
+18
+
+-- 18 of 18 --

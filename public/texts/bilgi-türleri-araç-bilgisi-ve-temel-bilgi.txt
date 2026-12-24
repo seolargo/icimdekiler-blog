@@ -1,0 +1,303 @@
+Bilgi Türleri: Araç Bilgisi ve Temel Bilgi
+Ömer Faruk Yavuz
+December 2026
+Özet
+Yapay zekâ önce matematik ve yazılım gibi biçimsel alanlarda güç kazanmıştır,
+çünkü bu alanlarda bir cevabın doğruluğu otomatik olarak ölçülebilir. İşi elle
+yapma becerisinin piyasa değeri düşerken problemi çerçeveleme, makineyi yön-
+lendirme ve çıktıyı doğrulama becerilerinin değeri artmaktadır. Bu üç beceriye
+eşlik eden yirmi altı beceri daha ayırt edilebilir; bunların büyük bölümü dört işte
+toplanır: neyin yapılacağını seçmek, bunu açıkça anlatmak, sonucu denetlemek
+ve sonucun arkasında durmak. Kalanlar bu dört işi yapabilme gücünü zaman
+içinde korur. Tümünün altında temel bilgi, yani araçlar değiştiğinde geçerlil-
+iğini koruyan bilgi bulunur. Doğrulama becerisi elle yapma deneyiminden doğ-
+duğu için ikisi birbirinden kopuk değildir. Kolay işlerin makineye geçmesi, gele-
+ceğin doğrulayıcısının nerede yetişeceği sorusunu açık bırakır. Başlangıç noktası
+olarak en verimli beceri ölçüt koymadır, çünkü çerçevelemeyi, yönlendirmeyi ve
+doğrulamayı aynı anda kolaylaştırır.
+1
+
+-- 1 of 11 --
+
+Giriş
+Bir işin yapılması iki katmandan oluşur. Birinci katman ham işlem gücüdür:
+kodu yazmak, ispatı adım adım yürütmek, hesabı yapmak. İkinci katman
+bu işlemin çevresindeki yargıdır: hangi işin yapılacağı, nasıl tarif edileceği ve
+sonucun doğru olup olmadığı. Yapay zekâ araçları birinci katmanı ucuzlatmış,
+böylece ikinci katman görünür hâle gelmiştir.
+Yargı katmanının çekirdeğinde üç kavram yer alır:
+• Problemi çerçeveleme (problem framing): Asıl sorunun ne olduğunu
+doğru biçimde ortaya koymak. Neyin çözüleceğini belirler.
+• Yönlendirme (steering): Makineye iş sırasında yol göstermek. İşin nasıl
+yapılacağını belirler.
+• Doğrulama (verification): Çıktının gerçekten doğru olup olmadığını sı-
+namak. Problemin gerçekten çözülüp çözülmediğini belirler.
+İnşaat benzetmesi bu ayrımı somutlaştırır. Ne yapılacağına karar vermek
+çerçeveleme, ustaya yol göstermek yönlendirme, biten duvara su terazisi tutmak
+doğrulamadır. Tuğlayı dizen artık makinedir.
+Yaygın bir kabule göre ham işlem gücü ile doğrulama becerisi birbirinden
+bağımsızdır ve birincisi terk edilirken ikincisi korunabilir. Bu kabul yanıltıcıdır:
+bir ispattaki ya da koddaki yanlışı görebilmek, çoğunlukla o işi bir zamanlar elle
+yapmış olmayı gerektirir.
+Beceri listesi bir meslek sıralaması ya da iş piyasası tahmini değildir. Sınıflandırma
+kavramsaldır ve örneklerin çoğu yazılımdan alınmıştır.
+2
+
+-- 2 of 11 --
+
+Biçimsel Alanların İroniği
+Makine Neden Önce Matematiğe ve Koda Girdi
+Biçimsel mantık ve algoritmalar yapay zekânın kurucu malzemesidir. Bu malze-
+meyi üreten alanların otomasyondan ilk etkilenenler arasında olması ironiktir,
+ancak tesadüf değildir. Kod testten geçer ya da geçmez; biçimsel bir ispat adım
+adım denetlenebilir. Doğruluğu otomatik ölçülebilen bir iş, makineye daha ko-
+lay öğretilir, çünkü her denemenin sonucu hakkında hızlı ve kesin geri bildirim
+üretilebilir. Karpathy (2017), öğrenen sistemlerin elle yazılmış programların
+yerini hangi koşullarda alabileceğini tartışırken istenen davranışın ölçülebilir ol-
+masını merkeze koyar.
+Böylece bu alanları güçlü kılan özellik, yani kesinlik, onları otomasyon sırasının
+da başına yerleştirmiştir.
+Kronos Metaforu
+Bu durum bazen makinenin “kendi yavrularını yemesi” olarak anlatılır. Metafor
+ters kurulmuştur. Makineyi doğuran bu alanlarsa, makine çocuk konumundadır
+ve yuttuğu şey yavrusu değil, ebeveynidir. Hesiodos’un Theogonia adlı eserinde
+Kronos çocuklarını yutar; burada ise çocuk Kronos’u yutmaktadır.
+“Yemek” Fiilinin Sınırı
+Makine mesleğin tamamını değil, bir parçasını devralmaktadır. Neyin sorul-
+maya değer olduğunu seçmek, problemi doğru kurmak ve sonucun sorumlu-
+luğunu almak büyük ölçüde insanda kalır. Brooks (1986) yazılımda benzer bir
+ayrım yapar: işin asli (essential) güçlüğü kavramsal yapının kurulmasında, arızi
+(accidental) güçlüğü ise bu yapının araçlarla ifade edilmesindedir. Araçlar arızi
+güçlüğü azaltır, asli güçlüğü kendiliğinden ortadan kaldırmaz.
+Makine yargı gerektiren işlerin çoğuna da yardım eder, bazılarında oldukça
+iyidir. Buna karşılık son kararı ve kararın sonucunu üstlenen hâlâ insandır.
+3
+
+-- 3 of 11 --
+
+Üç Çekirdek Beceri
+Üç beceri tek bir örnek üzerinden izlenebilir: bir sistemde büyük dosya yükleme
+işlemi bazen yarıda kalmaktadır.
+Problemi Çerçeveleme
+• Zayıf çerçeve: “Yükleme bozuk, düzelt.”
+• Güçlü çerçeve: “500 MB üstü dosyalarda bağlantı koptuğunda yükleme
+baştan başlıyor. Kaldığı yerden devam etmesi gerekiyor.”
+Güçlü çerçeve sorunun hangi koşulda ortaya çıktığını ve beklenen davranışı
+bildirir. Yanlış çerçevelenmiş bir problemde makine yanlış soruyu kusursuz
+biçimde çözebilir. Schön (1983), mesleki uzmanlığın yalnızca problem çözmeye
+indirgenmesini eleştirir ve problemin kurulmasını (problem setting) uzmanlığın
+ayrı bir parçası olarak ele alır.
+Yönlendirme
+Yönlendirme; neyin kullanılacağını, neye dokunulmayacağını ve hangi sıranın
+izleneceğini bildirir. Örnekte bu şöyle ifade edilebilir: “S3 multipart upload kul-
+lan, veritabanı şemasına dokunma, önce backend’i yap.” Burada S3, Amazon’un
+nesne depolama hizmetidir; multipart upload ise büyük bir dosyanın parçalar
+hâlinde yüklenmesidir. Yönlendirme başlangıç talimatıyla bitmez. Yanlış yola
+sapıldığında işin durdurulup çevrilmesini de kapsar.
+Çıktıyı Doğrulama
+Kod çalışıyor gibi görünebilir. Doğrulama bu görüntüyü sınar:
+• Bağlantı yükleme ortasında kesilir ve işlemin kaldığı yerden sürüp sürmediğine
+bakılır.
+• Aynı anda iki dosya yüklenir.
+• Dosyanın bozulmadan ulaştığı kontrol edilir.
+Bu adım atlanamaz, çünkü makine yanlış cevabı da emin bir dille vere-
+bilir. Testin kendisinin de sınırı vardır: Dijkstra (1970), testin hataların varlığını
+gösterebileceğini, yokluğunu ise gösteremeyeceğini belirtir.
+4
+
+-- 4 of 11 --
+
+Seçmek: Neyin Yapılacağına Karar Vermek
+Problem Seçme
+Neyin çözülmeye değer olduğuna karar vermektir. Üretim hızlandığında yanlış
+iş de hızlı yapılır; bu nedenle seçim hatasının maliyeti azalmaz, yalnızca daha
+çabuk ortaya çıkar.
+Soru Sorma
+Çerçeveleme eldeki problemi doğru kurar. Soru sorma ise henüz kimsenin prob-
+lem olarak görmediği şeyi görünür kılar. “Bu dosya neden iki kere saklanıyor?”
+sorusu, verilmiş bir göreve cevap değildir; yeni bir problem açar.
+Gerçek Dünyadan Bilgi Toplama
+Kullanıcının yanında oturup nerede takıldığını gözlemek bu becerinin tipik örneğidir.
+Bu bilgi yazıya dökülmedikçe makineye ulaşmaz.
+Ödünleşim Kararı
+Ödünleşim (trade-off ), bir özelliği kazanmak için başka bir özellikten vazgeçmek-
+tir. Hız, maliyet ve sağlamlık çoğunlukla aynı anda en yüksek düzeye çıkarıla-
+maz. Tek doğru cevap yoktur; hangisinden vazgeçileceğini durum belirler.
+Belirsizlikte Karar Verme
+Bilginin yarısı eksikken bir seçenekle ilerleyebilmektir. Beklemek tarafsız bir
+tutum değildir, onun da maliyeti vardır.
+Zamanlama
+Doğru işi doğru anda yapmaktır. Kapsamlı bir yenileme iyi bir fikir olabilir,
+ancak sürüm çıkışından bir gün önce yapıldığında kötü bir karara dönüşür.
+Durmayı Bilmek
+Makine sınırsızca ekleme yapabilir, yeterliliğe ise insan karar verir. Simon
+(1956), karar vericilerin en iyiyi aramak yerine yeterince iyi olanı bulduklarında
+durmalarını satisficing kavramıyla açıklar.
+5
+
+-- 5 of 11 --
+
+Anlatmak: İşi Açıkça Tarif Etmek
+Ölçüt Koyma
+İşe başlamadan önce “bitti” ve “iyi” ifadelerinin ne anlama geldiğini yazmaktır.
+“Hızlı olsun” bir ölçüt değildir; “500 MB dosya 2 dakikada yüklensin” bir ölçüt-
+tür. Ölçüt yoksa doğrulama da yapılamaz, çünkü sonucun karşılaştırılacağı bir
+dayanak bulunmaz.
+Parçalama
+Büyük bir işi, tek tek yapılıp kontrol edilebilecek küçük parçalara bölmektir.
+“Yükleme sistemi yaz” yerine önce parça yükleme, ardından kaldığı yerden de-
+vam etme, son olarak hata durumları ele alınır. Parça küçüldükçe hatanın yeri
+daha kolay bulunur.
+Bağlam Verme
+Makinenin bilmediğini ona bildirmektir. Müşterinin alışkanlığı, eski bir kararın
+gerekçesi ya da “bu tabloya dokunma, başka bir sistem de okuyor” uyarısı çoğun-
+lukla kodda yazmaz.
+Açık Yazma
+İsteneni belirsizlik bırakmadan anlatmaktır. Bulanık bir tarifte kalan boşluğu
+makine kendi tahminiyle doldurur ve bu tahmin çoğu zaman ayrıca bildirilmez.
+Sınır Çizme
+Makineye neyin emanet edilip neyin edilmeyeceğine karar vermektir. Test yazma
+yetkisi verilebilir; canlı veritabanında tek başına silme yetkisi verilmez. Sınırı
+belirleyen, hatanın geri alınabilirliğidir.
+6
+
+-- 6 of 11 --
+
+Denetlemek: Sonucu Sınamak
+Alan Bilgisi
+İşin kendisini bilmektir. Muhasebede bir kuruşluk yuvarlama farkının ne an-
+lama geldiğini bilmeyen kişi, teknik olarak çalışan bir çözümün kabul edilemez
+olduğunu fark edemez.
+Zevk: İyiyi Ayırt Etme
+Üç çözüm de çalışıyor olabilir. Hangisinin sade olduğunu, hangisinin altı ay
+sonra bakım sorunu yaratacağını görmek ayrı bir beceridir. Burada zevk (taste)
+keyfî beğeni değil, deneyimle oluşmuş nitelik yargısıdır.
+Şüphe Ayarı
+Neye ne kadar güvenileceğini bilmektir. Bir buton rengine göz atmak yeterlidir,
+veri silen kod satır satır okunur. Her çıktı aynı dikkatle kontrol edilemeye-
+ceği için denetim gücü riskin yüksek olduğu yere ayrılır. Parasuraman ve Ri-
+ley (1997), otomasyona aşırı güvenmeyi yanlış kullanım (misuse), gereksiz yere
+güvenmemeyi ise kullanmama (disuse) olarak ayırır.
+Hata Sezgisi
+Kanıt henüz yokken bir şeyin ters olduğunu fark edebilmektir. Bu sezgi çok
+sayıda hata görmekle oluşur. Polanyi (1966), kişinin söze dökebildiğinden fa-
+zlasını bilmesini örtük bilgi (tacit knowledge) kavramıyla açıklar; hata sezgisi
+bu tür bilgiye örnek sayılabilir.
+Bütünü Görme
+Bir yerdeki değişikliğin başka nereleri etkileyeceğini bilmektir. Parça tek başına
+doğru olabilir, sistem yine de bozulabilir.
+Dikkati Koruma
+Makine insanın okuyabileceğinden fazla metin ve kod üretebilir. Çıktının okun-
+madan onaylanmaya başlandığı anda doğrulama fiilen sona erer.
+7
+
+-- 7 of 11 --
+
+Arkasında Durmak: Sonucu Üstlenmek
+Sorumluluk Alma
+Yayında bir sorun çıktığında hesabı veren kişi olmaktır. Makine hesap vermez,
+bu nedenle sorumluluk ona devredilemez.
+Geri Dönüş Yolu Bırakma
+Hata olacağını baştan kabul ederek yedek, sürüm geçmişi ve tek adımda eski
+hâle dönme imkânı kurmaktır. İş hızlandıkça hatalar da hızlı gelir.
+İnsanlarla Anlaşma
+Müşterinin söylediği ile istediği arasındaki farkı yakalamak, ekibi ikna etmek ve
+güven kurmaktır. Teknik olarak doğru bir çözüm, yanlış anlaşılmış bir isteğe
+cevap veriyorsa işe yaramaz.
+Fikrinden Vazgeçebilme
+Kod üretmek ucuzladığı için kodu atmak da ucuzlamıştır. Harcanmış emek ne-
+deniyle kötü çözüme tutunmak, batık maliyet (sunk cost) etkisinin bir örneğidir
+(Arkes ve Blumer, 1985).
+8
+
+-- 8 of 11 --
+
+Beceriyi Ayakta Tutmak
+Temel Bilgi
+Temel bilgi, bir alanda diğer her şeyin üstüne kurulduğu ve kolay eskimeyen
+bilgidir. Araç bilgisi ise belirli bir aracın nasıl kullanıldığını bildirir ve araçla
+birlikte değişir.
+Araç bilgisi (değişir) Temel bilgi (kalır)
+Angular’da Signals yazımı Durumun (state) ne olduğu, değiştiğinde ekranın
+neden güncellendiği
+Gin’de route tanımlama HTTP isteğinin nasıl gidip döndüğü
+PostgreSQL komutları İndeksin neden hızlandırdığı, transaction’ın neyi
+koruduğu
+Go’da goroutine açma İki iş aynı veriye aynı anda dokunduğunda ne
+olduğu
+Tablodaki araçlardan Angular bir web arayüzü çatısı, Signals onun durum
+takip mekanizması, Gin ise Go dili için bir web çatısıdır. PostgreSQL ilişkisel
+bir veritabanıdır. HTTP (Hypertext Transfer Protocol) web’in istek ve cevap
+protokolüdür; goroutine, Go’nun hafif eşzamanlı çalışma birimidir.
+Araç bilgisi unutulduğunda belgeye bakılabilir ya da makineye sorulabilir.
+Temel bilgi eksik olduğunda ise neyin sorulacağı da bilinemez.
+Eşzamanlılık Örneği
+Makinenin ürettiği bir kod testte çalışmaktadır. Ancak iki kullanıcı aynı anda
+kayıt yaptığında biri diğerinin verisini ezmektedir. Eşzamanlılığı (concurrency)
+bilen kişi koda baktığında kilit bulunmadığını fark eder. Bilmeyen kişi kodun
+çalıştığına hükmeder ve onu yayına alır.
+Diğer Alanlar
+Müzikte ritim ve armoni, dansta denge ve ağırlık aktarımı, matematikte tanım-
+lar ve ispat mantığı temel bilgidir. Bir dans figürünü ezberleyen kişi o figürü
+yapar; ağırlık aktarımını bilen kişi yeni figürü de çabuk öğrenir.
+Ayırt Etme Ölçütü
+Kullanılan araç yarın ortadan kalksa bu bilgi hâlâ işe yarar mı?
+Cevap olumluysa bilgi temeldir.
+Çabuk Öğrenme
+Yeni bir konuya girip kısa sürede doğru soruları sorabilecek düzeye gelmektir.
+Hedef baştan tam uzmanlık değil, verilen cevabı tartabilecek kadar zemindir.
+9
+
+-- 9 of 11 --
+
+Alanlar Arası Bağ Kurma
+Bir alandaki fikri başka bir alana taşımaktır. Finanstaki risk dağıtma man-
+tığının sunucu yedeklemede kullanılması buna örnektir: her iki durumda da tek
+bir noktanın çökmesi bütünü çökertmemelidir.
+Eli Sıcak Tutma
+İşi ara sıra makinesiz yapmaktır. Kullanılmayan beceri körelir ve onunla bir-
+likte yanlışı görme gücü de zayıflar. Bainbridge (1983) aynı sorunu endüstriyel
+otomasyon için göstermiştir: rutin iş makineye geçtiğinde operatörün becerisi
+zayıflar, oysa güç durumlarda müdahale etmesi beklenen yine odur.
+Öğretme
+Bilineni yeni gelene aktarmaktır. Kolay işler makineye geçtiğinde yeni başlayan-
+lar iş üzerinde kendiliğinden yetişemez; birinin onları bilerek yetiştirmesi gerekir.
+10
+
+-- 10 of 11 --
+
+Sonuç
+Beceriler tek tek ezberlenecek bir liste oluşturmaz. Pratikte dört soruya in-
+dirgenebilirler: doğru iş mi seçildi, açıkça anlatıldı mı, sonuç sınandı mı, sonucu
+üstlenen biri var mı? Bu sorulardan birinin cevapsız kaldığı yerde üretim hızı
+fayda değil, risk doğurur.
+Tek bir beceriyle başlanacaksa en uygun aday ölçüt koymadır. Neyin iyi
+sayılacağı baştan yazıldığında problem netleşir, makineye verilecek talimat be-
+lirginleşir ve sonucun neye göre kontrol edileceği hazır olur.
+Çerçevenin sınırları da vardır. Kategoriler kesin çizgilerle ayrılmaz; örneğin
+alan bilgisi hem seçmeyi hem denetlemeyi besler. Listeyi uzatmak bir nok-
+tadan sonra aynı becerileri başka adlarla tekrarlamak olur ve işe yararlığı azaltır.
+Ayrıca makinenin yargı gerektiren işlerdeki yetkinliği sabit değildir, dolayısıyla
+insanda kalan payın sınırı zamanla yer değiştirebilir.
+Açık kalan asıl soru yetişme sorunudur. Doğrulayan göz, elle yapılan işten
+doğar. Yeni başlayanın üzerinde pişeceği kolay işler makineye geçtiğinde, yarının
+doğrulayıcısının nerede ve nasıl yetişeceği belli değildir. Eli sıcak tutma bu
+soruna bireysel, öğretme ise kurumsal düzeyde kısmi bir cevap verir.
+Kaynaklar
+• Arkes, H. R. ve Blumer, C. (1985). The Psychology of Sunk Cost. Orga-
+nizational Behavior and Human Decision Processes.
+• Bainbridge, L. (1983). Ironies of Automation. Automatica.
+• Brooks, F. P. (1986). No Silver Bullet: Essence and Accidents of Software
+Engineering.
+• Dijkstra, E. W. (1970). Notes on Structured Programming.
+• Hesiodos. Theogonia.
+• Karpathy, A. (2017). Software 2.0.
+• Parasuraman, R. ve Riley, V. (1997). Humans and Automation: Use,
+Misuse, Disuse, Abuse. Human Factors.
+• Polanyi, M. (1966). The Tacit Dimension.
+• Schön, D. A. (1983). The Reflective Practitioner. Basic Books.
+• Simon, H. A. (1956). Rational Choice and the Structure of the Environ-
+ment. Psychological Review.
+11
+
+-- 11 of 11 --

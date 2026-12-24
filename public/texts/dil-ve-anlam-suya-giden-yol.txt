@@ -1,0 +1,635 @@
+Dil ve Anlam: Suya Giden Yol:
+Ömer Faruk Yavuz
+December 2026
+Özet
+˙Izlenebilirlik, dağıtık izleme, yaşam döngüsü mühendisliği ve Görsel Düşünme
+Stratejileri aynı yapıyı paylaşır: sonuca tek başına bakmaz, sonuca götüren
+yolu görünür kılar. Mühendislik yollarında hedef çoğunlukla baştan bellidir;
+görsel okumada ise tek bir doğru varış yoktur, yalnızca yorumun kanıta dayan-
+ması istenir. Yola zevk veren, hedefin yokluğu değil, yolda keşfedilecek bir
+şeyin kalmasıdır. Resim okumak ihtimalleri artırır, hükümleri azaltır; yoru-
+mun okuma mı yoksa yansıtma mı olduğunu, resimde bıraktığı iz belirler. Aynı
+cümle ontolojik, epistemolojik ya da fenomenolojik bir soruya cevap olabilir ve
+anlaşmazlıkların bir kısmı bu soruların karışmasından doğar. Tasavvufta yolun
+hedefi vardır, ancak yolcu değişmeden görünmez. Yol metaforunun yaygınlığı,
+soyut kavramların bedensel deneyimle anlaşılmasına dayanır. Seriat kelimesinin
+kökünde de suya giden yol bulunur; bu kök, Sami dillerinde bir kökten çok
+sayıda kelime türeten düzenin örneğidir.
+1
+
+-- 1 of 21 --
+
+Giriş
+Bir sonuca bakan kişi, o sonucun nereden geldiğini çoğunlukla göremez. C alışan
+bir yazılım hangi ihtiyaçtan doğduğunu, bir resim yorumu hangi ayrıntıya dayandığını
+kendiliğinden söylemez. Farklı alanlar bu sorunu benzer biçimde çözer: başlangıç
+ile sonuç arasındaki yolu kayıt altına alır ya da sorularla görünür kılar.
+Yol, burada bir başlangıçtan bir sonuca giden ve adımları sorgulanabilen
+süreç anlamında kullanılmaktadır. Görsel Düşünme Stratejileri (Visual
+Thinking Strategies, VTS), bir görselin sorular aracılığıyla ve çoğunlukla grup
+hâlinde okunmasına dayanan yöntemdir. Ontoloji neyin var olduğunu, epis-
+temoloji bunun nasıl bilindiğini, metodoloji ise bilmek için izlenen adımların
+gerekçesini inceler.
+Yaygın kabul, yolu yalnızca hedefe ulaşmanın aracı sayar. Oysa bazı yol-
+larda hedef baştan belli değildir, bazılarında ise hedef ancak yolcu değiştiğinde
+görünür. Ele alınan alanlar arasındaki benzerlik yapısaldır; mühendislik, sanat
+ve tasavvufun aynı şey olduğu ileri sürülmemektedir.
+2
+
+-- 2 of 21 --
+
+Mühendislikte Yol
+˙Izlenebilirlik
+˙Izlenebilirlik (traceability), bir öğenin nereden geldiğini ve nereye gittiğini
+takip edebilme özelliğidir. Bir şeyin neden var olduğu, neye bağlı olduğu ve
+değiştiğinde neyi etkileyeceği kayıtlarla cevaplanır. Gereksinimlerin izlenebilirliği,
+bir gereksinimin yaşamını hem ileri hem geri yönde takip edebilme yetisi olarak
+tanımlanmıştır (Gotel ve Finkelstein, 1994).
+Yazılımda izlenebilirlik
+Yazılımda zincir şu biçimdedir:
+gereksinim → tasarım → kod → test → sürüm
+“Kullanıcı şifresini sıfırlayabilmeli” gereksinimi bir iş kaydına (ticket), iş
+kaydı bir commit’e, commit bir teste, test de bir sürüme bağlanır. Zincir iki
+yönde okunur:
+• ˙Ileri yön: Gereksinimin kodda karşılanıp karşılanmadığını ve test edilip
+edilmediğini gösterir.
+• Geri yön: Bir kod satırının hangi ihtiyaçtan doğduğunu gösterir.
+Bağların tutulduğu tabloya izlenebilirlik matrisi (traceability matrix ) denir.
+Satırlarda gereksinimler, sütunlarda testler yer alır. Boş kalan satır, test edilmemiş
+gereksinime işaret eder.
+Üretimde izlenebilirlik
+Üretimde izlenen, parçanın geçmişidir. Bir otomobilin freni bozuk çıktığında,
+seri numarasından parçanın hangi partide ve hangi malzemeyle üretildiği bu-
+lunur. Böylece bütün araçlar değil, yalnızca ilgili partiyi taşıyanlar geri çağrılır.
+Sağladığı yararlar
+• Bir değişikliğin nereleri etkileyeceğini gösterir.
+• Hatanın kaynağına ulaşmayı hızlandırır.
+• Unutulan gereksinimi ve gereksiz kodu ortaya çıkarır.
+• Denetimde kanıt oluşturur. Havacılık, tıbbi cihaz ve otomotiv alanlarında
+çoğu zaman zorunludur.
+3
+
+-- 3 of 21 --
+
+˙Izleme
+˙Izleme (tracing), bir isteğin çalışan sistem içinde baştan sona izlediği yolu
+kaydetmektir. ˙Isteğin nerelere uğradığı, her durakta ne kadar beklediği ve nerede
+hata aldığı bu kayıttan okunur. ˙Izlenebilirlik geliştirme ya da üretim sürecindeki
+bağları, izleme ise çalışma anındaki yolculuğu konu alır.
+Üç saniye süren bir satın alma isteğinin kaydı şöyle olabilir:
+Adım Süre
+API (toplam) 3,0 sn
+Kullanıcı kontrolü 0,1 sn
+Stok sorgusu 0,2 sn
+Ödeme servisi 2,6 sn
+Gecikmenin ödeme servisinden kaynaklandığı tablodan doğrudan görülür.
+Temel kavramlar
+• Trace: ˙Isteğin bütün yolculuğu.
+• Span: Yolculuktaki tek bir adım. Başlangıcı, süresi ve sonucu vardır.
+• Trace ID: ˙Isteğe verilen kimlik numarası. Servisten servise taşınarak
+adımları birbirine bağlar.
+Log, metrik ve trace ayrımı
+• Log: Belirli bir anda ne olduğunu bildirir. Örnek: “ödeme başarısız”.
+• Metrik: Genel durumu sayıyla bildirir. Örnek: “hata oranı %2”.
+• Trace: Tek bir isteğin adımlarını sırasıyla gösterir.
+˙Istek birden fazla servisten geçtiğinde dağıtık izleme (distributed trac-
+ing) söz konusudur. Google’ın Dapper sistemi bu yaklaşımın bilinen erken
+örneklerindendir (Sigelman ve diğerleri, 2010). Yaygın standart OpenTeleme-
+try’dir; veriler Jaeger, Zipkin ya da Grafana Tempo gibi araçlarda görüntülenir.
+Yaşam döngüsü mühendisliği
+Yaşam döngüsü mühendisliği (life-cycle engineering), ürünü ihtiyaç, tasarım,
+üretim, kullanım, bakım ve geri dönüşüm aşamalarının bütünü olarak ele alır.
+Yaşam döngüsü yolun kendisidir; izlenebilirlik ise o yolda bırakılan izdir. ˙Iz bu-
+lunmadığında ürün yine bir yoldan geçmiştir, ancak neden bu hâle geldiği geriye
+dönük olarak gösterilemez.
+4
+
+-- 4 of 21 --
+
+Görsel Okuma ve Yolun Türleri
+Görsel Düşünme Stratejileri
+VTS, Abigail Housen ve Philip Yenawine tarafından geliştirilmiştir (Yenawine,
+2013). Bakıştan yoruma giden yolu üç soruyla kurar:
+1. Bu resimde ne oluyor?
+2. Bunu söyleten, resimde görülen nedir?
+3. Başka ne bulunabilir?
+Yöntemin mühendislikteki en yakın karşılığı izlenebilirliktir. ˙Ikinci soru yo-
+rumu resimdeki kanıta geri bağlar; izlenebilirlik de kodu onu doğuran gereksin-
+ime geri bağlar. ˙Ikisi de bir sonucun nereden çıktığını sorar.
+Hedefi belli olan ve olmayan yol
+Mühendislikte varılacak yer çoğunlukla bellidir: gereksinim karşılanacaktır. VTS’de
+tek bir doğru varış yoktur. Aynı resimden farklı yorumlara gidilebilir, yeter ki
+her yorum resimdeki bir ayrıntıya dayansın. Carse (1986) benzer bir ayrımı
+oyunlar üzerinden kurar: sonlu oyun kazanmak için, sonsuz oyun oynamaya
+devam etmek için oynanır.
+Ayrım kesin değildir:
+• Mühendislikte hedef belli olsa da ona nasıl ulaşılacağı çoğu zaman belir-
+sizdir. Hata ayıklamanın verdiği zevk bu belirsizlikten doğar.
+• VTS’de varış yeri belirsizdir, ancak kural vardır. Kanıt koşulu kaldırıldığında
+keşif rastgele hayale dönüşür.
+Buna göre zevkin kaynağı hedefin yokluğu değil, yolda keşfedilecek bir şeyin
+kalmasıdır. Her adımı önceden bilinen iş, hedefi olsa da olmasa da sıkıcıdır.
+Yolun öğeleri
+• Başlangıç noktası: Yola çıkılan yer.
+• Hedef: “Nereye” sorusunun cevabı.
+• Neden: “Niçin” sorusunun cevabı. Aynı hedefe biri meraktan, diğeri
+mecburiyetten gidebilir.
+• Yolcu: Yolu yürüyen kişi. Aynı resme bakan iki kişi iki ayrı yol çıkarır.
+• Harita: Yol hakkında önceden bilinenler. Mühendislikte plan ve tasarımdır;
+yolun kendisi değildir ve yanlış çıkabilir.
+• Pusula: Hedef belli değilken yön veren ölçüt. VTS’de bu işlevi kanıt
+sorusu görür.
+5
+
+-- 5 of 21 --
+
+• Sınırlar: Süre, bütçe, kurallar ya da resmin çerçevesi.
+• Engel ve sapak: Planı bozan ya da seçim gerektiren yerler. Yolun biçimi
+çoğunlukla burada belirlenir.
+• Geri bildirim: Doğru yönde ilerlenip ilerlenmediğini gösteren bilgi. Test
+sonucu, trace ya da resme ikinci bakış buna örnektir.
+• ˙Iz: Arkada kalan kayıt.
+• Yol arkadaşı: Yolcunun görmediğini gören kişi. VTS’nin grupla uygu-
+lanması bu işleve dayanır.
+• Durma noktası: Yolun bittiği yer. Hedef varsa varış, yoksa karar belir-
+ler.
+Yolcunun kendisi de yol boyunca değişir. Aynı resme bir yıl sonra bakıldığında
+başka şeyler görülmesi, resmin değil bakanın değişmesindendir.
+6
+
+-- 6 of 21 --
+
+Bir Kadın Resmini Okumak
+Yol öğelerinin resimdeki karşılıkları
+• Başlangıç noktası: Gözün ilk takıldığı yer; yüz, el, bakış ya da arkadaki
+pencere.
+• Neden: Resme baktıran şey; merak, güzellik ya da tanıdık bir his.
+• Yol: Gözün resimde gezdiği sıra; yüzden ele, elden elbiseye, oradan arka
+plana.
+• Yolcu: O günkü hâli ve geçmişiyle bakan kişi.
+• Harita: Bakanın zihnindeki hazır kadın imgesi. “Birini bekliyor” gibi
+yorumlar bazen resimden değil bu imgeden gelir.
+• Pusula: Yorumun neye dayandığını soran kanıt sorusu.
+• Sınırlar: C erçeve. Öncesi, sonrası ve kadının ne düşündüğü resimde yok-
+tur.
+• Engel ve sapak: Kurulan hikâyeye uymayan ayrıntı; üzgün sayılan bir
+yüzdeki hafif gülümseme gibi.
+• Geri bildirim: ˙Ilk yorumu sınayan ikinci bakış.
+• ˙Iz: Yorumun dayandığı ayrıntı. Örnek: “Yorgun, çünkü omuzları düşük.”
+• Yol arkadaşı: Aynı resimde başka şey gören kişi.
+• Durma noktası: Yeni bir şey görülmemeye başlanan ya da bakmaya
+doyulan an.
+• Hedef: Baştan belli değildir. Kadının kim olduğu ve ne hissettiği resim-
+den kesin olarak çıkarılamaz.
+Belirleyici ikili harita ile izdir. ˙Iz varsa resim okunmaktadır; iz yoksa bakan,
+kendi haritasını resmin üzerine çizmektedir. Resim kendisine yazılan hikâyeye
+itiraz etmez. Gerçek bir insanda durum farklıdır: onun kendi başlangıcı, yolu
+ve hedefi vardır, hikâyesini de kendisi anlatır.
+Resimde bulunanlar
+Figür
+• Bakış: Figür izleyiciye bakıyorsa karşılaşma, başka yere bakıyorsa izleme
+ilişkisi kurulur.
+• Poz: Bedenin söylediği. Duruş kendiliğinden ya da istenmiş olabilir.
+7
+
+-- 7 of 21 --
+
+• Eller: Yüz poz verebilir, ellerin poz vermesi daha zordur. Sıkılı, gevşek
+ya da bir şey tutar durumda olmaları bilgi taşır.
+• Yön: Bedenin izleyiciye, kapıya ya da kendi içine dönük olması.
+• Kıyafet: Dönemi, ortamı ve nasıl görünmek istendiğini anlatır.
+• Kusur: Dağılmış saç ya da kırışık yaka. Resmi çoğunlukla canlı kılan
+öğedir.
+Kompozisyon
+• Işık: Resmi yapanın dikkati yönelttiği yer.
+• Gölge: Saklanan ya da belirsiz bırakılan kısım. Hayal gücü en çok burada
+çalışır.
+• Renk: Resmin havası. Aynı yüz mavide hüzünlü, sarıda sıcak görünebilir.
+• Mesafe: Yakın ya da uzak plan. Yakınlık hissini çoğu zaman bu belirler.
+• Kadraj: Neyin kesilip dışarıda bırakıldığı.
+• Denge: Ağırlığın toplandığı yer. Ortadaki figür sakinlik, kenardaki figür
+huzursuzluk hissi verebilir.
+• Ölçek: Figürün kapladığı alan. Büyük bir odada küçük kalan figür
+yalnızlık olarak okunabilir.
+• Ritim: Gözün nerede hızlanıp nerede durduğu. Göz kalabalık yerden
+geçer, sade yerde dinlenir.
+• Tekrar: Birden fazla yerde görünen ve çoğu zaman bilerek konmuş renk
+ya da şekil.
+• Doku: Fırça izi, kumaş ve ten. Göze dokunma hissi verir.
+Anlatı
+• An: Dondurulan saniye. Bir saniye sonra yüz değişmiş olabilir.
+• Mekân: Ev, sokak ya da stüdyo. Aynı duruş her yerde başka okunur.
+• Eşya: Kitap, mektup ya da ayna gibi hikâyeye ipucu veren nesneler.
+• Sembol: Kendinden fazlasını anlatan eşya. Solmuş çiçek geçen zamana
+işaret edebilir.
+• Boşluk: Resimde bulunmayan şey; boş sandalye, yarım bardak ya da
+eksik bir kişi.
+• Gerilim: Birbirini tutmayan iki öğe; gülen ağız ile gülmeyen gözler gibi.
+8
+
+-- 8 of 21 --
+
+• C ok anlamlılık: ˙Iki yorumun aynı anda geçerli kalabilmesi.
+• Sır: Ne kadar bakılırsa bakılsın çözülmeyen kısım. Resme geri döndüren
+budur.
+Resmin dışında kalanlar
+• Resmi yapan: ˙Izleyici kadına doğrudan değil, bir başkasının ona bakışına
+bakar. Işığı, pozu ve açıyı o kişi seçmiştir.
+• Başlık: Aynı resim “Bekleyiş” ya da “Pazar Sabahı” adını taşıdığında iki
+ayrı kadın görülür.
+• Dönem: Bugün soğuk görünen bir yüz, kendi döneminin olağan pozu
+olabilir. Eski fotoğraflarda insanlar çoğunlukla gülmez.
+• Amaç: Aile hatırası, sipariş portre ve reklam aynı şeyi söylemez.
+• ˙Izin: Resmedildiğini bilen kişi kendini gösterir, bilmeyen kişi yakalanır.
+Her görüntünün bir görme biçimi taşıdığı düşüncesi Berger (1972) tarafından
+işlenmiştir. Bu nedenle resimde üç kişi bulunur: kadın, onu resmeden ve bakan.
+“Hüzünlü bir kadın” yorumundaki hüzün bu üçünden herhangi birine ait olabilir.
+Bakana ait olanlar
+• C ağrışım: Resmin uyandırdığı anı ya da kişi.
+• Beklenti: Görülmesi umulan şey. Göz önce onu arar.
+• Sessizlik: Yorum yapılmadan bakılan süre. Ayrıntılar en çok burada
+ortaya çıkar.
+• Soru: Resme sorulan şey. “Güzel mi?” diye bakan ile “Ne oluyor?” diye
+bakan aynı resmi görmez.
+• Süphe: Yorumu açık tutan yanılma payı.
+• ˙Iz bırakma: Resimden ayrıldıktan sonra akılda kalan ayrıntı.
+Bunların en etkilisi sorudur. Işık, eller ve eşya resimde hep vardır; hangisinin
+görüleceğini sorulan soru belirler.
+Dört toplayıcı soru
+1. Ne var? Işık, eller, eşya, renk, yön.
+2. Ne yok? Boşluk, gölge, kadrajın dışı, sır.
+3. Kim gösteriyor? Resmi yapan, amaç, dönem, başlık.
+4. Kim bakıyor? Bakan kişi, beklentisi, çağrışımı, sorduğu soru.
+9
+
+-- 9 of 21 --
+
+Bakanın eylemleri
+• Durmak: ˙Ilk yorumu hemen söylememek.
+• Betimlemek: Yorum katmadan söylemek; “üzgün” yerine “başı öne eğik”
+demek.
+• Kapatmak: Resmin bir kısmını elle örtmek. Yüz kapatıldığında bedenin
+ne söylediği görülür.
+• Uzaklaşmak ve yaklaşmak: Uzaktan bütün, yakından ayrıntı görünür.
+• Yer değiştirmek: Figürün yerinden bakmak ve onun ne gördüğünü
+düşünmek.
+• Karşılaştırmak: Resmin yanına başka bir resim koymak. Fark, tek
+başına görünmeyeni gösterir.
+• Vazgeçmek: Kanıt tutmadığında beğenilen yorumu bırakmak.
+• Geri dönmek: Başka bir gün yeniden bakmak.
+En zoru vazgeçmektir, çünkü insan kendi kurduğu hikâyeye resimden daha
+çok bağlanabilir. Bu beceriler kavram ezberiyle değil, uygulamayla gelişir; tek
+bir resme on dakika bakmak, listeye on kavram daha eklemekten fazlasını öğretir.
+Örnek okuma: penceredeki kadın
+Kurgusal bir resimde bir kadın pencere kenarında oturmakta, elinde kapalı bir
+mektup tutmakta ve dışarı bakmaktadır.
+• Betimleme: Kadın oturuyor, mektup kapalı, yüzü pencereye dönük.
+• ˙Ilk yorum: Kötü bir haber almış.
+• Kanıt: Dışarı dalmış olması ve mektup.
+• Sapak: Mektup kapalıdır. Henüz okunmamış, okunup katlanmış ya da
+kadın tarafından yazılıp gönderilmemiş olabilir.
+• Boşluk: Mektubun kimden geldiği resimde yoktur.
+• Vazgeçme: Kötü haber artık kesin değil, ihtimallerden biridir.
+• Kalan: Elinde bir mektup vardır ve ona değil, dışarıya bakmaktadır.
+Başlangıçtaki tek hikâye üç ihtimale çıkmış, kesin bilgi tek cümleye inmiştir.
+Resim okudukça ihtimaller artar, hükümler azalır.
+10
+
+-- 10 of 21 --
+
+Bakışın Felsefi Mercekleri
+Var olan, bilme ve eylem
+Resimdeki ışık, el ve mektup ontolojik düzeye, durmak ve yaklaşmak gibi
+eylemler praksiyolojik düzeye aittir. Praksiyoloji, Yunanca praxis (yapıp
+etme) kelimesinden gelir ve insan eylemini inceler.
+Resme bakarken yapılan eylemler için daha isabetli ad epistemik eylemdir
+(epistemic action). Kirsh ve Maglio (1994) bu terimi, dünyayı hedefe yaklaştırmak
+için değil, bilgiyi açığa çıkarmak ya da zihinsel hesabı kolaylaştırmak için yapılan
+eylemler anlamında kullanır. Yüzün elle örtülmesi resmi değiştirmez, bakanın
+resim hakkında bildiğini değiştirir.
+˙Isimleri ontolojiyle, fiilleri eylemle eşitlemek tam doğru değildir. Süreç felse-
+fesinde oluşlar da ontolojinin konusudur.
+Süreç felsefesi
+Süreç felsefesi, gerçekliğin temelinde şeylerin değil oluşların bulunduğunu
+savunur. Alışılmış görüşte önce nesne vardır, sonra nesne değişir. Süreç felse-
+fesinde değişim önce gelir; nesne, değişimin bir süre aynı kalan biçimidir.
+Örnekler
+• Alev: Sabit görünür, ancak içindeki gaz sürekli yenilenir. Bir şey değil,
+süren bir yanmadır.
+• Beden: Hücrelerin çoğu zamanla yenilenir. Aynı kalan malzeme değil
+düzendir.
+• Dağ: O da bir süreçtir, yalnızca çok yavaştır.
+• Nehir: Adı bir isimdir, kendisi bir akıştır.
+Temsilcileri
+• Herakleitos: Her şeyin aktığı ve aynı nehre iki kez girilemeyeceği düşüncesi
+ona atfedilir.
+• Bergson: Gerçek zamanı, saatin böldüğü parçalar değil kesintisiz bir süre
+olarak düşünür.
+• Whitehead: Bu düşünceyi kapsamlı bir sisteme dönüştürür; dünyanın
+temel öğelerini madde parçaları değil, oluş olayları sayar (Whitehead,
+1929).
+11
+
+-- 11 of 21 --
+
+Töz felsefesi ve kimlik sorunu
+Karşıt görüş, Aristoteles’e dayanan töz felsefesidir. Buna göre değişimin
+altında aynı kalan bir şey vardır ve özellikler ona aittir.
+Süreç felsefesinin güç sorusu kimliktir: her şey akışsa, bir insanın bugünkü
+hâli ile on yıl önceki hâli neden aynı kişi sayılır? Verilen cevap, kimliğin değişmez
+bir çekirdek değil süreklilik olduğudur. Bir melodide notalar gelip geçer, ancak
+melodi tektir.
+Yöntem ve metodoloji
+Metodoloji kelimesi Yunanca methodos (bir şeyin ardından gidilen yol) ve logos
+(bilgi, açıklama) kelimelerine dayanır.
+• Yöntem: ˙Izlenen adımlar.
+• Metodoloji: Adımların neden bu sırayla izlendiğini ve ne zaman işe yara-
+madığını açıklayan gerekçe.
+• Teknik ya da araç: Adımın içinde kullanılan şey.
+Yemekte tarif yöntemdir; etin neden önce mühürlendiğini ve neden kısık
+ateşte piştiğini bilmek metodolojidir; bıçak ve tava araçtır. Yazılımda testi kod-
+dan önce yazmak yöntemdir; bunun hangi koşulda daha sağlam kod ürettiğini
+ve hangi projede gereksiz kaldığını tartışmak metodolojidir.
+VTS de soruları ve sırasıyla bir yöntemdir. Neden cevap verilmeyip soru
+sorulduğu ve neden kanıt istendiği ise metodolojisine aittir. Yalnızca yöntemi
+bilen, tarif işlediği sürece ilerler; metodolojiyi bilen, tarif işlemediğinde adımı
+değiştirebilir.
+Mercekler
+Temel felsefi mercekler
+• Ontolojik: Ne var? Kadın, mektup, pencere.
+• Epistemolojik: Nereden biliniyor? “ Üzgün” yorumunun dayanağı nedir?
+• Metodolojik: Hangi yolla ve neden bu yolla bakılıyor?
+• Praksiyolojik: Ne yapılıyor? Yaklaşmak, kapatmak, vazgeçmek.
+• Fenomenolojik: Nasıl görünüyor, bakarken ne yaşanıyor?
+• Hermeneutik: Ne anlama geliyor?
+• Semiyotik: Neyin işareti? Kapalı mektup neyi temsil ediyor?
+• Estetik: Duyulara ne yapıyor? Güzellik, uyum, rahatsızlık.
+• Aksiyolojik: Neye değer veriliyor?
+12
+
+-- 12 of 21 --
+
+• Etik: Doğru olan ne? Kadın resmedilmek istemiş mi, ona böyle bakmak
+uygun mu?
+• Deontolojik: Sonucundan bağımsız olarak ödev ne?
+• Teleolojik: Ne için?
+• Etiyolojik: Kaynağı ne? Kadını pencereye getiren nedir?
+• Mantıksal: C ıkarım geçerli mi? “Dışarı bakıyor, öyleyse üzgün” tutarlı
+mı?
+• Mereolojik: Parça ile bütün nasıl bağlanıyor? El, tek başına ve kadının
+eli olarak farklı görülür.
+• Modal: Ne olabilirdi, ne olmak zorundaydı? Mektup açık olsaydı resim
+nasıl değişirdi?
+• Pragmatik: Yorum neyi değiştiriyor, ne işe yarıyor?
+• Varoluşsal: ˙Insan neyi seçiyor, neyle yüzleşiyor?
+˙Insan ve toplum mercekleri
+• Psikolojik: Kadının ve bakanın zihninde ne oluyor?
+• Sosyolojik: Sınıf, rol ve beklenen duruş ne söylüyor?
+• Tarihsel: Resim hangi zamanın içinden geliyor?
+• Antropolojik: Mektup, yas kıyafeti ya da oturuş hangi kültürün alışkanlığı?
+• Politik: Güç kimde, kim bakıyor, kime bakılıyor?
+• Ekolojik: Kadın, oda ve ışık birbirini nasıl etkiliyor?
+Biçim, anlatı ve düşünme mercekleri
+• Retorik: Resim neye, hangi yolla ikna ediyor?
+• Poetik: Eser nasıl kurulmuş?
+• Morfolojik: C izgi, oran ve şekil bakımından biçimi ne?
+• Topolojik: Ne neyin yanında, içinde ya da dışında? Kadın içeride, baktığı
+yer dışarıdadır.
+• Kronolojik: Olaylar hangi sırayla olmuş?
+• Narratolojik: Hikâyeyi kim anlatıyor, nereden başlatıyor?
+• ˙Ikonografik: Figür ve eşya gelenekte neyi anlatıyor? Zambak saflığı,
+kum saati ölümlülüğü gösterebilir.
+13
+
+-- 13 of 21 --
+
+• Genealojik: Bakış nereden miras kalmış? Pencerede bekleyen neden
+çoğunlukla kadındır? Bu soru biçimi Nietzsche (1887) ve Foucault ile
+anılır.
+• Diyalektik: Hangi zıtlar çarpışıyor? ˙Içerisi ile dışarısı, kalmak ile gitmek.
+• Sibernetik: Geri bildirim nasıl işliyor? Görülen yorumu, yorum da bir
+sonraki görüleni değiştirir.
+Mercekler tek türden değildir. Ontoloji, epistemoloji, etik ve estetik felse-
+fenin ana dallarındandır. Sosyoloji, psikoloji ve antropoloji ayrı bilimlerdir.
+Diyalektik ve genealoji daha çok düşünme yöntemidir.
+Altı temel soru
+Soru Mercekler
+Ne var? Ontolojik, mereolojik, morfolojik
+Nereden biliniyor? Epistemolojik, mantıksal
+Ne anlama geliyor? Hermeneutik, semiyotik, ikonografik
+Neden ve ne için? Etiyolojik, teleolojik, genealojik
+Ne yapılıyor, ne yapılmalı? Praksiyolojik, metodolojik, etik
+Bakana ne oluyor? Fenomenolojik, estetik, psikolojik
+Yolun öğeleri de bu merceklere yerleşir: hedef teleolojik, başlangıcın sebebi
+etiyolojik, yolun kendisi metodolojik, yürümek praksiyolojik, yürürken yaşanan
+fenomenolojiktir.
+Merceklerin karışması
+“Kadın bekliyor” cümlesi, merceğe göre farklı biçimde sınanır:
+• Ontolojik: Oturan bir kadın vardır; beklemek resimde görünmez.
+• Epistemolojik: Beklediği, pencereye bakmasından çıkarılmıştır.
+• Semiyotik: Pencere, dışarıdan gelecek bir şeyin işareti olabilir.
+• Genealojik: Pencerede bekleyen kadın eski bir kalıptır.
+• Fenomenolojik: Bekleme hissi bakana ait olabilir.
+• Etik: Kadına bir hikâye yüklenmektedir; yalnızca hava alıyor olabilir.
+En sık karışan ikili ontolojik ile fenomenolojiktir. “Resim hüzünlü” cümlesi
+resmin bir özelliğini bildirir gibi görünür, oysa çoğu zaman “resim bana hüzünlü
+geliyor” anlamını taşır. Buna “hayır, kadın gülümsüyor” diye karşılık veren kişi
+resimde olanı söyler. ˙Iki taraf da haklı olabilir, çünkü farklı sorulara cevap ver-
+mektedir. Bu nedenle bir cümlenin doğruluğu tartışılmadan önce hangi soruya
+cevap verdiği belirlenmelidir.
+14
+
+-- 14 of 21 --
+
+Tasavvufta ve Kültürde Yol
+Seyr ü sül uk
+Tasavvufta yol merkezı bir kavramdır. Tarikat kelimesi yol anlamına gelir.
+Manevi yolculuğa seyr ü süluk, yolcuya sâlik denir. Yolculuk mekânda değil
+içeride, benlikten Hakk’a doğrudur; ölçüsü mesafe değil, nefsin ne kadar geri
+çekildiğidir.
+Yolun öğesi Tasavvuftaki karşılığı
+Neden Talep; içeriden gelen arama isteği
+Yolcu Sâlik
+Rehber Mürşid
+Durak Makam; tövbe, sabır ve rıza gibi emekle varılan yer
+Yolda gelen his Hâl; çağırmakla gelmeyen, gelip geçen durum
+Engel Nefs
+Varış Fenâ (benliğin erimesi) ve bekâ (Hak ile var olmak)
+Simurg anlatısı
+Attar’ın Mantıku’t-Tayr adlı eserinde kuşlar, padişahları Simurg’u aramak için
+yola çıkar ve yedi vadiden geçer. C oğu yolda kalır. Hedefe otuz kuş ulaşır ve
+karşılarında kendilerini bulur. Anlatı bir kelime oyununa dayanır: Farsça si
+murg “otuz kuş” demektir.
+Burada hedef vardır, ancak yolcu değişmeden görünmez. Kuşlar yola çıkmasaydı
+aradıklarının kendilerinde olduğunu bilemezlerdi. Yol onları yalnızca bir yere
+götürmemiş, görebilecek hâle getirmiştir.
+Dinlerde ve sanatlarda yol
+• ˙Islam: Sırat-ı müstakim “dosdoğru yol”, mezhep “gidilen yol” anlamındadır.
+• Taoizm: Tao yol demektir; bir yere varan yoldan çok, evrenin akışını
+anlatır.
+• Budizm: Sekiz Aşamalı Yol ve iki aşırı uç arasındaki Orta Yol.
+• Hristiyanlık: ˙Isa kendisini yol olarak tanımlar (Yuhanna 14:6). Hac
+yolculuğu da bu gelenekte yer alır.
+• Japon sanatları: Judo, aikido ve çay yolunda (sad¯o) geçen d¯o yol de-
+mektir. Beceri, insanı olgunlaştıran bir yol sayılır.
+Edebiyatta ve günlük dilde yol
+• Odysseia: Eve dönüş yolunu anlatır.
+15
+
+-- 15 of 21 --
+
+• ˙Ilahi Komedya: Dante, hayatının ortasında yolunu kaybetmiş hâlde
+başlar.
+• ˙Ithaka: Kavafis’in şiiri, asıl kazancı varışta değil yolculukta bulur.
+• Uzun ˙Ince Bir Yoldayım: Aşık Veysel hayatı bir yol olarak ele alır.
+• Kahramanın yolculuğu: Campbell (1949), birçok mitte ayrılma, sınanma
+ve değişmiş olarak dönme kalıbını bulur.
+Günlük dildeki “yolun başında olmak”, “yolların ayrılması”, “yoldan çıkmak”,
+“yol yordam” ve “kariyer yolu” ifadeleri aynı metaforu taşır.
+Metaforun yaygınlığının nedeni
+Lakoff ve Johnson’a (1980) göre soyut kavramlar çoğunlukla daha somut ve be-
+densel deneyimler üzerinden anlaşılır. Bir yerden kalkmak, ilerlemek ve varmak
+herkesin bildiği bir deneyimdir. Zaman, hayat ve amaç gözle görülmediği için
+yürüme deneyimiyle düşünülür.
+16
+
+-- 16 of 21 --
+
+S eriat Kelimesi ve Sami Dillerinde Kök
+Suya giden yol
+Arapça şerıa, insanların ve hayvanların su içmeye indiği yer, suya götüren açık
+yol anlamlarını taşır (Lane, 1863–1893). C öl koşullarında suya giden yolu bilmek
+yaşamla, kaybetmek ölümle ilişkilidir. Dinı kullanımda kelime, insanı hayata ve
+kurtuluşa götüren yol olarak okunabilir.
+Kelime Câsiye suresinin 18. ayetinde din işinde izlenecek yol anlamıyla geçer.
+Hukuk kuralları bütünü anlamı sonradan öne çıkmıştır.
+Tasavvufta şeriat herkesin yürüdüğü ana yol, tarikat ondan ayrılan dar yol,
+hakikat ise varılan yer olarak düşünülür. Aynı ilişki su üzerinden de anlatılır:
+şeriat suya giden yolu bilmek, hakikat o suyu içmektir. Bu son benzetmenin
+kaynağı doğrulanmalıdır.
+Kavramın kapsamı
+Günlük dilde şeriat çoğunlukla ceza hukuku ve devlet düzenini çağrıştırır. Klasik
+anlamı daha geniştir ve Allah’ın insan için gösterdiği yolun bütününü kapsar:
+• ˙Ibadet: Namaz, oruç, zekât, hac.
+• Ahlak: Doğruluk, emanet, komşu hakkı.
+• Gündelik ilişkiler: Evlilik, miras, ticaret, borç.
+• Ceza: Suçlar ve karşılıkları. En çok tartışılan, ancak bütünün küçük bir
+bölümünü oluşturan alandır.
+Bu anlamda namaz kılan bir kişi de şeriatın bir parçasını yaşamaktadır.
+Seriat ve fıkıh
+Seriat, ilahi olduğuna inanılan yoldur. Fıkıh, âlimlerin bu yolu anlama çabasıdır;
+insan ürünüdür ve yanılabilir. Hanefi, Safii, Maliki, Hanbeli ve Caferi mezhep-
+lerinin farklı hükümler vermesi bu ayrımla açıklanır.
+Güncel tartışma
+Müslümanlar arasındaki görüşler ana hatlarıyla üç kümede toplanabilir:
+• Devlet hukuku görüşü: Hükümler bugün de kanun olarak uygulan-
+malıdır.
+• Kişisel inanç görüşü: Seriat vicdan ve ibadet alanına aittir, devlet laik
+kalmalıdır.
+• Amaç merkezli görüş: Can, akıl, din, nesil ve malın korunması (makâsıd )
+esastır; hükümler çağa göre yeniden yorumlanabilir.
+17
+
+-- 17 of 21 --
+
+Eleştirenler bedensel cezalara, kadın-erkek eşitliğine ve inanç özgürlüğüne
+dikkat çeker. Savunanlar şeriatın adalet ve toplum düzeni getirdiğini, kötü
+örneklerin şeriatı değil uygulayanları gösterdiğini ileri sürer. Tartışmanın merkezinde
+yolu kimin tarif edeceği ve devletin onu zorunlu kılıp kılamayacağı bulunur.
+S-r-‘ kökü
+Arapça ve ˙Ibranice, Sami dilleri ailesindendir. Bu dillerde kelimeler çoğunlukla
+üç sessiz harften oluşan bir kökten kurulur. Kök anlamın çekirdeğini taşır; araya
+giren sesler ve ekler kelimeyi oluşturur.
+Seriatın kökü ş-r-‘ (şın, ra, ayn) harfleridir. Kökün çevresinde suya girme,
+yol açma ve başlama anlamları bulunur:
+• şera‘a: suya girdi, başladı, kanun koydu
+• şerı‘a: suya giden yol, şeriat
+• şir‘a: yol, yasa (Mâide 48)
+• şâri‘: cadde; kanun koyan
+• meşru‘: şeriata uygun, genişleyen anlamıyla yasaya uygun
+• teşrı‘: yasama
+Meşrutiyet kelimesi meşru ile akraba görünür, ancak “şart” anlamındaki ş-
+r-t kökünden gelir. Meşrutiyet, hükümdarın yetkisinin şarta bağlanmasıdır.
+YHVH ile karşılaştırma
+YHVH, yod, he, vav ve he harflerinden oluşur; Yunanca Tetragrammaton, yani
+“dört harf” adıyla anılır. Bir kök değil, özel isimdir. Yaygın görüş, ismi “olmak”
+anlamındaki h-v-h / h-y-h köküne bağlar. C ıkış 3:14’teki Ehyeh aşer ehyeh
+(“Ben, Ben’im”) ifadesi de bu köktendir. Böylece birinin kökünde yol, diğerinin
+kökünde olmak bulunur.
+Kök ve kalıp
+Kök harfleri verir, kalıp (vezin) kelimenin görevini belirler. Kalıbı bilen kişi,
+ilk kez gördüğü bir kelimenin anlamını tahmin edebilir. Yazmak anlamındaki
+k-t-b kökünden şu kelimeler türer:
+• kâtip: yazan
+• mektup: yazılmış olan
+• kitap: yazılı şey
+• mektep: yazı yazılan yer, okul
+18
+
+-- 18 of 21 --
+
+• kitabe: taş üzerindeki yazı
+Aynı kalıplar başka köklere de uygulanır:
+Görev Kalıp Örnekler
+Yapan fâil kâtip, âlim, hâkim, şâir
+Yapılan mef ’ul mektup, malum, mahkum, meşru
+Yer mef ’al, mef ’il, mef ’ale mektep, mescit, mahkeme
+Alim, malum, ilim, muallim, talim ve malumat kelimelerinin tümü “bilmek”
+anlamındaki ‘-l-m kökünden gelir.
+Türkçeyle karşılaştırma
+Türkçede kök çoğunlukla değişmeden kalır ve sonuna ek alır: göz, gözlük,
+gözlükçü, gözlükçülük. Arapçada ise değişim kökün içinde gerçekleşir.
+Kök veriye, kalıp fonksiyona benzetilebilir:
+fail(k-t-b) = katip
+meful(k-t-b) = mektup
+Benzetmenin sınırı vardır: dil her kök ve kalıp birleşimini kullanmaz, bazı
+kelimelerin anlamı da zamanla kayar.
+19
+
+-- 19 of 21 --
+
+Sonuç
+Bir sonucu değerlendirmenin sağlam yolu, onu kaynağına geri bağlamaktır. Bu
+işlem yazılımda gereksinime, resimde kanıta, kelimede köke dönmek biçimini
+alır. Kaynağına bağlanamayan kod satırı, yorum ya da anlam yanlış olmak
+zorunda değildir, ancak gerekçesi gösterilemez.
+Pratik sonuç, tartışmalarda önce sorunun belirlenmesidir. Resimde olan,
+resimden çıkarılan ve resmin hissettirdiği ayrıldığında birçok görüş ayrılığı çelişki
+olmaktan çıkar.
+C erçevenin sınırları da vardır. Yol metaforu başlangıç, ilerleme ve varış
+varsayar; döngüsel ya da aynı anda gerçekleşen süreçleri eksik anlatabilir. Kökene
+dönmek de tek başına yeterli değildir: bir kelimenin eski anlamı, bugünkü kul-
+lanımını ya da ona ilişkin tartışmayı belirlemez. Seriatın suya giden yol anlamı,
+kavramın güncel hukuki ve siyasi anlamları hakkındaki soruları çözmez.
+Açık kalan soru, yolcunun değişiminin nasıl izlenebileceğidir. Mühendislik
+nesnenin geçirdiği değişimi kaydeder. Görsel okuma ve tasavvuf ise yürüyenin
+de değiştiğini söyler, ancak bu değişimin aynı kesinlikte bir kaydı yoktur.
+Kaynaklar
+• Attar, F. Mantıku’t-Tayr.
+• Berger, J. (1972). Ways of Seeing. BBC ve Penguin.
+• Campbell, J. (1949). The Hero with a Thousand Faces. Pantheon Books.
+• Carse, J. P. (1986). Finite and Infinite Games. Free Press.
+• Gotel, O. ve Finkelstein, A. (1994). An Analysis of the Requirements
+Traceability Problem. Proceedings of the First International Conference
+on Requirements Engineering.
+• Kirsh, D. ve Maglio, P. (1994). On Distinguishing Epistemic from Prag-
+matic Action. Cognitive Science.
+• Kitab-ı Mukaddes. C ıkış 3:14; Yuhanna 14:6.
+• Kur’an-ı Kerim. Mâide 48; Câsiye 18.
+• Lakoff, G. ve Johnson, M. (1980). Metaphors We Live By. University of
+Chicago Press.
+• Lane, E. W. (1863–1893). An Arabic-English Lexicon. Williams and Nor-
+gate.
+• Nietzsche, F. (1887). Zur Genealogie der Moral.
+• Sigelman, B. H. ve diğerleri (2010). Dapper, a Large-Scale Distributed
+Systems Tracing Infrastructure. Google.
+20
+
+-- 20 of 21 --
+
+• Whitehead, A. N. (1929). Process and Reality. Macmillan.
+• Yenawine, P. (2013). Visual Thinking Strategies: Using Art to Deepen
+Learning Across School Disciplines. Harvard Education Press.
+21
+
+-- 21 of 21 --

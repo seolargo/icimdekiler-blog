@@ -1,0 +1,432 @@
+Mühendislik Türleri: Yapan, Anlayan, Yenileyen,
+Bozan
+Ömer Faruk Yavuz
+December 2026
+Özet
+Mühendislik, ihtiyaçtan ürüne giden ve ürünün ömrü bitene kadar süren bir
+süreçtir; test ve doğrulama bu sürecin yalnızca bir halkasıdır. Süreç düz bir
+çizgi izlemez, çünkü test tasarımı, arıza ise gereksinimi değiştirir. Üç halka
+kolayca gözden kaçar: sistemi planlı biçimde kapatmak olan emeklilik, her
+isteği tasarımına ve testine bağlayan izlenebilirlik ve kullananın hata yapacağını
+baştan kabul eden insan faktörü. Tersine mühendislik aynı yolu üründen bil-
+giye doğru yürür; en zor adımı, ürünün göstermediği niyeti bulmaktır. ˙Ileri ve
+tersine mühendislik tek seçenekler değildir; yönüne, amacına, çalışma tarzına
+ve öğrendiği kaynağa göre ayrılan başka mühendislik biçimleri de vardır. Bu
+biçimleri ayıran şey kullanılan teknikten çok, cevaplanan sorudur.
+1
+
+-- 1 of 15 --
+
+Giriş
+Mühendislik çoğu zaman ürünü yapma işiyle özdeşleştirilir. Oysa yapılan şeyin
+gerekli olup olmadığı, doğru çalışıp çalışmadığı, bozulduğunda ne olacağı ve bir
+gün nasıl kaldırılacağı da mühendislik sorularıdır. Yalnızca yapım aşamasına
+bakan bir anlayış, maliyetin ve riskin büyük bölümünü görünmez bırakabilir.
+Gereksinim, sistemin karşılaması beklenen açık ve sınanabilir istektir. Yaşam
+döngüsü (life cycle), sistemin fikir aşamasından kullanım dışı bırakılmasına
+kadar geçen evrelerin bütünüdür. ˙Ileri mühendislik (forward engineering),
+ihtiyaçtan ürüne doğru ilerleyen alışılmış mühendisliktir. Tersine mühendislik
+(reverse engineering), var olan bir ürünü inceleyerek onun yapısına ve tasarımına
+ulaşma işidir.
+Tersine mühendisliğin kopyalamakla aynı şey sayılması yaygın bir yanılgıdır.
+Chikofsky ve Cross (1990), yazılım alanında tersine mühendisliği bir inceleme
+süreci olarak tanımlar; sistemin değiştirilmesi ya da çoğaltılması bu tanımın
+parçası değildir. Kopya üretmek, elde edilen bilginin olası kullanımlarından
+yalnızca biridir.
+Burada mühendislik, makine, inşaat ya da elektrik gibi uzmanlık alanlarına
+göre değil, işin aşamalarına ve yapılış biçimlerine göre ele alınır. Alanlara özgü
+hesap yöntemleri kapsam dışındadır.
+2
+
+-- 2 of 15 --
+
+Mühendislik Sürecinin Başlıkları
+Ne Yapılacağının Belirlenmesi
+• Gereksinim analizi: ˙Ihtiyaç, net isteklere çevrilir. “Sistem hızlı olsun”
+bir ihtiyaçtır; “sayfa iki saniyede açılsın” ise sınanabilir bir gereksinimdir.
+• Fizibilite: ˙Işin yapılabilir olup olmadığına ve yapmaya değip değmediğine
+bakılır.
+• Kısıtlar: Bütçe, süre, ağırlık ve mevzuat gibi aşılamayacak sınırlar belir-
+lenir.
+Nasıl Yapılacağının Belirlenmesi
+• Mimari: Sistem parçalara bölünür ve parçalar arasındaki bağlar kurulur.
+• Tasarım: Her parçanın ayrıntısı belirlenir.
+• Modelleme ve simülasyon: Sistemin davranışı, sistem yapılmadan önce
+hesaplanır.
+• Ödünleşim (trade-off ): Birlikte en iyi hâle getirilemeyen özellikler arasında
+seçim yapılır. Hız, maliyet ve sağlamlık bunun tipik örneğidir.
+• Prototipleme: Fikir, küçük bir örnek üzerinde denenir.
+Yapım
+• Üretim ya da gerçekleştirme: ˙Imalat, inşaat ve kodlama bu adımdadır.
+• Entegrasyon: Parçalar birleştirilir. Tek başına doğru çalışan parçalar
+birbirinden farklı varsayımlar taşıyabildiği için birçok sorun ancak bu
+aşamada görünür.
+Doğruluğun Sınanması
+• Test: Sistem çalıştırılır ve davranışı beklenenle karşılaştırılır.
+• Verification: Ürünün şartnameye uygunluğu, yani doğru yapılıp yapılmadığı
+sorgulanır.
+• Validation: Ürünün gerçek ihtiyacı karşılayıp karşılamadığı, yani doğru
+ürünün yapılıp yapılmadığı sorgulanır (Boehm, 1984).
+• Kalite güvence: Hatayı sonradan bulmak yerine baştan önleyecek süreç
+kurulur.
+• Ölçüm ve kalibrasyon: Ölçü aletleri, değeri daha iyi bilinen refer-
+anslarla karşılaştırılır.
+• Sertifikasyon: Yetkili kurumun onayı alınır.
+3
+
+-- 3 of 15 --
+
+Bozulma ˙Ihtimalinin Ele Alınması
+• Güvenilirlik (reliability): Sistemin ne kadar süre bozulmadan çalışacağı.
+• Emniyet (safety): Sistemin insana ya da çevreye zarar verip vermeyeceği.
+• Güvenlik (security): Birinin sistemi kasten bozup bozamayacağı.
+• Risk analizi: Neyin ters gidebileceği ve etkisinin ne olacağı. Hata Türleri
+ve Etkileri Analizi (Failure Mode and Effects Analysis, FMEA) bu işin
+yaygın yöntemlerindendir.
+• Hata toleransı (fault tolerance): Bir parça bozulsa da sistemin çalışmayı
+sürdürmesi.
+Güvenilirlik ile emniyet aynı şey değildir. Hiç bozulmadan çalışan bir sistem,
+yanlış tasarlanmışsa zarar verebilir; bozulduğunda duran bir sistem ise güvenilir
+olmadığı hâlde emniyetli olabilir (Leveson, 2011).
+Kullanım Dönemi
+• Devreye alma, işletme ve izleme: Sistem çalıştırılır ve durumu takip
+edilir.
+• Bakım: Sistem çalışır durumda tutulur, değişen koşullara uyarlanır.
+• Kök neden analizi: Arızanın görünen belirtisi değil, asıl sebebi bulunur.
+• Emeklilik: Ömrü biten sistem düzenli biçimde kapatılır ya da sökülür.
+Sürecin Tamamına Yayılan Başlıklar
+• Dokümantasyon: Kararların ve yapının yazıya geçirilmesi.
+• Konfigürasyon ve değişiklik yönetimi: Neyin, ne zaman ve neden
+değiştiğinin izlenmesi.
+• ˙Izlenebilirlik: Her gereksinimin tasarımına ve testine bağlanması.
+• Standartlar: Ortak kurallara uyulması.
+• Maliyet ve proje yönetimi: Kaynağın ve sürenin yönetilmesi.
+• ˙Insan faktörü: Kullananın hata yapabileceğinin hesaba katılması.
+• Optimizasyon: Belirli bir ölçüte göre en iyi çözümün aranması.
+• Etik ve çevre: Yapılanın topluma ve doğaya etkisinin gözetilmesi.
+4
+
+-- 4 of 15 --
+
+Döngüsel Yapı
+Başlıklar sırayla yazılsa da süreç düz ilerlemez. Test sonucu tasarımı, sahadaki
+arıza gereksinimi değiştirir. Bütün başlıklar beş soruda toplanabilir:
+1. Ne gereklidir?
+2. Nasıl yapılır?
+3. Doğru yapılmış mıdır?
+4. Bozulursa ne olur?
+5. Nasıl yaşatılır?
+5
+
+-- 5 of 15 --
+
+Emeklilik: Sistemin Planlı Kapatılması
+Tanım
+Emeklilik (retirement ya da decommissioning), ömrü biten bir sistemin planlı
+biçimde kullanımdan çıkarılmasıdır. Sistem yaşam döngüsü standardı ISO/IEC/IEEE
+15288, elden çıkarmayı (disposal ) ayrı bir süreç olarak tanımlar.
+Ayrı bir iş sayılmasının sebebi, çalışmayı bırakan sistemin arkasında bir
+şeyler bırakmasıdır: veri, atık, ona bağlı başka sistemler ve açık kalan erişimler.
+Fiziksel Sistemlerden Örnekler
+• Nükleer santral: Yakıt çıkarılır, radyoaktif parçalar sökülür, saha tem-
+izlenir. ˙Işlem onlarca yıl sürebilir.
+• Petrol platformu: Kuyu kapatılıp mühürlenir, yapı sökülür.
+• Uydu: Atmosfere sokularak yakılır ya da kullanılmayan bir yörüngeye
+çekilir. Yapılmadığında uydu uzay çöpüne dönüşür.
+• Uçak: Sağlam parçaları alınır, kalan malzemenin geri dönüştürülebilen
+kısmı değerlendirilir.
+Yazılımda Emeklilik
+Eski bir servisin kapatılması şu adımlarla yürütülür:
+1. Servisi hâlâ kimin kullandığı bulunur.
+2. Kullananlara kapanış tarihi bildirilir. Bir özelliğin kaldırılacağının önceden
+duyurulmasına deprecation denir.
+3. Kullananlar yeni sisteme taşınır.
+4. Veri taşınır ya da arşivlenir, saklanmaması gereken veri silinir.
+5. Trafiğin sıfıra indiği görüldükten sonra servis kapatılır.
+6. Sunucu, uygulama programlama arayüzü (Application Programming In-
+terface, API) anahtarları, alan adı sistemi (Domain Name System, DNS)
+kaydı ve zamanlanmış işler temizlenir.
+˙Ihmalin Sonuçları
+• Bakımı yapılmayan eski sunucu, saldırgan için giriş noktası olur.
+• Kullanılmayan sistemin maliyeti ödenmeye devam eder.
+• Kullanılmadığı varsayılarak kapatılan bir sistem, ona bağlı olduğu bilin-
+meyen başka bir sistemi çökertebilir.
+Bu nedenle sistemin bir gün nasıl kaldırılacağı, tasarımın başında sorulması
+gereken bir sorudur.
+6
+
+-- 6 of 15 --
+
+˙Izlenebilirlik: Gereksinimden Teste Uzanan Bağ
+Tanım ve Örnek
+˙Izlenebilirlik (traceability), bir gereksinimin yaşamının ileri ve geri yönde takip
+edilebilmesidir (Gotel ve Finkelstein, 1994). Bir isteğin nerede tasarlandığı,
+hangi kodla gerçekleştirildiği ve hangi testle sınandığı bu bağ sayesinde bilinir.
+“Kullanıcı beş kez yanlış şifre girerse hesap kilitlensin” isteği şöyle izlenir:
+Adım Karşılığı
+Gereksinim G-12: Beş yanlış denemede hesap kilitlenir
+Tasarım T-7: Deneme sayacı veritabanında tutulur
+Kod LoginService içindeki kilitleme fonksiyonu
+Test TEST-31: Beş yanlış denemeden sonra altıncı denemede doğru
+şifre de kabul edilmez
+Bu bağın bütün gereksinimler için kurulduğu tabloya izlenebilirlik matrisi
+denir.
+˙Iki Yönlü Okuma
+• ˙Istekten teste: G-12’ye bağlı bir test yoksa gereksinimin sınanmadığı
+anlaşılır. Bu yön eksiği yakalar.
+• Koddan isteğe: Hiçbir isteğe bağlanmayan kod ya gereksizdir ya da
+yazıya geçirilmemiş bir isteği karşılamaktadır. Bu yön fazlayı yakalar.
+Muhasebede belge ile kayıt arasında kurulan bağ aynı mantığa dayanır.
+Kayıttan faturaya gidildiğinde uydurma kayıt, faturadan kayda gidildiğinde ek-
+sik kayıt görülür.
+Değişikliğin Etkisi
+Deneme sınırı beşten üçe indirildiğinde hangi tasarımın, kodun ve testin değişeceği
+matristen görülür. Bağ kurulmamışsa bu bilgi her değişiklikte yeniden aranmak
+zorundadır.
+Uygulama Düzeyi
+Uçak, tıbbi cihaz ve otomotiv gibi emniyetin kritik olduğu alanlarda izlenebilirlik
+standartlarla istenir. Havacılık yazılımında DO-178C bunun örneğidir (RTCA,
+2011). Sıradan yazılımda daha hafif bir uygulama yeterlidir: iş kaydının (ticket)
+numarası commit mesajına, birleştirme isteğine (pull request) ve teste yazılır.
+Böylece yıllar sonra bir kod satırının neden yazıldığı bulunabilir.
+7
+
+-- 7 of 15 --
+
+˙Insan Faktörü: Gerçek Kullanıcıya Göre Tasarım
+Temel Fikir
+˙Insan faktörü (human factors), sistemin kusursuz bir insana göre değil; yoru-
+lan, acele eden, unutan ve yanlış düğmeye basan gerçek insana göre tasarlan-
+masıdır. Birçok kişi aynı hatayı yapıyorsa sorunun kaynağı büyük olasılıkla
+insan değil, tasarımdır (Norman, 2013).
+Uçak Kolları Örneği
+˙Ikinci Dünya Savaşı’nda bazı pilotlar inişten sonra flap yerine iniş takımını
+topluyor, uçak gövdesinin üstüne çöküyordu. ˙Iki kumanda birbirine yakındı ve
+benziyordu. Fitts ve Jones (1947), “pilot hatası” olarak anılan yüzlerce olayı in-
+celeyerek kumandaların karıştırılmasının önemli bir sebep olduğunu göstermiştir.
+Kalıcı çözüm pilotlara daha dikkatli olmalarını söylemek değil, kolları biçimleriyle
+ayırmak olmuştur: iniş takımı kolunun ucuna tekerlek, flap kolunun ucuna kanat
+biçimi verilmiştir. Kol artık bakılmadan, dokunularak tanınabilmiştir.
+Hataya Karşı Önlemler
+Önlemler en güçlüden en zayıfa doğru sıralanır:
+1. Hatayı imkânsız kılmak: Yanlış yönde takılamayan fiş ya da vites park
+konumunda değilken çıkmayan kontak anahtarı.
+2. Hatayı zorlaştırmak: Bir proje silinmeden önce adının yazdırılması.
+3. Hatayı hemen göstermek: Yanlış doldurulan alanın kızarması.
+4. Hatayı geri aldırmak: “Geri al” düğmesi ve çöp kutusu.
+5. Uyarmak ya da eğitmek: Uyarı yazısı ve kılavuz. Kullanıcı çoğu zaman
+okumadan geçtiği için en zayıf önlemdir.
+Hatayı baştan önleyen düzeneklere, Shingo’nun (1986) yaygınlaştırdığı adıyla
+poka-yoke denir.
+Yazılımda Uygulama
+• “Sil” ile “Kaydet” düğmeleri yan yana konmaz.
+• Tarih elle yazdırılmaz, takvimden seçtirilir.
+• Canlı ortamın ekranı test ortamından farklı renkte gösterilir.
+• C ift tıklamada ödeme iki kez alınmaz.
+• Her işlemde “Emin misiniz?” diye sorulmaz; sık görülen uyarı bir süre
+sonra okunmaz.
+8
+
+-- 8 of 15 --
+
+Test ile ˙Ilişkisi
+Test, sistemin doğru çalışıp çalışmadığını sorar. ˙Insan faktörü, insan sistemi
+yanlış kullandığında ne olduğunu sorar. Bu nedenle kullanım denemesi ürünü
+yapan kişiye değil, onu ilk kez gören birine yaptırılmalıdır. Yapan kişi nereye
+basılacağını zaten bildiği için tasarımın belirsizliğini göremez.
+9
+
+-- 9 of 15 --
+
+Tersine Mühendislik
+Yönün Değişmesi
+Tersine mühendislikte elde bitmiş bir ürün vardır. Bulunmaya çalışılan, ürünün
+nasıl çalıştığı ve neden öyle yapıldığıdır.
+˙Ileri mühendislik Tersine mühendislik
+˙Ihtiyaç → tasarım → ürün Ürün → tasarım → ihtiyaç
+“Bu nasıl yapılır?” “Bu nasıl yapılmış?”
+Sonunda ürün çıkar Sonunda bilgi çıkar
+Süreç
+Hazırlık
+• Amaç belirleme: Öğrenilmek istenen şey sınırlandırılır. Her şeyi çözmeye
+çalışan bir inceleme sonuçlanmaz.
+• Yasal sınır: Lisans, patent, telif ve ticari sır koşullarına bakılır. Kurallar
+ülkeye göre değişir.
+• Bilgi toplama: Kılavuz, patent, eski sürüm ve parça numaraları toplanır.
+Dışarıdan inceleme
+• Kara kutu analizi: Ürünün içi açılmadan girdi verilir ve çıktıya bakılır.
+• Arayüz analizi: Neyin nereden girdiği ve nereden çıktığı belirlenir.
+Fiziksel üründe içeriden inceleme
+• Söküm (teardown): Ürün parçalara ayrılır ve her adım kaydedilir.
+• Ölçüm ve üç boyutlu tarama: Parçaların boyutları çıkarılır.
+• Malzeme analizi: Parçanın neyden yapıldığı belirlenir.
+• Devre çıkarma: Devre kartından elektrik şemasına ulaşılır.
+Yazılımda içeriden inceleme
+• Statik analiz: Program çalıştırılmadan incelenir. Makine kodunun as-
+sembly diline çevrilmesine disassembly, daha üst düzey bir dile yaklaştırılmasına
+decompile denir.
+• Dinamik analiz: Program çalışırken hata ayıklayıcı (debugger ), kayıtlar
+(log) ve bellek üzerinden izlenir.
+• Protokol analizi: Sistemlerin birbirine ne gönderdiği çözülür.
+10
+
+-- 10 of 15 --
+
+• Dosya biçimi ve veritabanı çözümlemesi: Verinin nasıl saklandığı
+belirlenir.
+Anlam çıkarma
+• Bileşen ve bağımlılık haritası: Neyin neye bağlı olduğu çizilir.
+• Tasarımın geri çıkarılması (design recovery): Parçalardan mimariye
+ulaşılır.
+• Niyetin bulunması: Bir kararın neden alındığı aranır.
+En zor adım niyetin bulunmasıdır. Ürün nasıl yapıldığını gösterir, neden
+öyle yapıldığını çoğu zaman göstermez. Kodda görülen 30 saniyelik bir bekleme
+süresi okunabilir; bu sürenin ölçüme mi, eski bir arızaya mı yoksa rastgele bir
+seçime mi dayandığı koddan anlaşılamaz.
+Doğrulama
+• Hipotez kurup sınama: Sistem gerçekten düşünüldüğü gibi çalışıyorsa
+belirli bir girdide ne yapması gerektiği öngörülür ve denenir.
+• Yeniden üretme: Model ya da kopya yapılır ve aslıyla karşılaştırılır.
+Kullanım Alanları
+• Dokümantasyon: Kaybolmuş bilgi yeniden yazılır.
+• Yedek parça üretimi: Artık üretilmeyen parça yapılır.
+• Uyumluluk: Eski sistemle konuşabilen yeni bir sistem yazılır.
+• Güvenlik: Açıklar bulunur, zararlı yazılım çözümlenir.
+• Rakip analizi: Rakip ürünün yapısı ve maliyeti anlaşılmaya çalışılır.
+• Yeniden mühendislik: Sistem anlaşıldıktan sonra daha iyisi kurulur.
+Dokümanı bulunmayan eski bir kodu okuyup ne yaptığını anlamaya çalışmak
+da tersine mühendisliktir. ˙Inceleme beş soruda toplanır:
+1. Ne yapıyor?
+2. ˙Içinde ne var?
+3. Parçalar nasıl bağlı?
+4. Neden böyle yapılmış?
+5. Doğru anlaşıldığı nasıl gösterilir?
+11
+
+-- 11 of 15 --
+
+Mühendisliğin Yapılış Biçimleri
+Yönüne Göre
+Tür ˙Işlevi
+˙Ileri mühendislik (forward ) ˙Ihtiyaçtan ürüne gider
+Tersine mühendislik (reverse) Üründen bilgiye gider
+Yeniden mühendislik (reengineering) Var olanı anlar, sonra yeniden kurar
+Gidiş-dönüş mühendisliği (round-trip) Model ile kodu iki yönde uyumlu tutar
+Amacına Göre
+Tür Sorusu
+Değer mühendisliği (value) Aynı işlev daha düşük maliyetle nasıl sağlanır?
+Tutumlu mühendislik (frugal ) En az kaynakla yeten çözüm nedir?
+Güvenilirlik mühendisliği (reliability) Sistem nasıl daha uzun süre bozulmadan
+çalışır?
+Dayanıklılık mühendisliği (resilience) Beklenmedik durumda sistem nasıl uyum
+sağlar ve toparlanır?
+Sağlam tasarım (robust) Koşullar değişse de sistem nasıl aynı çalışır?
+Sürdürülebilir mühendislik C evreye olan yük nasıl azaltılır?
+Değer mühendisliğinin sistemli hâle gelmesi Miles’a (1961), dayanıklılık mühendisliğinin
+ayrı bir alan olarak kurulması Hollnagel, Woods ve Leveson’a (2006), sağlam
+tasarımın yöntemleşmesi Taguchi’nin çalışmalarına dayanır (Phadke, 1989).
+C alışma Tarzına Göre
+Tür Yapılışı
+Sistem mühendisliği Tek tek parçalara değil, bütüne ve
+bağlantılara bakar
+Eşzamanlı mühendislik (concurrent) Tasarım, üretim ve bakım ekipleri baştan bir-
+likte çalışır
+Model tabanlı mühendislik Dağınık belgeler yerine ortak bir model
+üzerinden yürür
+Artımlı ve çevik mühendislik Küçük parça yapılır, denenir, düzeltilir
+Kaos mühendisliği (chaos) Sistem bilerek ve kontrollü biçimde bozulur
+Kaos mühendisliğinin bilinen örneği, Netflix’in çalışan sunucuları rastgele
+kapatan Chaos Monkey aracıdır (Basiri vd., 2016). Sistemin arızaya dayanıp
+dayanmadığı, gerçek bir arıza beklenmeden öğrenilir.
+12
+
+-- 12 of 15 --
+
+Öğrendiği Kaynağa Göre
+Tür Kaynağı
+Adli mühendislik (forensic) C öken bina, düşen uçak ve benzeri
+başarısızlıklar
+Biyomimikri (biomimicry) Doğa; cırt cırt bandın dulavrat otundan esin-
+lenmesi gibi
+Kansei mühendisliği Kullanıcının duygusu; kapanma sesinin
+“sağlam” hissettirmesi gibi
+Biyomimikri terimini Benyus (1997) yaygınlaştırmış, Kansei mühendisliğini
+Nagamachi (1995) kullanıcı duygusunu tasarım özelliklerine çeviren bir yöntem
+olarak geliştirmiştir.
+Adı Benzeyen Kavram: Sosyal Mühendislik
+Bilgi güvenliğinde sosyal mühendislik (social engineering), insanın kandırılarak
+şifre ya da bilgi vermeye yönlendirilmesidir. Adındaki benzerliğe karşın bir ürün
+geliştirme biçimi değildir.
+Karıştırılan Üç Kavram
+Kavram Yaptığı Sistemi değiştirir mi?
+Tersine mühendislik Anlar ve durur Hayır
+Yeniden mühendislik Anlar ve yeniden kurar Evet, işlev de değişebilir
+Refactoring ˙Iç yapıyı düzeltir Evet, dış davranış korunur
+˙Ilk iki kavramın ayrımı Chikofsky ve Cross’un (1990) sınıflandırmasına, refac-
+toring tanımı Fowler’a (1999) dayanır.
+˙Ileri mühendislik yapar, tersine mühendislik anlar, yeniden mühendislik
+yeniler, adli mühendislik neden bozulduğunu bulur, kaos mühendisliği
+bozulmadan önce bozar.
+13
+
+-- 13 of 15 --
+
+Sonuç
+Emeklilik, izlenebilirlik ve insan faktörünün ortak yanı, yokluklarının hemen
+fark edilmemesidir. Eksik bir kapatma planı yıllar sonra, eksik bir bağ ilk büyük
+değişiklikte, eksik bir insan faktörü çalışması ilk yorgun kullanıcıda görünür. Bu
+nedenle maliyetleri baştan, faydaları sonradan ortaya çıkar ve ilk vazgeçilen işler
+olma eğilimi taşırlar.
+˙Ileri ve tersine mühendislik birbirini tamamlar. ˙Ileri yönde yazılmayan her
+gerekçe, ileride tersine mühendislikle aranacak bir niyete dönüşür. ˙Izlenebilirlik
+ve dokümantasyon bu açıdan, gelecekteki tersine mühendislik ihtiyacını azaltan
+bir yatırımdır.
+Sınıflandırmanın sınırları vardır. Türler birbirini dışlamaz; bir ekip aynı
+projede sistem mühendisliği, değer mühendisliği ve kaos mühendisliği uygulaya-
+bilir. Terimlerin kapsamı da alana göre değişir: yeniden mühendislik yazılımda
+ve iş süreçlerinde farklı anlamlar taşır. Hataya karşı önlem sıralaması genel bir
+eğilimi gösterir, her durumda geçerli kesin bir ölçü değildir.
+Açık kalan soru, izlenebilirliğin ve dokümantasyonun hangi noktada fay-
+dasından pahalıya geldiğidir. Emniyetin kritik olduğu alanlarda cevabı standart-
+lar verir; öteki alanlarda karar, sistemin ne kadar yaşayacağına ve yanılmanın
+bedeline bağlıdır.
+Kaynaklar
+• Basiri, A. vd. (2016). Chaos Engineering. IEEE Software.
+• Benyus, J. M. (1997). Biomimicry: Innovation Inspired by Nature. William
+Morrow.
+• Boehm, B. W. (1984). Verifying and Validating Software Requirements
+and Design Specifications. IEEE Software.
+• Chikofsky, E. J. ve Cross, J. H. (1990). Reverse Engineering and Design
+Recovery: A Taxonomy. IEEE Software.
+• Fitts, P. M. ve Jones, R. E. (1947). Analysis of Factors Contributing
+to 460 “Pilot-Error” Experiences in Operating Aircraft Controls. Aero
+Medical Laboratory.
+• Fowler, M. (1999). Refactoring: Improving the Design of Existing Code.
+Addison-Wesley.
+• Gotel, O. ve Finkelstein, A. (1994). An Analysis of the Requirements
+Traceability Problem. International Conference on Requirements Engi-
+neering.
+• Hollnagel, E., Woods, D. D. ve Leveson, N. (2006). Resilience Engineer-
+ing: Concepts and Precepts. Ashgate.
+14
+
+-- 14 of 15 --
+
+• ISO/IEC/IEEE 15288. Systems and Software Engineering: System Life
+Cycle Processes.
+• Leveson, N. (2011). Engineering a Safer World. MIT Press.
+• Miles, L. D. (1961). Techniques of Value Analysis and Engineering. McGraw-
+Hill.
+• Nagamachi, M. (1995). Kansei Engineering: A New Ergonomic Consumer-
+Oriented Technology for Product Development. International Journal of
+Industrial Ergonomics.
+• Norman, D. A. (2013). The Design of Everyday Things. Basic Books.
+• Phadke, M. S. (1989). Quality Engineering Using Robust Design. Prentice
+Hall.
+• RTCA (2011). DO-178C : Software Considerations in Airborne Systems
+and Equipment Certification.
+• Shingo, S. (1986). Zero Quality Control: Source Inspection and the Poka-
+Yoke System. Productivity Press.
+15
+
+-- 15 of 15 --
