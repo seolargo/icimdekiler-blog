@@ -15,6 +15,7 @@ import YapayZeka from './pages/YapayZeka.jsx'
 import Ask from './pages/Ask.jsx'
 import AskPost from './pages/AskPost.jsx'
 import Sor from './pages/Sor.jsx'
+import Resimler from './pages/Resimler.jsx'
 import { LanguageProvider } from './i18n.jsx'
 import './styles.css'
 
@@ -49,6 +50,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="insan/:slug" element={<AskPost section="insan" key="insan-post" />} />
             <Route path="kitaplar" element={<Ask section="kitaplar" key="kitaplar" />} />
             <Route path="kitaplar/:slug" element={<AskPost section="kitaplar" key="kitaplar-post" />} />
+            <Route path="resimler" element={<Resimler />} />
             <Route path="sor" element={<Sor />} />
             <Route path="post/:slug" element={<Post />} />
           </Route>

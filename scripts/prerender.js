@@ -82,6 +82,7 @@ function header(active) {
     tab(base + 'kitaplar', 'Kitaplar', 'kitaplar') +
     tab(base + 'insan', 'İnsan', 'insan') +
     tab(base + 'ask', 'Aşk', 'ask') +
+    tab(base + 'resimler', 'Resimler', 'resimler') +
     `</nav>` +
     `<main class="site-main">`
 }
@@ -346,6 +347,41 @@ const recBody =
     : `<p class="muted rec-empty">Yakında — önerilen isimler ve siteleri burada paylaşılacak.</p>`) +
   footer()
 write('oneriler', renderPage({ head: recHead, bodyHtml: recBody }))
+
+// --- RESİMLER SEKMESİ (galeri) ----------------------------------------------
+// public/resimler.json + public/resimler/<file>; src/pages/Resimler.jsx ile eşit.
+const paintings = existsSync(join(dist, 'resimler.json'))
+  ? JSON.parse(readFileSync(join(dist, 'resimler.json'), 'utf8')).filter((it) => it && it.file)
+  : []
+const galIntro = 'Bir salonun duvarı gibi: her resim kendi çerçevesinde, altında künyesiyle.'
+const galItem = (it) => {
+  const meta = [it.year, it.medium].filter(Boolean).join(' · ')
+  return (
+    `<li class="gal-item"><span class="gal-open">` +
+    `<span class="gal-frame"><img src="${escAttr(base + 'resimler/' + encodeURIComponent(it.file))}" alt="${escAttr(it.title || '')}" loading="lazy" /></span>` +
+    `<span class="gal-label"><span class="gal-title">${esc(it.title || '')}</span>` +
+    `${meta ? `<span class="gal-meta">${esc(meta)}</span>` : ''}</span></span></li>`
+  )
+}
+const galHead = buildHead({
+  title: 'Resimler',
+  description: galIntro,
+  canonical: `${SITE_URL}${base}resimler`,
+  type: 'website',
+  image: '/profile.jpeg',
+})
+galHead.extra += '\n    ' + ASK_FONTS
+const galBody =
+  header('resimler') +
+  `<div class="gallery"><header class="gal-head"><p class="gal-eyebrow">Galeri</p>` +
+  `<h1 class="gal-name">Resimler</h1><p class="gal-intro">${esc(galIntro)}</p></header>` +
+  (paintings.length
+    ? `<ul class="gal-wall">${paintings.map(galItem).join('')}</ul>`
+    : `<div class="gal-empty"><div class="gal-empty-frame" aria-hidden="true"></div>` +
+      `<p class="gal-status">Salon hazırlanıyor — ilk resimler yakında asılacak.</p></div>`) +
+  `</div>` +
+  footer()
+write('resimler', renderPage({ head: galHead, bodyHtml: galBody }))
 
 
 // --- PROJELER SEKMESİ --------------------------------------------------------
@@ -630,6 +666,7 @@ const urls = [
   { loc: `${SITE_URL}${base}duvarlar` },
   { loc: `${SITE_URL}${base}kod-duvarlari` },
   { loc: `${SITE_URL}${base}kavramlar` },
+  { loc: `${SITE_URL}${base}resimler` },
   { loc: `${SITE_URL}${base}yapay-zeka` },
   ...SECTIONS.flatMap((sec) => [
     { loc: `${SITE_URL}${base}${sec.key}` },

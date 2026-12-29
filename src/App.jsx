@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLang } from './i18n.jsx'
 import AuthorPortrait from './AuthorPortrait.jsx'
 import AskAI from './AskAI.jsx'
@@ -43,8 +44,37 @@ function LangSwitch() {
   )
 }
 
+// Sekme şeridi tek satır ve kaydırma çubuğu gizli: orta genişlikteki pencerede
+// sondaki sekmeler taşar. Etkin sekmeyi görünür alana getir, fare tekerini de
+// şeritte yatay kaydırmaya çevir.
+function useNavStrip() {
+  const ref = useRef(null)
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const nav = ref.current
+    const active = nav?.querySelector('.nav-tab.active')
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return
+    const r = active.getBoundingClientRect(), n = nav.getBoundingClientRect()
+    if (r.left < n.left || r.right > n.right) nav.scrollLeft += r.left - n.left - (n.width - r.width) / 2
+  }, [pathname])
+  useEffect(() => {
+    const nav = ref.current
+    if (!nav) return
+    const onWheel = (e) => {
+      if (nav.scrollWidth <= nav.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+      const before = nav.scrollLeft
+      nav.scrollLeft += e.deltaY
+      if (nav.scrollLeft !== before) e.preventDefault()
+    }
+    nav.addEventListener('wheel', onWheel, { passive: false })
+    return () => nav.removeEventListener('wheel', onWheel)
+  }, [])
+  return ref
+}
+
 export default function App() {
   const { t } = useLang()
+  const navRef = useNavStrip()
   return (
     <div className="site">
       <LangSwitch />
@@ -67,7 +97,7 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="site-nav" aria-label={t('sections')}>
+      <nav className="site-nav" aria-label={t('sections')} ref={navRef}>
         <NavLink to="/" end className="nav-tab">
           {t('writings')}
         </NavLink>
@@ -100,6 +130,9 @@ export default function App() {
         </NavLink>
         <NavLink to="/ask" className="nav-tab">
           {t('love')}
+        </NavLink>
+        <NavLink to="/resimler" className="nav-tab">
+          {t('paintings')}
         </NavLink>
       </nav>
 
