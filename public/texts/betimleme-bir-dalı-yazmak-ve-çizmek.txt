@@ -1,0 +1,1177 @@
+Betimleme: Bir Dalı Yazmak ve C izmek
+Ömer Faruk Yavuz
+December 2026
+Özet
+Bir manzarayı yazıyla anlatmanın genel adı betimleme ya da tasvirdir; resme
+en çok yaklaşan türleri pitoresk betimleme ve şaseidir. Canlı bir betimleme
+her şeyi saymaz, nesneyi benzerlerinden ayıran birkaç ayrıntıyı seçer. C izim
+ile yazı birbirinin yerini tutmaz: çizim biçime, yazı zamana, sese ve eksik
+olana baktırır. ˙Inovasyon da benzer biçimde işler; çoğunlukla eski parçaların
+yeni dizilişinden, daha seyrek olarak yeni bir kavramdan doğar. Tasarımda
+hangi ölçütten başlandığı sonucu belirler, çünkü ilk ölçüt amaç olur, ötekiler
+sınıra dönüşür. Bir nesneyi yapmadan önce zihinde, bilgisayarda ya da makette
+sınamak simülasyondur. Teknik çizim bu sürecin son halkasıdır: bir nesne
+hakkında sorulan soruların, başkasının soru sormadan üretebileceği biçimde
+kâğıda geçirilmiş cevabıdır.
+1
+
+-- 1 of 38 --
+
+Giriş
+Bakmak ile görmek aynı şey değildir. Göz bir dalın bütün ayrıntılarını alır, fakat
+zihin “dal” adını koyduğu anda bakmayı bırakıp hazır bir dal imgesine geçer.
+Betimleme, çizim ve tasarım bu hazır imgeyi kırmanın üç ayrı yoludur.
+Yaygın kabul, çizim yeteneği olmayanın görsel yaratıcılığının da olmadığıdır.
+Oysa yaratıcılık elin becerisinden çok neyin görüldüğüne ve neyin seçildiğine
+bağlıdır. El becerisi sonradan öğrenilebilir.
+Notta üç kavram sürekli kullanılır:
+• Betimleme: Bir nesneyi, yeri ya da olayı okurun zihninde canlandıracak
+biçimde sözcüklerle anlatmak.
+• Sablon (template): Boşlukları olan hazır kalıp. Nereye bakılacağını hatırlatır,
+bakmanın yerini tutmaz.
+• Simülasyon: Bir şeyi gerçekten yapmadan önce, belirli bir ortamda belirli
+bir değişiklik altında ne olacağını sınamak.
+Tek bir dal, bir kupa ve bir şemsiye bütün konu boyunca örnek olarak kul-
+lanılmıştır. Örnek çizimlerdeki ölçüler varsayımdır; gerçek bir üründen alınmamıştır.
+2
+
+-- 2 of 38 --
+
+Manzarayı Yazıyla Anlatmak
+Temel Terimler
+• Betimleme (tasvir): Genel ad. Manzara için manzara tasviri ya da
+doğa betimlemesi denir.
+• Pitoresk betimleme: Manzarayı tablo gibi, sözcüklerle resim yaparcasına
+yazmak. Türk edebiyatında Servetifünun şiirinde, özellikle Tevfik Fikret
+ve Cenap Sahabettin’de görülür.
+• ˙Izlenimsel betimleme: Manzarayı kişide bıraktığı duyguyla anlatmak.
+• Açıklayıcı betimleme: Manzarayı duygu katmadan, olduğu gibi anlat-
+mak.
+• Ekfrasis (ekphrasis): Manzarayı değil, bir resmi ya da sanat eserini yazıyla
+anlatmak. Manzara betimlemesiyle sık karıştırılır.
+Yakın Kavramlar
+• Peyzaj yazısı: Manzara resminin (peyzaj) yazıdaki karşılığı.
+• Pastoral: Doğayı, kırı ve köy hayatını konu alan edebiyat, özellikle şiir.
+• Doğa yazını (nature writing): Doğa gözlemini kişisel düşünceyle birleştiren
+düzyazı. En bilinen örneği Walden’dır (Thoreau, 1854).
+• Topografya: Retorikte bir yerin ayrıntılı betimlenmesi.
+• Hipotipoz: Bir şeyi göz önünde canlanacak kadar diri anlatmak.
+• Enargeia: Bu canlılığın Antik Yunan’daki adı.
+• ˙Imgeleme (imagery): Görme, ses, koku gibi duyulara seslenen sözcüklerle
+anlatmak.
+• Ut pictura poesis: “Siir resim gibidir.” Horatius’un Ars Poetica’sında
+geçer; şiir ile resim arasındaki bağı anlatır.
+• Sasei: Japoncada yaşamdan eskiz. Masaoka Siki bu ilkeyi resimden alıp
+haikuya taşımıştır. Manzaranın, çizilmek yerine olduğu gibi yazıyla eskizi
+çıkarılır.
+3
+
+-- 3 of 38 --
+
+Bir Dalı Görmek ve Yazmak
+C izmek ile Anlatmak Arasındaki Fark
+C izim dalın şeklini verir: nerede kıvrıldığını, nerede inceldiğini. Bakan hepsini
+bir anda görür. Yazı ise zamanı, sesi, dokunuşu ve dalın başından geçeni taşır;
+okur dalı yazarın seçtiği sırayla görür. Aynı dal üç ayrı biçimde yazılabilir:
+• Bilgi: “Ağacın kuru bir dalı vardı.” Doğrudur, fakat göz bir şey görmez.
+• C izer gibi: “Dal gövdeden kalın çıkıyor, ortada dirsek gibi kırılıyor,
+ucunda üç ince çatala ayrılıyor.”
+• Yazar gibi: “Serçe kalktı, dal bir süre daha sallandı.”
+Üçüncü cümlede dalın şekli hiç yoktur, ama dal görünür. ˙Inceliği de anlaşılır,
+çünkü bir serçe onu sallayabilmektedir. Yazı bir ayrıntı verir, gerisini okur
+tamamlar. Bu yüzden bütün dal değil, onu öteki dallardan ayıran tek şey aranır:
+kırık yeri, üstündeki damla, rüzgârda çıkardığı ses.
+Gerçek Gibi Bir Betimleme
+Dal, gövdeden bilek kalınlığında çıkıyor. Kabuğu gri, boydan boya
+çatlamış; parmağını sürsen takılır. Yarısına gelince aşağı bükülüyor,
+sonra vazgeçmiş gibi yeniden yukarı dönüyor. Büküldüğü yerin altı
+yosunlu, ıslak. Uca doğru inceliyor, kalem kadar, sonra kibrit kadar.
+En uçta tek bir yaprak kalmış, kenarları kahverengi, içe kıvrık. Yaprağın
+ucunda bir damla var. Büyüyor, uzuyor, düşüyor. Dal belli belirsiz
+yukarı kalkıyor.
+Metni canlı yapan beş özellik vardır:
+• Tek yön: Göz gövdeden uca gider, zıplamaz. Okur dalı takip ederek
+kurar.
+• Tanıdık ölçü: “Kalın” yerine bilek, “ince” yerine kibrit. Bunların boyunu
+herkes bilir.
+• Dokunma: Parmağın kabuğa takılması, okuru bakmaktan dokunmaya
+geçirir.
+• Kusur: Bükülme, yosun, tek yaprak. Kusursuz dal herhangi bir daldır;
+kusurlu dal belirli bir daldır.
+• Küçük hareket: Damla düşünce dalın kalkması, dalın ağırlığını duyurur.
+En etkilisi harekettir: duran şey resim gibi kalır, kımıldayan şey gerçek olur.
+“Güzel”, “hüzünlü”, “yalnız” gibi sözcükler kullanılmamıştır; tek yaprağı gören
+okur duyguyu kendisi bulur.
+4
+
+-- 4 of 38 --
+
+C izmeden Ayrıntılı Görmek
+C izmenin gözü keskinleştirmesi elden değil, yavaşlatıp soru sordurmasından
+gelir. Aynı sorular kalemsiz de sorulabilir:
+1. Kenarı takip etmek: Göz dalın kenarında karınca hızıyla, atlamadan
+ilerler. Ressamların kontur çalışmasının kalemsiz hâlidir.
+2. Adı unutmak: “Dal” yerine çizgi, leke, çatlak, gölge aranır.
+3. Boşluklara bakmak: Dalların arasındaki gökyüzü parçalarının şekli,
+dalın gerçek biçimini daha net verir.
+4. Kıyaslamak: Hangi uç daha koyu, hangi çatal daha uzun?
+5. Yaklaşmak, dokunmak, yer değiştirmek: Kabuk ellenir, alttan bakılır,
+ışık önce arkaya sonra karşıya alınır.
+6. Göz kapalı anlatmak: Dal akıldan sayılır, sonra göz açılıp bakılır.
+Hatırlanmayan yer görülmemiş yerdir. En öğretici adım budur.
+Tek dala beş dakika bakılması önerilir. ˙Ilk dakikada her şey görülmüş sanılır;
+böcek yolu, kapanmış eski bir kırık, tomurcuk gibi ayrıntılar ondan sonra gelir.
+Betimleme Sablonu
+Nesne ˙Için Temel Sablon
+NE: (tek kelime)
+NEREDEN: (bakışın başladığı yer)
+NEREYE: (bakışın bittiği yer)
+B_IC_IM: nerede kalın, ince, bükük?
+ÖLCÜ: neyin boyunda? (bilek, kalem, kibrit)
+RENK / ISIK: en koyu yeri, en açık yeri?
+DOKU: dokunulsa ne hissedilir?
+SES / KOKU: varsa
+KUSUR: benzerlerinden ayıran tek şey?
+HAREKET: ne kımıldıyor, sonra ne oluyor?
+Yazıya dökme sırası şöyledir:
+1. Giriş: Nereden ve ölçü.
+2. Yol: Biçim, doku, renk.
+3. Durak: Kusur.
+4. Son: Hareket.
+Boş cümle kalıbı:
+5
+
+-- 5 of 38 --
+
+[Nesne], [başladığı yer]den [ölçü] kalınlığında çıkıyor. [Doku]; dokun-
+san [his]. [Yer]e gelince [biçim değişiyor]. Orada [kusur] var. Uçta
+[son ayrıntı]. [Küçük hareket]. [Hareketin sonucu].
+Doldurulmuş hâli:
+Dal, gövdeden bilek kalınlığında çıkıyor. Kabuğu çatlak; dokun-
+san parmağın takılır. Ortasına gelince aşağı bükülüyor. Orada eski
+bir kırığın izi var. Uçta tek yaprak. Damla düşüyor. Dal hafifçe
+kalkıyor.
+Bütün maddeler doldurulur, fakat hepsi yazılmaz. En güçlü dört beş satır
+seçilir; kusur ve hareket mutlaka kalır. Manzarada başlangıç yakındaki bir şey,
+bitiş ufuk olur.
+Bakan, C evre, Zaman ve Dil
+BAKAN
+NEREDE: uzak, yakın, altında, pencereden?
+NE ZAMAN: saat, mevsim, hava
+_ILK GÖRÜLEN: göz önce nereye gitti?
+SONRA: ikinci bakışta ne fark edildi?
+CEVRE
+ARKASINDA: gökyüzü, duvar, başka dallar?
+YANINDA: ona değen, konan, gölge yapan ne?
+BOSLUK: olması beklenip de olmayan ne?
+ZAMAN
+ÖNCE: başından ne geçmiş, izi nerede?
+S_IMD_I: şu an ne oluyor?
+SONRA: birazdan ne olacak?
+D_IL
+BENZETME: en fazla bir tane
+F_I_IL: "var", "duruyor" yerine ne yapıyor?
+S_IL: güzel, hüzünlü, muhteşem
+En çok iş gören üç madde şunlardır:
+• Boşluk: “Dalda yuva var” sıradandır. “Yuva duruyor, kuş yok” bir
+hikâyedir.
+• Önce: Geçmiş söylenmez, izi gösterilir. “Eskiden salıncak asılıydı” yerine
+“Kabukta iki ip izi var.”
+• Fiil: “Dalda kar var” yerine “Kar dalı aşağı bastırıyor.”
+Kısa hâli beş kelimedir: nereden, ölçü, kusur, boşluk, hareket.
+6
+
+-- 6 of 38 --
+
+Sablonun Sınırı ve Kullanım Sırası
+Sablon doldurmaya dalan kişi nesneye değil listeye bakar. Yirmi beş maddeyi
+sırayla işaretlerken dalın ucundan düşen damla kaçar. Dansta adım saymak
+buna benzer: sayarken müzik duyulmaz, adım oturunca sayma bırakılır. Sablon
+kullanmak sorun değildir, öğrenirken gereklidir; sorun şablonda kalmaktır. O
+zaman her metin birbirine benzer.
+Başlangıç için sıra şudur:
+1. Bakmak: Bir iki dakika, listesiz.
+2. Sablon: Görülenler tek tek kelimelerle not alınır, boş kalan madde için
+yeniden bakılır.
+3. Yazmak: Sablon kapatılır, en güçlü dört beş not cümle yapılır.
+Alışkanlık oturduktan sonra şablon en sona kayar ve yalnızca atlananı denetler.
+Aynı dala sabah, akşam ve yağmurda bakıp üç metin yazmak, yeni bir şablondan
+daha öğreticidir.
+Karalama, ˙Iyi C izim ve Yazı
+C izim Yapmamanın Kaybı
+• Görülmeyeni fark etme: Yazıda bilinmeyen yer atlanabilir; çizimde
+kalem durur ve yeniden bakmak gerekir.
+• Biçim hafızası: C izilen şey daha iyi hatırlanır. Buna çizim etkisi (draw-
+ing effect) denir ve çizim yeteneğine belirgin biçimde bağlı değildir (Wammes,
+Meade ve Fernandes, 2016).
+• Sözcüğü olmayan şeyler: Bir kıvrımın tam hâli “hafif bükük” ifadesine
+sığmaz.
+• Elle düşünmek: Karalarken akılda olmayan bir şey kâğıtta belirir.
+• Hızlı anlatmak: Bazı şeyler üç çizgiyle, yazıda bir paragrafla anlatılır.
+Yaratıcılık, iyi bakmak ve anlatmak ise çizime bağlı değildir. Kaybın çoğu,
+günde iki dakikalık çirkin bir karalamayla geri alınır, çünkü kazanç resmin
+güzelliğinden değil bakma zorunluluğundan gelir.
+C irkin Karalama ile ˙Iyi C izim
+• Oran: Karalamada uç, gövde kadar kalın olabilir. ˙Iyi çizimde boylar
+birbirini tutar.
+• Bilinen ve görülen: Karalamada zihindeki hazır dal, iyi çizimde karşıdaki
+dal çıkar.
+7
+
+-- 7 of 38 --
+
+• C izgi: Karalamada her çizgi aynı kalınlıkta ve kararsızdır; iyi çizimde
+kalınlaşır, incelir.
+• Ton: Karalamada yalnızca kenar vardır, dal yassı kalır. ˙Iyi çizimde açık
+ve koyu dalı yuvarlatır.
+• Seçim: Acemi her şeyi aynı güçte çizer, usta bir yeri belirginleştirir.
+Karalama yapana hizmet eder, iyi çizim bakana. C irkin ile kötü de aynı
+değildir: eğri büğrü ama dalın büküldüğü yeri yakalayan karalama iyidir; tertemiz
+ama herhangi bir dala benzeyen çizim bir şey söylemez. ˙Ilk düzelecek şey
+orandır; kalem uzatılıp parçalar birbiriyle ölçülür.
+Hangisi Daha Sağlam
+C izim biçimi öğrenmekte üstündür, çünkü bükülmenin yerine karar vermeye zor-
+lar. Yazı zamanı, sesi ve yokluğu taşımakta üstündür. Yazının tuzağı, hiç bak-
+madan da “yaşlı, yorgun bir dal” gibi güzel bir cümle kurulabilmesidir; şablon
+bunu önler.
+˙Ikisi birlikte beş dakikalık bir alıştırma olur: bir dakika bakılır, iki dakika
+yalnızca yön ve biçim karalanır, iki dakika karalamaya sığmayan yazılır. Karala-
+manın üstüne okla “burası ıslak”, “kuş buradan kalktı” gibi notlar düşülebilir;
+Leonardo’nun defterlerinde de çizim ile yazı yan yanadır. Tek koşul bunun nes-
+nenin karşısında yapılmasıdır.
+Yapay zekâ ile görsel üretimi en sona konur. Başa konursa ortalama bir
+manzara çıkar. Önce yazılırsa, üretilen resimde yanlış çıkan yer çoğu zaman
+yazıda eksik bırakılan yeri gösterir.
+8
+
+-- 8 of 38 --
+
+Resmin Dili
+Biçim, Form, Sablon, ˙Içerik
+• Biçim (shape): Dış şekil. Resimde düz, iki boyutlu dış hattır.
+• Form: Günlük dilde biçimle eş anlamlıdır, ayrıca doldurulan kâğıt an-
+lamına gelir. Resimde hacim demektir. Felsefede ise bir şeyi o şey yapan
+düzendir.
+• Sablon: Boşlukları olan kalıp.
+• ˙Içerik: Ne anlatıldığı. Biçim ise nasıl anlatıldığıdır. “Damla düştü, dal
+kalktı” ile “Damlanın düşmesiyle dal yukarı kalktı” aynı içerik, iki ayrı
+biçimdir.
+Öğeler
+• C izgi: Yön ve kenar. Titrek çizgi yaşlı dal, düz çizgi genç sürgün gibi
+durur.
+• Biçim: Güneşe karşı siyah görünen dal yalnızca biçimdir.
+• Form: Dalın yassı şerit değil, silindir gibi görünmesi.
+• Ton (valör): Açıklık ve koyuluk. Biçimi forma çevirir.
+• Renk: Dal ışıkta sıcak gri, gölgede morumsu, yosunda yeşil olabilir.
+• Doku: Kabuk çatlakları en çok ışıkla gölgenin birleştiği yerde görünür.
+• Mekân (espas): Öndeki dal koyu ve net, arkadaki soluk ve bulanıktır.
+• Negatif boşluk: Dalların arasındaki gökyüzü parçaları.
+• Kompozisyon: Köşeden çapraz giren dal hareketli, ortada yatay duran
+dal sakin görünür.
+C izim sırası yönü gösteren tek çizgi, biçim, ton, form ve en son dokudur.
+Yeni başlayanlar dokudan başladığı için dal yassı kalır.
+˙Ilkeler
+• Denge: Bir yana ağır basan dalı öbür yanda bir yaprak, leke ya da boşluk
+tutar.
+• Kontrast: Göz önce farkın en büyük olduğu yere gider.
+• Vurgu: Resmin baktırmak istediği tek yer.
+• Ritim: C atalların tekrarı. Eşit aralık dalı tarağa benzetir, düzensizlik
+canlandırır.
+9
+
+-- 9 of 38 --
+
+• Oran: Dalın çatallarına ve kâğıda göre büyüklüğü.
+• Hareket: Gözün izlediği yol.
+• Birlik: Hepsinin aynı elden çıkmış gibi durması.
+Dala özgü iki kural vardır. Dal çatallandıkça incelir. C atalların toplam kesit
+alanı da yaklaşık olarak geldikleri dalın kesit alanına eşittir; bu gözlem Leonardo
+da Vinci’ye aittir.
+Resim ile yazı şablonu arasında örtüşme vardır: vurgu kusura, negatif boşluk
+boşluğa, hareket de bakışın başlangıç ve bitişine karşılık gelir.
+Işık, Bakış ve El
+Işığın Parçaları
+• Parlak nokta: Işığın en sert vurduğu yer.
+• Ara ton: Dalın kendi rengi.
+• Öz gölge: Dalın ışık almayan yanı.
+• Yansıyan ışık: Gölgenin kenarında çevreden dönen hafif aydınlık.
+• Düşen gölge: Dalın başka bir yüzeye bıraktığı gölge.
+Bakış
+• Kısalım (rakursi): Bakana doğru uzanan dal kısa ve kalın görünür;
+çizmesi en zor yerdir.
+• Üst üste binme: Öndeki dal arkadakini keser, derinlik doğar.
+• Kenar: Keskin kenar öne çıkar, yumuşak kenar geri çekilir.
+• Kadraj: Dalın neresinin kâğıt dışında bırakıldığı.
+El
+• Jest: Dalın genel hareketini birkaç saniyede tek hamleyle yakalamak.
+• C izgi ağırlığı: Gölgede kalın, ışıkta ince çizgi.
+• Tarama: Yan yana çizgilerle ton yapmak.
+• Malzeme: Kurşun kalem ayrıntıya, füzen lekeye, mürekkep tek hamleye
+uygundur.
+• Üslup: Van Gogh ağacı kıvrım kıvrım, Mondrian giderek yatay ve dikey
+çizgilerle işlemiştir. Mondrian’ın ağaç resimleri sırayla izlendiğinde dalın
+soyuta dönüşümü görülür.
+Başlamak için jest, biçim ve ton yeterlidir.
+10
+
+-- 10 of 38 --
+
+Renk ve Anlam
+• Tür, doygunluk, sıcaklık: Rengin hangi renk olduğu, canlılığı ve sıcaklığı.
+Sıcak renk öne gelir, soğuk renk geri gider; ışık sıcaksa gölge çoğu zaman
+soğuk görünür.
+• Komşuluk: Aynı gri dal, turuncu göğün önünde mavimsi durur.
+• Motif : Resimde tekrar eden öğe.
+• Simge: Kuru dal ölümü, tomurcuk başlangıcı, zeytin dalı barışı çağrıştırır.
+• Atmosfer: Sis, ışık ve rengin birlikte kurduğu hava.
+• Soyutlama: Daldan ne kadarının atıldığı. En uçta tek bir çizgi kalır, o
+hâlâ daldır.
+Bütün kavramlar tek soruya bağlanır: Ne bırakılıyor, ne atılıyor?
+Kavram Listesi Görmeyi Sağlar mı
+Liste görmeyi değil, fark etmeyi sağlar. Negatif boşluk kavramı öğrenilmeden
+önce de dalların arasında gökyüzü vardır, ama ona bakılmaz. Müzikte de bongo,
+ayırt edilmeden önce şarkının içinde kaybolur. Listenin iki sınırı vardır: kavram-
+ları ezbere bilen kişi nesneye hiç bakmamış olabilir ve listede adı olmayan şey
+kaçabilir. Kavram el feneri gibidir; tutulan yeri aydınlatır, bakan yine insandır.
+11
+
+-- 11 of 38 --
+
+Bir Dilden Ötekine Geçiş
+Resim ve Sözcük
+Resim sözcüğe, sözcük resme dönebilir; ancak her dönüşte bir şey kaybolur, bir
+şey eklenir.
+• Resimden sözcüğe: Ekfrasis. Homeros’un ˙Ilyada’da Akhilleus’un kalkanını
+anlatması en eski örneklerdendir. Resim her şeyi aynı anda gösterir, yazı
+sıraya koymak zorundadır; bu sıra yazarın bakışını ekler.
+• Sözcükten resme: ˙Illüstrasyon. Yazının boş bıraktığını ressam doldurur.
+Yaprağın hangi yöne baktığı söylenmemişse buna çizen karar verir; on
+ressam aynı cümleden on ayrı dal çıkarır.
+Sekil, renk, ışık ve yer kolay geçer. Yazıdan resme ses, koku, zaman ve
+“vazgeçmiş gibi” türünden benzetmeler zor geçer. Resimden yazıya rengin tam
+tonu, çizginin tam kıvrımı ve hepsini bir anda görme hissi zor geçer.
+˙Ikisi bazen birleşir. Kaligramda sözcükler anlattıkları şeyin şeklini alır;
+Apollinaire yağmur şiirini yukarıdan aşağı akan harflerle dizmiştir. Hat sanatında
+da yazıyla çizilmiş kuşlar ve gemiler vardır.
+Aynı Sözcükler, Farklı Resimler
+Aynı sözcüklerden sınırsız sayıda resim çıkar. Sözcük geniş, resim dardır: “bükük
+dal” binlerce dala uyar, çizen birini seçer. Ayrıca herkesin zihnindeki dal başkadır;
+biri zeytin dalı, öteki karlı çam dalı görür. Sözcük eklendikçe resimler yaklaşır
+(“dal”, “bükük dal”, “ucunda tek yaprak kalmış bükük dal”), ama hiçbir zaman
+tek resme inmez.
+Öteki Geçişler
+Bir eseri başka bir sanatın diline çevirmek göstergelerarası çeviri (intersemiotic
+translation) olarak adlandırılır (Jakobson, 1959). Alanın genel adı medyum-
+lararasılıktır.
+• Resimden müziğe: Musorgski, Bir Sergiden Tablolar ’da Hartmann’ın
+resimlerini piyanoya taşımıştır.
+• Siirden müziğe: Debussy, Bir Faunun Öğleden Sonrasına Prelüd ’ü Mal-
+larm´e’nin şiirinden yazmıştır.
+• Doğadan müziğe: Vivaldi’nin Dört Mevsim’inde kuş, fırtına ve havlayan
+köpek duyulur.
+• Müzikten resme: Kandinsky resimlerine “kompozisyon” ve “doğaçlama”
+adını vermiştir.
+• Müzikten harekete: Dans. Ritim adıma, vurgu bedene geçer.
+12
+
+-- 12 of 38 --
+
+• Hareketten işarete: Labanotasyon, dansı kâğıda yazma sistemidir.
+• Yazıdan filme: Roman uyarlaması. ˙Iç ses gider, yüz ve ışık gelir.
+• Sayıdan sese: Sonifikasyon. Deprem ya da yıldız verisi dinlenir.
+• Sesten görüntüye: Spektrogram. Kuş ötüşü resim gibi görülür.
+• Yazıdan görüntüye: Yapay zekâ ile görsel üretimi.
+Bazı insanlarda geçiş kendiliğinden olur; sesi renk olarak görür ya da harfi
+renkli algılarlar. Buna sinestezi denir. Bütün geçişlerde taşınan şey ritim,
+gerilim, yoğunluk ve yöndür. Kalından inceye gidiş resimde incelen çizgi, yazıda
+kısalan cümle, müzikte sönen ses, dansta parmak ucunda biten kol olur.
+13
+
+-- 13 of 38 --
+
+˙Inovasyonun Kaynağı
+Eski Parçaların Yeni Dizilişi
+Schumpeter (1934) inovasyonu yeni birleşimler olarak tanımlar. Parçalar çoğunlukla
+eskidir, diziliş yenidir:
+• Matbaa: Baskı presi, mürekkep ve metal işçiliği vardı; Gutenberg bunları
+birleştirip geliştirdi.
+• Tekerlekli bavul: ˙Iki parça da çok eskiydi, yaygın birleşimi 1970’leri
+buldu.
+• iPhone: Dokunmatik ekran, internet ve telefon ayrı ayrı vardı.
+Boşluk burada da iş görür. “˙Insanlar bavulu zor taşıyor” cümlesinden biri
+hamalı, biri hafif kumaşı, biri tekerleği düşünür. Resimden ayrılan iki yön vardır.
+˙Inovasyon işe yaramak zorundadır; yeni birleşimlerin çoğu elenir. Ayrıca bazen
+yeni bir kavram gerekir: transistör eski parçaların dizilişinden ibaret değildi,
+arkasında yeni bir fizik bilgisi vardı. Eski sözcüklerle yeni cümle kurmak sık,
+yeni sözcük bulmak seyrektir; ancak yeni sözcük arkasından yüzlerce yeni cümle
+getirir.
+Yeni Kavram Nasıl Bulunur
+• Uymayana takılmak: Röntgen, 1895’te uzaktaki bir ekranın parladığını
+gördü, açıklayamadı, üstüne gitti ve bilinmediği için “X ışını” dedi. Ondan
+önce de bu ışınları üretenler olmuş, bazılarının fotoğraf plakaları kararmış,
+ama peşine düşülmemişti.
+• Yeni aletle bakmak: Hooke (1665) mikroskopla mantarda küçük odacıklar
+gördü ve bunlara hücre dedi.
+• Ödünç almak: “Hücre” keşiş odası demekti; bilgisayardaki “virüs” biy-
+olojiden geldi.
+• Bir derdin peşinden gitmek: Bell Laboratuvarları kırılgan ve ısınan
+vakum tüpünün yerine bir şey arıyordu; transistör bu arayıştan çıktı.
+• Adsız olanı adlandırmak: “Ghostlamak” eski bir davranışa verilen yeni
+addır.
+Ortak sıra şudur: bakmak, uymayanı fark etmek, geçiştirmemek, ad koymak,
+başkasının da kullanıp kullanamadığını denemek. En zoru geçiştirmemektir;
+insan uymayan şeyi hata sayıp geçme eğilimindedir.
+14
+
+-- 14 of 38 --
+
+Dalda Tuhaflık
+• Marsesans: Kuruyan yaprakların kışın dökülmemesi. Meşede sık görülür.
+• ˙Inoskülasyon: Sürtünen iki dalın kaynaşıp tek dal olması.
+• Cadı süpürgesi: Bir noktadan fışkıran sık dallar. Mantar, böcek ya da
+başka bir etken yol açabilir; uzaktan kuş yuvası sanılır.
+• Taç utangaçlığı: Komşu ağaç tepelerinin birbirine değmemesi. Nedeni
+tam bilinmemektedir.
+• Bayrak ağaç: Rüzgârın bir yandaki sürgünleri kurutmasıyla dalların tek
+yana uzanması.
+• Ur ve mazı: Daldaki şişlikler. Mazı, böceğin yumurta bıraktığı yerde
+oluşur.
+• Teli yutmuş dal: Eskiden bağlanan telin üstüne kabuğun büyümesi.
+Yerleşik bir Türkçe adı saptanmamıştır; “tel yutan dal” önerilebilir.
+Tuhaflığı yakalayan soru şudur: Bu dal, düz bir daldan nerede ayrılıyor?
+Yazıda nesneyi canlandıran kusur ile bilimde soruyu başlatan aykırılık aynı
+yerdir.
+15
+
+-- 15 of 38 --
+
+Tasarım Nasıl C ıkar
+Fütüristik Tasarımın Hamleleri
+• Yeni malzeme: Panton sandalyesinin tek parça, ayaksız kıvrımını plastik
+mümkün kılmıştır.
+• Başka alandan almak: Eames çifti savaş sırasında yaralılar için kontr-
+plak bacak ateli yapmış, aynı bükme bilgisi sandalyelerine geçmiştir.
+• Bir şeyi atmak: Dört ayağı olmayan sandalye, tuşu olmayan telefon.
+Gelecek hissi çoğu zaman eksiltmeden gelir.
+• Doğaya bakmak: Dalın çatallanması kolonlarda ve masa ayaklarında
+kullanılır.
+• Bilgisayara aratmak: Üretken tasarımda (generative design) yük, malzeme
+ve sınırlar girilir, yazılım yüzlerce biçim dener. Sonuç kemiğe benzer,
+çünkü malzeme yalnızca yükün geçtiği yerde kalır.
+Süreç dert, çok sayıda karalama, seçme, kaba maket, deneme, düzeltme
+ve üretimden oluşur. Parlak son hâl en son adımdır; çöpe giden karalamalar
+görünmez. Raymond Loewy’nin MAYA ilkesi (most advanced yet acceptable)
+sınırı çizer: en ileri, ama hâlâ kabul edilebilir. ˙Iyi fütüristik sandalye tuhaftır,
+fakat nereye oturulacağı anlaşılır.
+Saçma Görünen Ama Rahat Koltuk
+Rahatlık ile görünüş ayrı şeylerdir. Beden koltuğun neye benzediğini değil,
+nereden desteklendiğini hisseder. Gereken azdır: ağırlık yayılmalı, bel boşlukta
+kalmamalı, oturak dizin arkasını sıkmamalı, ayak yere basmalı ve pozisyon
+değiştirilebilmelidir. Tasarımcı tuhaflığı bedenin değmediği yerde yapar: ayakta,
+arkada, dış kabukta.
+1. ˙Içeriden dışarı: Önce rahat oturuş köpük maketle bulunur, rahatsız eden
+yer kesilir, sonra kabuk çizilir.
+2. Soruyu değiştirerek: “Koltuk nasıl olmalı” yerine “beden nasıl rahat
+eder” diye sorulur.
+˙Ikincinin örneği 1968’de ˙Italya’da “Sacco” adıyla çıkan armut koltuktur.
+Ayağı, sırtı ve belli bir biçimi yoktur; oturanın biçimini alır.
+Olmayanı C izmek: Uçan Araba
+Ortada olmayan bir şey için çizim, görmeye değil olmayanı görünür yapmaya
+yarar.
+• Soru sordurur: Pervane nerede, kapı nereye açılıyor, inişte yayaya çarpar
+mı?
+16
+
+-- 16 of 38 --
+
+• Hızlı denetir: On araç bir saatte karalanır; birini yapmak yıllar sürer.
+• Ortak resim kurar: Mühendis, yatırımcı ve tasarımcı aynı şeye bakar.
+• ˙Inandırır: Syd Mead’in Blade Runner için çizdiği araçlar uçmuyordu,
+ama zihinlerdeki uçan araba resmini etkiledi.
+Yetenek burada birikmiş biçimlerdir: yusufçuk kanadı, balık gövdesi, mo-
+tosiklet duruşu. Tasarımcı bunları birleştirir. Kâğıtta her şey uçar; ağırlığı,
+bataryayı ve gürültüyü hesap gösterir. Denenen gerçek araçlar bu yüzden büyük
+bir drone’a ya da küçük bir uçağa benzer.
+Uygulama: Boğulmayı Önleyen “Nilüfer”
+1. Bakmak: Soru can yeleğinin nasıl olacağı değil, boğulan bedene ne olduğudur.
+Boğulma çoğu zaman sessizdir; kişi bağıramaz, el sallayamaz. Tek dert,
+kişi hiçbir şey yapamazken ağız ve burnun suyun üstünde kalmasıdır.
+2. Uymayanı bulmak: Can yeleği işe yarar, ama kaba ve sıcak olduğu için
+takılmaz.
+3. Eski parçaları toplamak: Balığın yüzme kesesi (gazla yükselmek), araba
+hava yastığı (gerekene kadar görünmemek), nilüfer yaprağı (suya yayılıp
+batmamak).
+4. Karalamak ve elemek: Bilezik kolu kaldırır, yüzü değil. Kemer beli
+kaldırır, yüz suya dönebilir. Yaka başı tutar; yaka kalır.
+5. Tasarlamak: Kuruyken boyunda ince, mat bir halkadır. Ağız belli bir
+süre su altında kalırsa kendiliğinden açılır. Ense arkasında ve göğüste
+yaprak yaprak şişer, kişiyi sırtüstü çevirir. Ardından turuncu yanıp söner
+ve cankurtarana konum yollar.
+6. Fizikle düzeltmek: Boynu sıkmamalı, dalışta boşuna açılmamalı, baygın
+birini gerçekten çevirebilmelidir. En zoru sonuncusudur; göğüs parçası
+büyüyebilir ve kolye zarifliği azalabilir.
+Suya değince şişen can yelekleri zaten vardır; şişen yaka ve boğulma algılayan
+giyilebilir cihazlar üzerine de çalışılmaktadır. Buradaki yeni yan, ürünün in-
+sanın çıkarmak istemeyeceği bir şeye dönüştürülmesidir. Fikir denenmemiştir
+ve denenmeden can güvenliği için kullanılamaz.
+Kullanılan Yöntemler
+1. Soruyu yeniden kurmak (reframing): Yelekten bedene geçmek.
+2. ˙Ilk ilkeler: Derdi tek cümleye indirmek.
+17
+
+-- 17 of 38 --
+
+3. C elişkiyi bulmak (TRIZ): Yelek kaldırmak için büyük, takılmak için
+küçük olmalıdır. C özüm zamana bölmektir: kuruyken küçük, tehlikede
+büyük.
+4. Benzetme ve biyomimikri: Bu işi başka kim yapıyor?
+5. Eleyerek seçmek: Her seçeneği tek ölçüte vurmak.
+6. Ön otopsi (premortem): Fikrin nerede patlayacağını baştan sormak.
+En verimlisi çelişkidir. Beş soruluk kısa hâli şudur: Dert ne? C elişki nerede?
+Bunu başka kim çözmüş? Hangisi elenir? Nerede patlar?
+Yöntemlerin Kökeni
+Bu diziliş resmı bir adı olan tek bir yöntem değildir; parçaları ise bilinir.
+• TRIZ: Genrih Altşuller 1940’lardan başlayarak patentleri incelemiş, tekrar
+eden çözüm kalıplarını 40 ilkede toplamıştır (Altshuller, 1984).
+• Tasarım odaklı düşünme (design thinking): IDEO ve Stanford ile
+yayılmıştır. Gerçek insanlarla konuşmayı ve maketi denemeyi içerir; Nilüfer
+örneğinde bu iki adım eksiktir. Eldeki sonuç bu yüzden inovasyon değil,
+onun ilk yarısı olan fikirdir.
+• ˙Ilk ilkeler: Kökü Aristoteles’e gider.
+• Biyomimikri: Benyus (1997) ile yaygınlaşmıştır.
+• Ön otopsi: Klein (2007).
+Sürece Giren ˙Insanlar
+• Derdi bilenler: Kullanıcı; cankurtaran ve acil tıp doktoru gibi alan uz-
+manları; araştırmacı.
+• Yapanlar: Endüstriyel tasarımcı, malzemeci ve maketçi, yazılımcı, üretimci.
+• Durduranlar: Test ve güvenlik uzmanı, belgelendirme kuruluşu, hukukçu.
+• Yayanlar: Ürün yöneticisi, pazarlama ve satış, ilk büyük alıcı (otel,
+yüzme okulu, sahil belediyesi), bakım ve servis.
+• Parayı koyan: Yatırımcı.
+En çok unutulanlar durduranlar ile ilk alıcıdır. Birincisi geç gelirse tasarım
+baştan yapılır; ikincisi gelmezse ürün rafta kalır. ˙Ilk maket için üç rol yeter:
+derdi bilen, yapan ve bozmaya çalışan. Yapan ile bozan ayrı kişiler olmalıdır.
+18
+
+-- 18 of 38 --
+
+Uygulamada Yöntemler
+Savunma Sanayii
+• Skunk Works: Lockheed’in küçük ekibi, 1943’te XP-80’in ilk örneğini
+143 günde yapmıştır.
+• DARPA: 1958’de kurulmuştur; internetin atası ARPANET buradan çıkmıştır.
+Fikirler ne yapılmak istendiğini, bugün nasıl yapıldığını ve riskini soran
+Heilmeier sorularıyla elenir.
+• Kırmızı takım (red team): Bir grup düşman gibi düşünüp planı çökertmeye
+çalışır.
+• Biyomimikri: DARPA’nın Z-Man projesi geko ayağından yola çıkarak
+insanı cam duvara tırmandırmıştır.
+• Hacking for Defense: Stanford’da 2016’da başlayan derste öğrenciler
+gerçek savunma sorunlarını sahadaki insanlarla görüşerek çalışır.
+• TRIZ: Altşuller patentlerle Sovyet donanmasında çalışırken ilgilenmeye
+başlamış, yöntem sonradan havacılık ve savunma şirketlerinde kullanılmıştır.
+Soruyu yeniden kurmanın çarpıcı bir örneği de savaştandır. Dönen uçaklardaki
+kurşun delikleri güçlendirilmek istenmiş, Abraham Wald ise deliğin olmadığı yer-
+lere bakılmasını göstermiştir, çünkü oradan vurulanlar geri dönememiştir (Wald,
+1943). Savunmada deneme pahalı, hata ölümcül, alıcı çoğunlukla tektir; fikir
+hızlı çıksa da sahaya inişi yıllar sürebilir.
+Endüstriyel Tasarımcılar
+Her gün kullanıcıyı izler, soruyu yeniden kurar, çok sayıda karalama ve maket
+yapar, görsel pano (moodboard ) toplar ve tasarım eleştirisi yaparlar. TRIZ daha
+çok mühendislerin, ön otopsi proje yöneticilerinin aracıdır; biyomimikri projeye
+göre kullanılır. ˙Işin öbür yarısı renk, malzeme ve yüzey (CMF: color, material,
+finish), ergonomi, üretime uygunluk ve marka dilidir. Süreç düzgün ilerlemez;
+müşteri fikir değiştirir, bütçe kesilir, başa dönülür. ˙Işlerin çoğu yeni icat değil,
+var olanı iyileştirmektir. Yöntem fikri vermez, tıkanınca çıkış gösterir.
+Elon Musk Örneği
+Musk, roketin fiyatı yerine malzemesini hesaplayıp malzemenin fiyatın yaklaşık
+yüzde ikisi olduğunu bulduğunu anlatır. Fabrikalarında kullandığı beş adım
+şunlardır (Isaacson, 2023): şartı sorgulamak, silmek, sadeleştirmek, hızlandırmak,
+en son otomatikleştirmek. Model 3 üretiminde sırayı ters uyguladığını ve robot-
+ların bir kısmını söktürdüğünü kendisi aktarır.
+Bakmaktan değil fizik ve maliyetten başlaması, elemeyi kâğıtta değil gerçek
+denemelerle yapması ve uzun kullanıcı dinlemesini öne çıkarmaması ayrılan
+yönleridir. Bu işler binlerce mühendisle yapılmaktadır; yöntem tek başına yet-
+mez, para, zaman ve başarısızlığı karşılama gücü de gerekir.
+19
+
+-- 19 of 38 --
+
+Başlangıç Noktası ve Öncelik
+Nereden Başlanabilir
+• Kendi derdinden: Dyson, süpürgesi emiş gücünü kaybettiği için binlerce
+deneme sonunda torbasız süpürgeyi yapmıştır.
+• Eldeki teknolojiden: 3M’deki zayıf yapıştırıcı yıllar sonra Post-it olmuştur.
+• Hatadan: Fleming’in kabına küf bulaşmış, çevresindeki bakteriler ölmüştür
+(Fleming, 1929).
+• Kısıttan: Elektrik yoksa, bütçe onda birse ne olur?
+• Uçtaki kullanıcıdan: OXO’nun kalın saplı soyacağı eli ağrıyan biri için
+düşünülmüş, herkesçe benimsenmiştir.
+• ˙Insanların uydurduğu çözümden: Kapıya sıkıştırılmış karton, kabloya
+sarılmış bant karşılanmamış bir derdi gösterir.
+• Sondan: Bitmiş hâl hayal edilip geriye yürünür. Amazon’da basın bülteni
+üründen önce yazılır.
+• Tersinden: Bunun en kötüsü nasıl yapılır diye sorulup cevaplar çevrilir.
+• Değişimden: Yeni yasa, ucuzlayan parça, yeni alışkanlık.
+En sağlamı kendi derdi ile uydurma çözümlerdir, çünkü derdin gerçekliği
+baştan bellidir. En risklisi eldeki teknolojidir; isteyen çıkmayabilir. Bütün
+yollar aynı soruya varır: Bu gerçekten kimin derdi?
+Tek Kelimelik Başlangıçlar
+Kelime Sorusu
+Görsel Neye benziyor?
+Fizik Mümkün mü?
+Maliyet Kaça çıkar?
+˙Ihtiyaç Kimin derdi?
+˙Işlev Ne iş görecek?
+Malzeme Neyden yapılacak?
+Teknoloji Elde ne var?
+Doğa Doğa bunu nasıl çözmüş?
+Kullanım Nasıl tutulur, nasıl takılır?
+Duygu Ne hissettirecek?
+Güvenlik Nerede zarar verir?
+Pazar Kim satın alır?
+Kısıt Ne yok?
+Hata Ne ters gitti?
+Zaman Neden şimdi?
+En temel beşi ihtiyaç, işlev, fizik, maliyet ve görseldir.
+20
+
+-- 20 of 38 --
+
+˙Ilk Kelime Neden Sonucu Belirler
+Aynı sandalye maliyetten başlanınca plastik bahçe sandalyesi, görselden başlanınca
+Panton sandalyesi, kullanımdan başlanınca ofis koltuğu olur.
+• Maliyet: En ucuz nasıl oturtulur? Tek kalıp, tek malzeme, üst üste
+dizilebilirlik.
+• Görsel: Tek çizgi gibi duran sandalye olur mu? Biçim sabittir, malzeme
+ona uydurulur; seri üretim yolunu bulmak yıllar almıştır.
+• Kullanım: Sekiz saat oturanın beli ne ister? Ayarlanan sırt, tekerlek,
+dönen oturak; pahalılığa razı gelinir.
+˙Ilk karar sonrakileri de daraltır: plastik seçilince ahşabın yolları kapanır.
+Yine de ilk kelime tek başına kader değildir. ˙Iyi tasarımcı birinden başlar,
+ötekilerden geri dönüp bakar. Eames çifti kontrplak sandalyelerinde ucuzluğu,
+rahatlığı ve biçimi birlikte aramıştır.
+Optimizasyondan Başlamak
+Optimizasyon sıfırdan başlayamaz; iyileştirilecek bir şey ve bir ölçü ister. Sonuç
+yeni bir sandalye değil, var olanın en iyi hâlidir. Gio Ponti geleneksel Chi-
+avari sandalyesini hafifleterek 1957’de yaklaşık 1,7 kilogramlık Superleggera’yı
+yapmıştır; sandalye hâlâ dört ayaklıdır.
+Kazancı güvenli ve ölçülebilir olmasıdır. ˙Iki tuzağı vardır. Birincisi yerel
+maksimumdur: bulunulan tepenin en üstüne çıkılır, yandaki daha yüksek tepe
+görülmez. Mum ne kadar iyileştirilirse iyileştirilsin ampul çıkmaz. ˙Ikincisi, hiç
+olmaması gereken şeyi mükemmelleştirmektir; kimsenin çağırmadığı bir fonksiy-
+onu hızlandırmak gibi. Üretken tasarım istisnadır, çünkü orada hazır bir san-
+dalye yoktur, biçimi optimizasyon bulur. Genel sıra önce doğru tepeyi bulmak,
+sonra tepesine çıkmaktır.
+Patron Kelimenin Soyut Anlamı
+Patron olan ölçüt, çatışma çıktığında kazanan ölçüttür. Üç iş görür: soruyu
+belirler, “iyi” kelimesinin anlamını belirler ve ötekileri şarta dönüştürür. “Güzel
+olsun” yerine “bu paraya olabildiği kadar güzel olsun” denir.
+Biri amaç olur, gerisi sınır olur.
+Matematikteki karşılığı amaç fonksiyonu ve kısıtlardır. Buradan iki sonuç
+çıkar. Patron her zaman vardır; seçilmezse alışkanlık, bütçe ya da en çok bağıran
+seçer. Gerçek patron da söylenen değil, vazgeçilmeyendir: “önce güvenlik” diyen
+bir firma para sıkışınca güvenlikten kesiyorsa patron maliyettir. Ayırt eden soru
+şudur: Sıkışınca neyden vazgeçilmiyor?
+Aynı düşünce basamak basamak soyutlanabilir:
+21
+
+-- 21 of 38 --
+
+1. Öncelik, sonucu belirler.
+2. Aynı parçalar, farklı sıra, farklı bütün.
+3. Bir şeyi o şey yapan, parçaları ve onların düzenidir.
+Son cümlenin “içindekiler değil, sırası” biçimi fazla keskindir: camdan ne
+kadar iyi dizilirse dizilsin çekiç olmaz.
+22
+
+-- 22 of 38 --
+
+Felsefeye Varan Sorular
+Parça ve Düzen Hangi Alanın Sorusudur
+Kökü metafiziktedir. Aristoteles (Metafizik, VII. Kitap, 17. bölüm) “ba” hecesinin
+yalnızca b ile a olmadığını, onları birleştiren bir düzen bulunduğunu söyler; bu
+düzen formdur. Aynı fikir başka alanlarda da vardır:
+• Yapısalcılık: Bir sözcüğün değeri öteki sözcüklerle ilişkisinden gelir (Saus-
+sure, 1916).
+• Gestalt psikolojisi: Bütün, parçaların toplamından başkadır. Melodi
+başka tondan çalınınca notalar değişir, melodi kalır.
+• Sistem teorisi: Davranışı parçalar kadar bağlar belirler.
+• Kimya: Etil alkol ile dimetil eter aynı atomlardan, aynı sayıda oluşur;
+dizilişleri farklı olduğu için biri sıvı alkol, öteki gazdır. Bunlara izomer
+denir.
+• Matematik: Kombinatorik dizilişleri sayar, kategori teorisi ilişkilere bakar.
+“ Öncelik sonucu belirler” cümlesi ise karar teorisi ve ekonomideki tercih
+sıralamasına aittir.
+Neden Hep Felsefeye C ıkılır
+Soyutlamak ayrıntı atmaktır; ata ata geriye “bir şeyi o şey yapan ne” sorusu
+kalır. Tarihsel bir neden de vardır: fizik, psikoloji ve ekonomi bir zamanlar felse-
+fenin içindeydi. ˙Ingilizce Vikipedi’de her maddenin ilk bağlantısı izlendiğinde
+maddelerin büyük çoğunluğunun Felsefe sayfasına varması aynı yapıyı gösterir,
+çünkü ilk cümle “bu, şunun bir türüdür” der.
+Yukarı çıkmanın bedeli vardır: bir cümle ne kadar çok şeye uyarsa tek bir şey
+hakkında o kadar az söyler. “Neden” ve “soyutla” yukarı, “nasıl” ve “mesela”
+aşağı götürür.
+Soyut Kavramı Somutlaştırmak
+• Örnek bulmak: Öz zor bir kavramdır, bıçağı bıçak yapanın kesmesi
+olduğu kolaydır; sapı değişse de bıçaktır.
+• Nesneye çevirmek: Bilinçdışı bodrumdur; evin altındadır, ışığı kapalıdır,
+ama yukarıdaki sesler oradan gelir.
+• Sahneye koymak: Platon gerçeklik ile görünüş yerine mağarayı ve du-
+vardaki gölgeleri anlatmıştır.
+• C ıkarıp bakmak: Zaman olmasa damla düşemez, havada kalır.
+• Karşıtını koymak: Özgürlük bulanıktır, kilitli kapı nettir.
+23
+
+-- 23 of 38 --
+
+• Günlük hayattan bulmak: Kavramın o gün nerede yaşandığını sormak.
+Form ve madde için hamur ve kalıp örneği kullanılabilir: aynı hamur yıldız
+kalıbında yıldız, kalp kalıbında kalp olur. Her benzetme bir yerde bozulur;
+kalıp hamurun dışındadır, Aristoteles’te form şeyin içindedir. Bozulduğu yer
+bulunduğunda kavram asıl o zaman anlaşılır.
+Felsefeciler Nasıl C alışır
+Düşünce deneyi yalnızca anlatmaya değil, bir fikri sınamaya yarar. Tramvay
+problemi “en çok kişiye iyi gelen doğrudur” ilkesini sıkıştırmak için kurulmuştur.
+Günlük iş şu hareketlerden oluşur:
+• Aynı sanılan iki şeyi ayırmak.
+• Tanım koyup ona uymayan örnek aramak.
+• Adım adım gerekçelendirmek.
+• Karşı görüşün en güçlü hâlini kurup cevap vermek.
+• Metinleri satır satır okumak.
+Üslup kişiden kişiye değişir: Platon diyalog yazar, Spinoza tanım ve ispatla
+ilerler, Nietzsche kısa ve vurucu parçalar yazar, Wittgenstein sözcüklerin günlük
+kullanımına bakar.
+Felsefe Yolları
+• Sokratik sorgulama: Soru sorarak kişiye kendi çelişkisini buldurmak.
+• Süphe: Descartes’ın yolu; şüphe edilebilen her şeyi atmak.
+• Saçmaya indirgeme: Fikri doğru sayıp sonuna kadar götürmek.
+• Diyalektik: Görüş ile karşıtının çatışmasından yeni görüş; Hegel’le anılır.
+• Fenomenoloji: Husserl’in yolu; açıklamayı bırakıp şeyin nasıl göründüğünü
+anlatmak. Dala adını unutarak bakmak buna yakındır.
+• Hermeneutik: Parçayı bütünle, bütünü parçayla yorumlamak.
+• Soykütük: Nietzsche ve Foucault; buna ne zaman ve neden inanılmaya
+başlandığını sormak.
+• Yapısöküm: Derrida; metnin kendini nerede bozduğunu göstermek.
+• Mantıkla yazmak: Cümleyi sembole çevirip sonucun gerçekten çıkıp
+çıkmadığını denetlemek.
+• Pragmatizm: Fikir doğruysa hayatta neyin değişeceğini sormak.
+24
+
+-- 24 of 38 --
+
+• Aşkınsal yol: Kant; bir şeyin mümkün olması için önce ne olması gerektiğini
+sormak.
+• Occam’ın usturası: Eşit açıklamalardan az varsayım isteyeni seçmek.
+• Yanlışlama: Popper (1959); bunu neyin çürüteceğini sormak.
+• Dil çözümlemesi: Bazı sorunların dilin oyunu olduğunu göstermek.
+• Düşünsel denge: Rawls (1971); kural ile sezgiyi uyuşana kadar karşılıklı
+düzeltmek.
+• Kavram mühendisliği: Sözcüğün ne demesi gerektiğini sormak.
+• Deneysel felsefe: Sezgileri insanlara sorarak ölçmek.
+• Karşılaştırma: Soruyu başka geleneğe götürmek. Batı benin ne olduğunu,
+Budizm benin var olup olmadığını sorar.
+• Aporia: Cevapsız kalmak, ama bilmediğini bilmek.
+• Paradoks: Zenon’un oku; sağlam sanılan kavramı çatlatmak.
+• Aforizma: Fikri tek cümleye sıkıştırmak.
+• Yaşayarak denemek: Seneca’nın ara ara yoksul gibi yaşama öğüdü.
+• Koan: Zen’de mantıkla çözülmeyen soru; “Tek elin sesi nedir?”
+Hepsi dört harekete iner: ayırmak, sınamak, kökünü aramak, başka yerden
+bakmak. Akılda tutulacak üç soru şunlardır: Ne demek isteniyor? Neden doğru
+olsun? Bunu ne bozar? Bu liste kapalı değildir, çünkü felsefenin nasıl yapılacağı
+da felsefenin sorusudur.
+Dal Üzerinde Deneme
+“Dal, ağacın gövdeden çıkan parçasıdır” tanımı, yere düşen dalda zorlanır.
+“Gövdeden çıkmış olan parçadır” denirse, saksıda kök salan dal sorun olur.
+Kök salınca ona ağaç denebilir, çünkü dal bir bütünün parçası olmak demektir;
+maddesi aynı kalmış, yeri değişmiştir. Aşılanan dal bu tanımı da sallar: bir
+bütünün parçasıdır, ama o bütün kendi ağacı değildir.
+Bu sorular metafiziğe aittir:
+• Kesilen dal hâlâ dal mı: parça ve bütün, yani mereoloji.
+• Kök salınca aynı şey mi: değişim içinde kimlik, yani Theseus’un gemisi.
+• Dal nerede biter: sınır ve belirsizlik; kum yığını paradoksunun yakınıdır.
+Aynı dala biyolog genetik kopya, dilbilimci fidan diye bakar; felsefeci “aynı
+şey olmak ne demektir” diye sorar. Bütün bilgiler toplandığında soru hâlâ du-
+ruyorsa felsefe sorusudur.
+25
+
+-- 25 of 38 --
+
+Masaya Yatırmanın Sınırı
+Masaya yatırmak bulanık şeyi parçalara ayırır, ama her şeyi çözmez. Bisik-
+lete binmek yaparak öğrenilir. Bazı çözümler masadan kalkınca gelir; buna
+kuluçka (incubation) denir. Felsefe soruları ise masada çoğalır. Masa çoğu za-
+man çözmez, neyin çözüleceğini gösterir.
+26
+
+-- 26 of 38 --
+
+Görsel-Uzamsal Düşünme
+Zekâ Türleri
+Gardner (1983) çoklu zekâ kuramını önermiştir. Kuramın bugünkü listesinde
+sekiz tür vardır:
+• Sözel-dilsel: Yazar, avukat.
+• Mantıksal-matematiksel: Mühendis, bilim insanı.
+• Görsel-uzamsal: Mimar, ressam.
+• Müziksel-ritmik: Müzisyen.
+• Bedensel-kinestetik: Dansçı, cerrah.
+• Kişilerarası: Öğretmen, terapist.
+• ˙Içsel: Yazar, filozof.
+• Doğacı: Biyolog, çiftçi.
+Varoluşsal zekâ aday olarak tartışılmış, listeye tam alınmamıştır. Sternberg
+(1985) analitik, yaratıcı ve pratik zekâyı; Cattell (1963) akışkan ve kristalize
+zekâyı ayırır. Duygusal zekâyı Salovey ve Mayer (1990) ortaya koymuş, Goleman
+(1995) yaygınlaştırmıştır.
+Gardner’ın kuramı eğitimde çok benimsenmiştir, ancak ampirik desteği zayıftır
+(Waterhouse, 2006). Alanlar testlerde birbiriyle bağlantılı çıkar; birçok psikolog
+bunlara zekâ değil yetenek demeyi yeğler.
+Sekli Zihinde C evirmek
+Zihinsel döndürme (mental rotation), bir şekli gözün önünde olmadan görüp
+oynatabilmektir (Shepard ve Metzler, 1971). Büyük N yana yatırılınca Z olur.
+Dışı boyalı bir küp her kenarından iki kez kesilip 27 küçük küpe bölündüğünde
+boyasız tek küp vardır, o da ortadakidir.
+Koltuğun kapıdan geçip geçmeyeceğine bakmak, bavul yerleştirmek, hari-
+tayı çevirmeden yol bulmak ve karşıdan gösterilen dans adımını kendi tarafına
+çevirmek aynı işi kullanır. Beceri iki parçalıdır: görsel taraf rengi ve dokuyu,
+uzamsal taraf yeri ve dönüşü tutar. Zihninde hiç resim canlanmayanlar da
+vardır; buna afantazi denir (Zeman, Dewar ve Della Sala, 2015).
+Nasıl C alışılır
+Kafada değil elde başlanır:
+1. Kupa kulpu sağda olacak biçimde konur, on saniye bakılır.
+2. Göz kapatılır, yalnızca “kulp sağda” bilgisi tutulur.
+27
+
+-- 27 of 38 --
+
+3. Yarım tur dönünce kulpun nereye geleceği tahmin edilir.
+4. C evrilip bakılır: kulp soldadır.
+Sonra çeyrek tur, ters çevirme ve yanına kaşık koyup ikisini birden döndürme
+denenir. ˙Işin özü önce tahmin edip sonra bakmaktır. Bütün ayrıntı gerekmez;
+kaba şekil ile bir iki işaret yeter. Zihin aynı anda az sayıda parça taşır (Cowan,
+2001); iyi yapanlar daha çok değil, doğru ayrıntıyı seçer. Net resim de şart
+değildir, bulanık bir yön hissi yeterlidir.
+Alıştırmalar
+1. Harf : Küçük b yarım tur dönünce q olur.
+2. Saat: Tam 3, aynada 9 gibi görünür.
+3. Oda: Kapıdayken sağda olan dolap, pencereye yürüyüp dönünce solda
+kalır.
+4. Kâğıt: ˙Ikiye katlanıp kat yerinin ortasından üçgen kesilince ortada tek
+bir baklava biçimli delik açılır.
+5. Dal: Sağa uzanan, ucu yukarı kıvrık dal, arkasına geçilince sola uzanır,
+ucu yine yukarıdadır.
+Beşincideki kural geneldir: nesnenin etrafında yürüyünce sağ ile sol değişir,
+yukarı ile aşağı değişmez.
+Ne ˙Işe Yarar
+Kazanç, bir şeyi yapmadan önce sonucunu görmektir. C izimde görünmeyen yanı
+tahmin etmek, yazıda okuru bir yerde gezdirmek, dansta adımı çevirmek ve eşya
+yerleştirmek buna dayanır. C alıştırmadan bir fonksiyonun ne döndüreceğini
+söylemek de aynı işin koddaki karşılığıdır. Uzamsal beceri çalışmayla gelişir ve
+yakın uzamsal işlere aktarılır (Uttal ve diğerleri, 2013); genel zekâyı artırdığı
+söylenemez.
+Yapay Zekânın Yeri
+Sonuç isteniyorsa yapay zekâ yeterlidir; beceri isteniyorsa değildir, çünkü kupayı
+o çevirince kişi öğrenmez. Sağ-sol, arka taraf ve parçaların birleşimi gibi uzamsal
+işlerde hâlâ hata yapabilir, ayakta durmayacak bir sandalyeyi güzel çizebilir.
+Uygun sıra önce tahmin etmek ya da karalamak, sonra yapay zekâya yaptırmak,
+en son karşılaştırmaktır.
+28
+
+-- 28 of 38 --
+
+Yapmadan Önce Sınamak
+Üç Örnek
+• Kupa: Kulp raftaki bardağa çarpar. Zihinde çeyrek tur çevrilince kulp
+öne gelir ve kupa sığar.
+• Koltuk: 90 cm derin, 85 cm yüksek koltuk 80 cm’lik kapıdan düz geçmez.
+Sırtüstü yatırılınca 85 cm olur, yine geçmez. 10 cm’lik ayaklar sökülünce
+75 cm kalır ve geçer.
+• Masa: Tek ayaklı masanın tablası 100 cm, tabanı 40 cm’dir. Kenara
+yaslanan kişinin yükü merkezden 50 cm uzaktadır, taban 20 cm’de biter;
+masa devrilir. C özüm tabanı genişletmek ya da ağırlaştırmaktır.
+Üçünde de hareket aynıdır: şekli kurmak, bir şeyi oynatmak, ne olduğuna
+bakmak.
+Yapay Zekâ ile Sınamak
+Resim değil ölçü verilmelidir. Üç yol vardır: hesap, ölçekli çizim ve sürüklenip
+döndürülebilen model. Koltuk için kalıp:
+NESNE: koltuk, en 220, derinlik 90, yükseklik 85 cm
+ayaklar sökülüyor, 10 cm
+YER: kapı 80 x 200 cm, arkasında 110 cm koridor
+SORU: içeri girer mi?
+DENE: düz, yatık, dik, ayaksız
+GÖSTER: her deneme için ölçekli çizim
+KONTROL: hangi varsayım yapıldı, ne bilinmiyor?
+En önemli iki satır denemeler ile kontroldür. Denemeler yazılmazsa tek yola
+bakılıp “sığmaz” denebilir. Kontrol unutulanı çıkarır: koridor yazılmazsa koltuk
+kapıdan geçer, koridorda dönemez.
+Her Nesne ˙Için Genel Kalıp
+NESNE: ne, ölçüleri, ağırlığı
+PARCA: hangi parçası oynar, sökülür, bükülür?
+ORTAM: nerede duracak, etrafında ne var?
+AMAC: ne yapabilmesi lazım?
+HAREKET: ne değişiyor? (döndür, it, yükle, küçült)
+SINIR: ne olursa başarısız sayılır?
+DENE: en az 3 farklı yol
+GÖSTER: ölçekli çizim ya da model
+KONTROL: ne varsayıldı, ne bilinmiyor?
+Semsiye ile doldurulmuş hâli:
+29
+
+-- 29 of 38 --
+
+NESNE: şemsiye, açıkken 100 cm, 400 gr
+PARCA: teller bükülür, sap uzar
+ORTAM: rüzg^arlı sokak
+AMAC: başı kuru tutmak
+HAREKET: rüzg^arı alttan estir
+SINIR: ters dönerse başarısız
+DENE: sert tel, esnek tel, tepesi delikli kumaş
+GÖSTER: yandan kesit, rüzg^ar oklarıyla
+KONTROL: rüzg^ar hızı varsayıldı mı?
+En soyut hâli şudur:
+nesne + ortam + hareket → sonuç
+Zihinde yapılırsa zihinsel, bilgisayarda yapılırsa sayısal simülasyon, elle yapılırsa
+maket olur. Soruları aynı, kesinlikleri farklıdır.
+Semsiye Kâğıtta Kırılınca
+• Sert tel: Hafif rüzgârda dayanır, sert rüzgârda ters döner ya da kırılır.
+• Esnek tel: Ters döner, kırılmaz, düzeltilir.
+• Tepesi delikli kumaş: Rüzgâr delikten kaçar. Deliğin üstüne ikinci
+kumaş gelirse yağmur da girmez.
+Üçüncü seçenek öne çıkar; rüzgâra dayanıklı çift katlı şemsiyeler böyle yapılır.
+Elde kalan üç bilgi şudur: nerede bozulduğu, hangi çözümün denenmeye değdiği
+ve neyin bilinmediği. Kaç kilometrelik rüzgârda ters döneceğini ancak deneme
+söyler. C özüm soruyu değiştirince gelmiştir: teli güçlendirmek rüzgârla kavga
+eder, “rüzgâr nereden çıksın” sorusu deliği ortaya çıkarır.
+30
+
+-- 30 of 38 --
+
+Teknik C izim
+Tanım ve Öğeler
+Teknik çizim, bir nesnenin başkası tarafından soru sorulmadan aynen üretilebilmesi
+için yapılır. Resim “neye benziyor” sorusunu, teknik çizim “tam olarak nasıl
+yapılır” sorusunu cevaplar.
+• Görünüşler: Önden, üstten, yandan. Perspektif yoktur.
+• Kesit: Nesne kesilmiş gibi içi gösterilir; kesilen malzeme taranır.
+• Ölçü: C oğunlukla milimetre. Ø çap, R yarıçap demektir.
+• Ölçek: 1:10, çizimdeki 1 cm’nin gerçekte 10 cm olmasıdır.
+• Tolerans: ˙Izin verilen hata. 80 ± 0,5 ise 79,5 ile 80,5 arası kabul edilir.
+• C izgi dili: Düz kalın çizgi görünen kenar, kesik çizgi arkada kalan kenar,
+nokta-çizgi eksen.
+• Malzeme ve notlar: Neyden yapılacağı, yüzeyin nasıl olacağı.
+˙Işaretler standart olduğu için bir ülkede çizilen başka ülkede okunur. Bugün
+bilgisayar destekli tasarım (CAD: computer-aided design) programları kullanılır:
+AutoCAD, SolidWorks, Fusion. Karalama fikri bulur, maket dener, teknik çizim
+ürettirir.
+Yazılımdaki Karşılığı
+Teknik çizim Yazılım
+Görünüşler Mimari diyagram parçaları, sıra (sequence) diyagramı za-
+manı, varlık-ilişki (ER) diyagramı veriyi gösterir
+Kesit Tek servisi açıp içine bakmak
+Ölçü API sözleşmesi: alan, tip, zorunluluk
+Tolerans Sınırlar: cevap en geç 200 ms, dosya en çok 50 MB
+Ölçek C4 modeli: sistem, konteyner, bileşen, kod
+Standart işaretler UML, OpenAPI
+Genel kalıp yazılıma aynen uygulanır:
+NESNE: dosya yükleme servisi
+ORTAM: yavaş internet, aynı anda 100 kişi
+AMAC: dosya eksiksiz ulaşsın
+HAREKET: yüzde 60’ta bağlantıyı kopar
+SINIR: yarım dosya "tamam" görünürse başarısız
+DENE: baştan yükle, parça parça yükle,
+kaldığı yerden devam et
+KONTROL: ne varsayıldı?
+31
+
+-- 31 of 38 --
+
+Sandalyede çizim değişince kalıp çöpe gider, kodda değişiklik ucuzdur. Bu
+yüzden yazılımda yalnızca değiştirmesi pahalı olan çizilir: veri modeli, servisler
+arası sözleşme, dışarı açılan API.
+Örnek: Kupa
+Ø80
+95 60
+30
+Et 4
+Taban 6
+Önden kesit (A–A)
+A A
+˙Iç Ø72
+Kulp eni 12
+Üstten görünüş
+Malzeme seramik, ölçüler milimetre, genel tolerans ±1’dir. A–A çizgisi ke-
+sitin alındığı yeri gösterir. ˙Iki görünüş birbirini tamamlar: kulpun yüksekliği
+yalnızca kesitte, eni yalnızca üstten görünüştedir. Hacim ölçülerden çıkar; iç
+yarıçap 36 mm, iç derinlik 95 − 6 = 89 mm’dir:
+V = π · 362 · 89 ≈ 362 000 mm3 ≈ 360 ml
+32
+
+-- 32 of 38 --
+
+Üretim ˙Için Eklenenler
+• Yandan görünüş: Kulp karşıdan görünür, eni 12 ± 0,5.
+• Köşe yuvarlatmaları: Ağız kenarı R2, dip köşesi R5. Keskin ağız dudağı
+rahatsız eder, keskin köşe çatlar.
+• Detay görünüşü: Kulpun gövdeye birleştiği yer büyütülür; kupa en çok
+oradan kırılır. Kök R4 ile yuvarlatılınca yük köşede toplanmaz, gövdeye
+yayılır.
+• Ayrı toleranslar: Yükseklik 95 ± 1, çap 80 ± 1, et 4 ± 0,3, kulp kalınlığı
+8 ± 0,5. 95 mm’de 1 mm az, 4 mm’de çoktur.
+• Küçülme payı: Seramik pişerken küçülür, kalıp büyük yapılır. Örnekteki
+%12 varsayımdır; oranı kullanılan çamur belirler ve deneme parçasıyla
+ölçülür.
+• Yüzey notu: Sır tabandan 5 mm yukarıda biter, taban sırsızdır.
+• Künye: Parça, çizen, tarih, sayfa, ölçek, revizyon numarası.
+Kök yuvarlatması R4
+8 ± 0,5
+4 ± 0,3
+Detay B: kulp kökü (kesit)
+Bitmişliğin ölçüsü şudur: ustanın soracak sorusu kalmadıysa çizim tamamdır.
+C ok parçalı nesnelerde montaj resmi (toplanmış hâl), patlatılmış görünüş
+(dağılmış hâl) ve parça listesi de gerekir.
+33
+
+-- 33 of 38 --
+
+Örnek: C ift Katlı Semsiye
+No Parça Adet
+1 Tepe ucu 1
+2 Üst kumaş 1
+3 Delikli alt kumaş 1
+4 Esnek tel 8
+5 Sürgü ve kollar 1
+6 C ubuk 1
+7 Sap 1
+1. Tepe ucu
+2. Üst kumaş
+3. Delikli alt kumaş
+4. Esnek tel
+5. Sürgü ve kollar
+6. C ubuk
+7. Sap
+Parçalar birleşme sırasına göre dizilidir. Sekiz telden dördü çizilmiştir ve
+görünüş ölçeksizdir; amacı ölçü değil, neyin nereye geçtiğini göstermektir.
+34
+
+-- 34 of 38 --
+
+1
+2
+3
+4 5
+6
+7
+Ø100 cm
+92 cm
+Gri oklar rüzgârdır: alttan gelir, 3 numaranın ortasındaki delikten geçer, 2
+numaranın altından yana kaçar. Üst kumaşın kenarı deliği aşıp dışarı taştığı
+için yukarıdan düşen su deliğe girmez. Kumaş ve teller görünsün diye kalın
+çizilmiştir.
+C izim yeni bir çelişki de gösterir: iki kumaşın arası dar olursa rüzgâr çıkamaz,
+geniş olursa yandan gelen yağmur girer. Uygun aralığı maket belirler.
+Semsiyeyi Hiç Bilmeyen Biri Nasıl C izer
+Başlangıç nesne değil derttir: yağmur başa düşmektedir, eller doludur, yürümek
+gerekir. Her soru bir parça doğurur:
+1. Üste ne konur? Yaprak, tepsi, kumaş arasından hafif olan: kumaş.
+2. Su nereye gider? Düz kumaşta birikir: kubbe.
+3. Kumaşı ne gerer? Teller.
+4. Kim taşır? Tek el, ağırlık ortada: çubuk ve sap.
+5. Yağmur dinince? Kapanmalı: sürgü ve kollar.
+6. Rüzgâr esince? Kaçacak yer: delik ve üst kumaş.
+35
+
+-- 35 of 38 --
+
+Sayılar
+C ap. Omuz yaklaşık 50 cm’dir, iki yana 25’er cm pay eklenir: 100 cm.
+Rüzgâr kuvveti. Hava yoğunluğu ρ = 1,2 kg/m3, alan A = π ·0,52 ≈ 0,785
+m2 ve şekil katsayısı C = 1,3 (en kötü durum varsayımı) alınırsa:
+F = 1
+2 ρ v2 C A
+• 20 km/s (5,6 m/s): F ≈ 19 N, yaklaşık 2 kilogramlık yük.
+• 50 km/s (13,9 m/s): F ≈ 118 N, yaklaşık 12 kilogramlık yük.
+Burada km/s, saatte kilometre anlamındadır. Hız 2,5 kat artınca kuvvet
+yaklaşık 6 kat artar, çünkü hızın karesiyle büyür. Tel ve sap büyük değere göre
+seçilir.
+Yağmurun eğimi. Damlanın saniyede 7 m düştüğü, rüzgârın 5,6 m yana
+ittiği varsayılırsa:
+θ = arctan 5,6
+7 ≈ 38◦
+Dik tutulan şemsiye yalnızca baş ve omuz çevresini korur, bu yüzden rüzgâra
+eğilir. Sap eğik tutmaya da uygun olmalıdır.
+C izime Geçiş
+Sıra şudur: karalama, çubuk ve bezle maket, rüzgârda deneme, kırılan yeri
+düzeltme, kesit, ölçü ve tolerans, parça listesi. Her çizginin arkasında bir neden
+vardır: 100 cm omuzdan, delik rüzgârdan, kubbe sudan gelir. Gerçek şemsiye
+de tek kişinin bir günlük buluşu değildir, yüzyıllar içinde gelişmiştir.
+36
+
+-- 36 of 38 --
+
+Sonuç
+Betimleme, tasarım ve teknik çizim aynı işlemin farklı kesinlikteki biçimleridir:
+çok sayıda ayrıntıdan hangisinin kalacağını seçmek. Yazar kusuru ve hareketi,
+tasarımcı vazgeçilmeyen ölçütü, teknik ressam ölçüyü ve toleransı bırakır. Pratik
+karşılığı, bir işe başlarken önce hangi ölçütün amaç olduğunu açıkça söylemektir;
+söylenmediğinde bunu alışkanlık ya da bütçe seçer.
+Kusur, uymayan gözlem ve çelişki aynı yerde durur. Betimlemede nesneyi
+canlandıran, bilimde soruyu başlatan ve tasarımda çözümü doğuran şey, bekle-
+nenden sapan noktadır. Bu yüzden “nerede ayrılıyor” sorusu üç alanda da işe
+yarar.
+C erçevenin sınırları vardır. Kâğıttaki sınama ancak akla gelen etkenleri
+sınar; unutulan koridor ya da yandan gelen yağmur çizimde görünmez. Yöntem
+fikir üretmeye yardım eder, ama kullanıcıyla konuşmanın ve maketin yerini tut-
+maz. Sablonlar da bakışı daraltabilir; adı olmayan şey listeye güvenince kaçar.
+Açık kalan sorular şunlardır: C ift katlı şemsiyede rüzgâr ile yağmur arasındaki
+en iyi aralık nedir? Bir boyun halkası baygın bir kişiyi güvenle sırtüstü çevirebilir
+mi? Kavram öğrenmek, listede adı olmayanı görmeyi ne ölçüde zorlaştırır?
+Kaynaklar
+• Altshuller, G. S. (1984). Creativity as an Exact Science. Gordon and
+Breach.
+• Aristoteles. Metafizik, VII. Kitap.
+• Benyus, J. M. (1997). Biomimicry: Innovation Inspired by Nature. William
+Morrow.
+• Cattell, R. B. (1963). Theory of Fluid and Crystallized Intelligence: A
+Critical Experiment. Journal of Educational Psychology.
+• Cowan, N. (2001). The Magical Number 4 in Short-Term Memory. Be-
+havioral and Brain Sciences.
+• Fleming, A. (1929). On the Antibacterial Action of Cultures of a Penicil-
+lium. British Journal of Experimental Pathology.
+• Gardner, H. (1983). Frames of Mind: The Theory of Multiple Intelli-
+gences. Basic Books.
+• Goleman, D. (1995). Emotional Intelligence. Bantam Books.
+• Hooke, R. (1665). Micrographia.
+• Isaacson, W. (2023). Elon Musk. Simon & Schuster.
+• Jakobson, R. (1959). On Linguistic Aspects of Translation. R. A. Brower
+(ed.), On Translation. Harvard University Press.
+37
+
+-- 37 of 38 --
+
+• Klein, G. (2007). Performing a Project Premortem. Harvard Business
+Review.
+• Popper, K. (1959). The Logic of Scientific Discovery. Hutchinson.
+• Rawls, J. (1971). A Theory of Justice. Harvard University Press.
+• Salovey, P. ve Mayer, J. D. (1990). Emotional Intelligence. Imagination,
+Cognition and Personality.
+• Saussure, F. de (1916). Cours de linguistique g´en´erale. Payot.
+• Schumpeter, J. A. (1934). The Theory of Economic Development. Har-
+vard University Press.
+• Shepard, R. N. ve Metzler, J. (1971). Mental Rotation of Three-Dimensional
+Objects. Science.
+• Sternberg, R. J. (1985). Beyond IQ: A Triarchic Theory of Human Intel-
+ligence. Cambridge University Press.
+• Thoreau, H. D. (1854). Walden. Ticknor and Fields.
+• Uttal, D. H. ve diğerleri (2013). The Malleability of Spatial Skills: A
+Meta-Analysis of Training Studies. Psychological Bulletin.
+• Wald, A. (1943). A Method of Estimating Plane Vulnerability Based on
+Damage of Survivors. Statistical Research Group, Columbia University.
+• Wammes, J. D., Meade, M. E. ve Fernandes, M. A. (2016). The Drawing
+Effect: Evidence for Reliable and Robust Memory Benefits in Free Recall.
+Quarterly Journal of Experimental Psychology.
+• Waterhouse, L. (2006). Multiple Intelligences, the Mozart Effect, and
+Emotional Intelligence: A Critical Review. Educational Psychologist.
+• Zeman, A., Dewar, M. ve Della Sala, S. (2015). Lives Without Imagery:
+Congenital Aphantasia. Cortex.
+38
+
+-- 38 of 38 --
