@@ -2147,7 +2147,7 @@ code {
 
 .gal-item {
   break-inside: avoid;
-  margin: 0 0 48px;
+  padding-bottom: 48px; /* margin, Safari'de sonraki sütunun başına taşabiliyor */
 }
 
 .gal-open {
@@ -2175,6 +2175,11 @@ code {
   display: block;
   width: 100%;
   height: auto;
+  transition: opacity 0.4s ease;
+}
+
+.gal-frame img.is-loading {
+  opacity: 0;
 }
 
 .gal-open:hover .gal-frame,

@@ -358,7 +358,8 @@ const galItem = (it) => {
   const meta = [it.year, it.medium].filter(Boolean).join(' · ')
   return (
     `<li class="gal-item"><span class="gal-open">` +
-    `<span class="gal-frame"><img src="${escAttr(base + 'resimler/' + encodeURIComponent(it.file))}" alt="${escAttr(it.title || '')}" loading="lazy" /></span>` +
+    `<span class="gal-frame"><img src="${escAttr(base + 'resimler/' + (it.thumb || it.file).split('/').map(encodeURIComponent).join('/'))}" alt="${escAttr(it.title || '')}"` +
+    `${it.w && it.h ? ` width="${it.w}" height="${it.h}"` : ''} loading="lazy" /></span>` +
     `<span class="gal-label"><span class="gal-title">${esc(it.title || '')}</span>` +
     `${meta ? `<span class="gal-meta">${esc(meta)}</span>` : ''}</span></span></li>`
   )

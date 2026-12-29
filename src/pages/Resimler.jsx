@@ -8,7 +8,10 @@ import { useAskFonts } from '../useAsk.js'
 //      "year": "2026", "medium": "Kâğıt üzerine kurşun kalem",
 //      "medium_en": "Pencil on paper", "note": "", "note_en": "" }]
 // Görseller public/resimler/ altında durur (public/ içindeki her şey yayına çıkar).
-const src = (it) => `${import.meta.env.BASE_URL}resimler/${encodeURIComponent(it.file)}`
+// w, h ve thumb alanlarını scripts/build-resimler.js yazar; thumb yoksa aslı yüklenir.
+const url = (path) => `${import.meta.env.BASE_URL}resimler/${path.split('/').map(encodeURIComponent).join('/')}`
+const src = (it) => url(it.file)
+const thumb = (it) => url(it.thumb || it.file)
 const tx = (it, key, lang) => (lang === 'en' && it[`${key}_en`] ? it[`${key}_en`] : it[key] || '')
 
 function Label({ it, lang }) {
@@ -20,6 +23,36 @@ function Label({ it, lang }) {
     </>
   )
 }
+
+// Resim inerken satır satır belirmesin: tamamı gelince yumuşakça görünür.
+function WallImage({ it, lang }) {
+  const [ready, setReady] = useState(false)
+  const show = () => setReady(true)
+  return (
+    <img
+      ref={(el) => el?.complete && show()}
+      className={ready ? undefined : 'is-loading'}
+      src={thumb(it)}
+      alt={tx(it, 'title', lang)}
+      width={it.w}
+      height={it.h}
+      loading="lazy"
+      decoding="async"
+      onLoad={show}
+      onError={show}
+    />
+  )
+}
+
+// Büyük görünüm: aslı inene kadar yerinde küçük kopya durur.
+const viewStyle = (it) =>
+  it.w && it.h
+    ? {
+        width: `min(${it.w}px, 1100px, 100vw - 32px, 72vh * ${(it.w / it.h).toFixed(4)})`,
+        aspectRatio: `${it.w} / ${it.h}`,
+        background: `center / cover url("${thumb(it)}")`,
+      }
+    : undefined
 
 export default function Resimler() {
   const { t, lang } = useLang()
@@ -82,7 +115,7 @@ export default function Resimler() {
             <li key={it.file} className="gal-item">
               <button type="button" className="gal-open" onClick={() => setOpen(i)}>
                 <span className="gal-frame">
-                  <img src={src(it)} alt={tx(it, 'title', lang)} loading="lazy" decoding="async" />
+                  <WallImage it={it} lang={lang} />
                 </span>
                 <span className="gal-label">
                   <Label it={it} lang={lang} />
@@ -96,7 +129,7 @@ export default function Resimler() {
       {cur && (
         <div className="gal-lightbox" role="dialog" aria-modal="true" aria-label={tx(cur, 'title', lang)} onClick={() => setOpen(null)}>
           <figure className="gal-view" onClick={(e) => e.stopPropagation()}>
-            <img src={src(cur)} alt={tx(cur, 'title', lang)} />
+            <img key={cur.file} src={src(cur)} alt={tx(cur, 'title', lang)} style={viewStyle(cur)} />
             <figcaption className="gal-label">
               <Label it={cur} lang={lang} />
               {tx(cur, 'note', lang) && <span className="gal-note">{tx(cur, 'note', lang)}</span>}

@@ -57,7 +57,7 @@ eklenir. Sesle konuşurken slug yerine bunu kullan.
 | `public/duvarlar.json` + `docs/duvarlar.md` | kural kataloğu — **ikisi eşit tutulacak** |
 | `public/kavramlar.json` | korpusun kelime haritası (`npm run kavramlar`, prebuild'de otomatik) |
 | `public/texts/*.txt` | düz metin (arama + llms.txt buradan) |
-| `public/resimler.json` + `public/resimler/` | Resimler sekmesi (galeri): görseli klasöre koy, json'a `{file, title, title_en, year, medium, medium_en, note, note_en}` ekle — sıra json sırası |
+| `public/resimler.json` + `public/resimler/` | Resimler sekmesi (galeri): görseli klasöre koy, json'a `{file, title, title_en, year, medium, medium_en, note, note_en}` ekle, `npm run resimler` küçük kopyayı ve ölçüyü yazar — sıra json sırası |
 | `yerel/` | gitignore'da, dışarı çıkmayan belgeler, yalnızca localhost |
 | `yerel/texts/*.txt` | yerel belgelerin düz metni — **soru sorulduğunda buraya da bak** |
 | `scripts/duvar.js` | `npm run duvar <konu>` / `--diff` — duvarları karar anında önüne getirir |
