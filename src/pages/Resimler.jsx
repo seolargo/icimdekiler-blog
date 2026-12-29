@@ -5,8 +5,7 @@ import { useAskFonts } from '../useAsk.js'
 
 // Resimler — sanat galerisi düzeninde bir duvar. İçerik public/resimler.json:
 //   [{ "file": "dal.jpg", "title": "Dal", "title_en": "Branch",
-//      "year": "2026", "medium": "Kâğıt üzerine kurşun kalem",
-//      "medium_en": "Pencil on paper", "note": "", "note_en": "" }]
+//      "note": "Tek cümlelik kısa not.", "note_en": "A short one-line note." }]
 // Görseller public/resimler/ altında durur (public/ içindeki her şey yayına çıkar).
 // w, h ve thumb alanlarını scripts/build-resimler.js yazar; thumb yoksa aslı yüklenir.
 const url = (path) => `${import.meta.env.BASE_URL}resimler/${path.split('/').map(encodeURIComponent).join('/')}`
@@ -15,11 +14,11 @@ const thumb = (it) => url(it.thumb || it.file)
 const tx = (it, key, lang) => (lang === 'en' && it[`${key}_en`] ? it[`${key}_en`] : it[key] || '')
 
 function Label({ it, lang }) {
-  const meta = [it.year, tx(it, 'medium', lang)].filter(Boolean).join(' · ')
+  const note = tx(it, 'note', lang)
   return (
     <>
       <span className="gal-title">{tx(it, 'title', lang)}</span>
-      {meta && <span className="gal-meta">{meta}</span>}
+      {note && <span className="gal-note">{note}</span>}
     </>
   )
 }
@@ -132,7 +131,6 @@ export default function Resimler() {
             <img key={cur.file} src={src(cur)} alt={tx(cur, 'title', lang)} style={viewStyle(cur)} />
             <figcaption className="gal-label">
               <Label it={cur} lang={lang} />
-              {tx(cur, 'note', lang) && <span className="gal-note">{tx(cur, 'note', lang)}</span>}
             </figcaption>
           </figure>
           <div className="gal-controls" onClick={(e) => e.stopPropagation()}>
