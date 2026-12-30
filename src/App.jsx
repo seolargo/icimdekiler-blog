@@ -131,6 +131,9 @@ export default function App() {
         <NavLink to="/ask" className="nav-tab">
           {t('love')}
         </NavLink>
+        <NavLink to="/dans" className="nav-tab">
+          {t('dance')}
+        </NavLink>
         <NavLink to="/resimler" className="nav-tab">
           {t('paintings')}
         </NavLink>

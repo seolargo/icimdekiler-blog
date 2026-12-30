@@ -50,6 +50,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="insan/:slug" element={<AskPost section="insan" key="insan-post" />} />
             <Route path="kitaplar" element={<Ask section="kitaplar" key="kitaplar" />} />
             <Route path="kitaplar/:slug" element={<AskPost section="kitaplar" key="kitaplar-post" />} />
+            <Route path="dans" element={<Ask section="dans" key="dans" />} />
+            <Route path="dans/:slug" element={<AskPost section="dans" key="dans-post" />} />
             <Route path="resimler" element={<Resimler />} />
             <Route path="sor" element={<Sor />} />
             <Route path="post/:slug" element={<Post />} />

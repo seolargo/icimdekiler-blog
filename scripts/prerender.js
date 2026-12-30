@@ -82,6 +82,7 @@ function header(active) {
     tab(base + 'kitaplar', 'Kitaplar', 'kitaplar') +
     tab(base + 'insan', 'İnsan', 'insan') +
     tab(base + 'ask', 'Aşk', 'ask') +
+    tab(base + 'dans', 'Dans', 'dans') +
     tab(base + 'resimler', 'Resimler', 'resimler') +
     `</nav>` +
     `<main class="site-main">`
@@ -234,6 +235,7 @@ const SECTIONS = [
   { key: 'ask', label: 'Aşk', description: 'Aşk ve ilişkiler üzerine yazılar.' },
   { key: 'insan', label: 'İnsan', description: 'İnsan üzerine yazılar.' },
   { key: 'kitaplar', label: 'Kitaplar', description: 'Kitaplar üzerine yazılar.' },
+  { key: 'dans', label: 'Dans', description: 'Dans tekniği, kuramı ve felsefesi üzerine yazılar.' },
   {
     key: 'muzik',
     label: 'Müzik',

@@ -38,6 +38,7 @@ Derleme her zaman `SITE_URL` ile:
    Çekim & Yakın İlişkiler · Duygu & Öz-Yönetim · İletişim & Dil ·
    İnsan Okuma & Sosyal Algı · Benlik, Değer & Özgüven ·
    Derinlik Psikolojisi & Terapi · Sosyal Beceri & Etkileşim.
+7. Dans belgesine `bolum: "dans"` ver — Dans sekmesine gider, ana listeden çıkar.
 
 **Yerel belge eklemek:** `yerel/pdfs/` içine kopyala → `yerel/posts.local.json`'a
 kayıt ekle → `npm run yerel-metin`. Korpusa girmez, aramada çıkmaz, yayına çıkmaz;
